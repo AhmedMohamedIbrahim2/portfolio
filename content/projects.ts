@@ -11,6 +11,7 @@ export type Project = {
   context: LocalText;
   approach: LocalText[];
   outcome: LocalText[];
+  repo: string;
   chart: 'bars' | 'donut' | 'line' | 'kpi';
   chartData: {label: string; value: number}[];
 };
@@ -18,6 +19,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'sales-analytics-dashboard',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/sales-analytics-dashboard',
     index: '01',
     year: '2024',
     title: {en: 'Sales Analytics Dashboard', ar: 'لوحة تحليلات المبيعات'},
@@ -49,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bmw-car-sales-dashboard',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/bmw-car-sales-dashboard',
     index: '02',
     year: '2024',
     title: {en: 'BMW Car Sales Dashboard', ar: 'لوحة مبيعات سيارات BMW'},
@@ -79,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bike-sales-analysis',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/bike-sales-analysis',
     index: '03',
     year: '2023',
     title: {en: 'Bike Sales Analysis', ar: 'تحليل مبيعات الدراجات'},
@@ -112,6 +116,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'coffee-shop-sales-analysis',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/coffee-shop-sales-analysis',
     index: '04',
     year: '2023',
     title: {en: 'Coffee Shop Sales Analysis', ar: 'تحليل مبيعات مقهى'},

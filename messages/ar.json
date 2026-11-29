@@ -7,7 +7,8 @@
     "work": "الأعمال",
     "about": "نبذة",
     "experience": "الخبرة",
-    "contact": "تواصل"
+    "contact": "تواصل",
+    "certs": "الشهادات"
   },
   "hero": {
     "kicker": "دفتر ميداني / محلل بيانات",
@@ -17,7 +18,8 @@
     "ctaWork": "اقرأ دراسات الحالة",
     "ctaCv": "حمّل السيرة الذاتية",
     "location": "القاهرة، مصر",
-    "current": "حاليًا: محلل مراقبة الاحتيال في Taly للمدفوعات الرقمية"
+    "current": "حاليًا: محلل مراقبة الاحتيال في Taly للمدفوعات الرقمية",
+    "ribbon": "SQL · Python · Power BI · Tableau · DAX"
   },
   "about": {
     "kicker": "01 / نبذة",
@@ -69,18 +71,6 @@
       "period": "10/2020 - 06/2024",
       "coursework": "مقررات ذات صلة: علوم البيانات، الاحتمالات والإحصاء، تصور البيانات، هندسة البرمجيات."
     },
-    "certsTitle": "الشهادات",
-    "certs": [
-      "IBM Data Analyst Professional Certificate - Coursera",
-      "Business Analytics with Excel - Simplilearn",
-      "Google Developer Student Clubs - الجامعة العربية المفتوحة",
-      "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories - Coursera",
-      "ALX AI Career Essentials Data Science - Instant Software Solutions",
-      "Database Fundamentals - MaharaTech - ITI Mooca",
-      "Data Cleaning - Kaggle",
-      "NASA Space Apps Challenges - NASA",
-      "Python Programming Basics - MaharaTech - ITI Mooca"
-    ],
     "nasa": {
       "title": "هاكاثون NASA Space Apps، بنها - الفائز بالمركز الرابع",
       "points": [
@@ -90,7 +80,7 @@
     }
   },
   "work": {
-    "kicker": "03 / أعمال مختارة",
+    "kicker": "04 / أعمال مختارة",
     "title": "دراسات حالة",
     "readCase": "اقرأ دراسة الحالة",
     "context": "السياق",
@@ -98,16 +88,19 @@
     "outcome": "النتيجة",
     "toolsLabel": "الأدوات",
     "backToWork": "عودة إلى كل الأعمال",
-    "nextProject": "دراسة الحالة التالية"
+    "nextProject": "دراسة الحالة التالية",
+    "viewRepo": "المستودع على GitHub"
   },
   "contact": {
-    "kicker": "04 / تواصل",
+    "kicker": "05 / تواصل",
     "title": "لنتحدث عن البيانات",
     "body": "متاح لوظائف تحليل البيانات وأعمال لوحات المعلومات الحرة. أسرع طريقة للوصول إليّ:",
     "email": "البريد الإلكتروني",
     "phone": "الهاتف",
     "linkedin": "لينكدإن",
-    "kaggle": "كاجل"
+    "kaggle": "كاجل",
+    "copy": "انسخ",
+    "copied": "اتنسخ"
   },
   "footer": {
     "note": "صمم وبناه أحمد محمد. الحركة بـ Motion Canvas، والفيديو بـ Remotion، والأبعاد الثلاثية بـ React Three Fiber.",
@@ -150,6 +143,21 @@
       "Star Schema",
       "ETL",
       "EDA"
+    ]
+  },
+  "certs": {
+    "kicker": "03 / الشهادات",
+    "title": "الشهادات",
+    "items": [
+      "IBM Data Analyst Professional Certificate - Coursera",
+      "Business Analytics with Excel - Simplilearn",
+      "Google Developer Student Clubs - الجامعة العربية المفتوحة",
+      "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories - Coursera",
+      "ALX AI Career Essentials Data Science - Instant Software Solutions",
+      "Database Fundamentals - MaharaTech - ITI Mooca",
+      "Data Cleaning - Kaggle",
+      "NASA Space Apps Challenges - NASA",
+      "Python Programming Basics - MaharaTech - ITI Mooca"
     ]
   }
 }

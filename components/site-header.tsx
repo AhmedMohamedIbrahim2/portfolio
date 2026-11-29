@@ -14,6 +14,9 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-6 md:flex">
           <Link href="/#work" className="index-label transition-colors hover:text-[var(--color-accent)]">{t('work')}</Link>
           <Link href="/#about" className="index-label transition-colors hover:text-[var(--color-accent)]">{t('about')}</Link>
+          <Link href="/#certificates" className="index-label transition-colors hover:text-[var(--color-accent)]">
+            {t('certs')}
+          </Link>
           <Link href="/#experience" className="index-label transition-colors hover:text-[var(--color-accent)]">{t('experience')}</Link>
           <Link href="/#contact" className="index-label transition-colors hover:text-[var(--color-accent)]">{t('contact')}</Link>
         </nav>

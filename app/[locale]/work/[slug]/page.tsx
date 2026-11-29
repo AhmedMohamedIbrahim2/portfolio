@@ -56,6 +56,15 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
                 {project.fact[loc]}
               </span>
               <span className="index-label opacity-60">{project.year}</span>
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="index-label inline-flex items-center gap-1 rounded-full border border-[var(--color-accent)] px-3 py-1 text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-white"
+              >
+                {t('viewRepo')}
+                <ArrowUpRight size={12} className="rtl:-scale-x-100" />
+              </a>
             </div>
           </Reveal>
         </div>

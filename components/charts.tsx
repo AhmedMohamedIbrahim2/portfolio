@@ -85,3 +85,28 @@ export function ProjectChart({project}: {project: Project}) {
     </div>
   );
 }
+
+export function Sparkline({data}: {data: {label: string; value: number}[]}) {
+  const max = Math.max(...data.map((d) => d.value));
+  const w = 72;
+  const h = 26;
+  const bw = w / data.length;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-7 w-20 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden>
+      {data.map((d, i) => {
+        const bh = Math.max(2, (d.value / max) * (h - 3));
+        return (
+          <rect
+            key={d.label}
+            x={i * bw + bw * 0.18}
+            y={h - bh}
+            width={bw * 0.64}
+            height={bh}
+            rx={1.5}
+            fill={i % 2 === 0 ? ACCENT : TEAL}
+          />
+        );
+      })}
+    </svg>
+  );
+}

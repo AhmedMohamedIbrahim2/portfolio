@@ -7,7 +7,8 @@
     "work": "Work",
     "about": "About",
     "experience": "Experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "certs": "Certs"
   },
   "hero": {
     "kicker": "Field notes / Data analyst",
@@ -17,7 +18,8 @@
     "ctaWork": "Read the case studies",
     "ctaCv": "Download CV",
     "location": "Cairo, Egypt",
-    "current": "Currently: Fraud Monitoring Analyst at Taly for Digital Payments"
+    "current": "Currently: Fraud Monitoring Analyst at Taly for Digital Payments",
+    "ribbon": "SQL · Python · Power BI · Tableau · DAX"
   },
   "about": {
     "kicker": "01 / About",
@@ -69,18 +71,6 @@
       "period": "10/2020 - 06/2024",
       "coursework": "Relevant coursework: Data Science, Probability & Statistics, Data Visualization, Software Engineering."
     },
-    "certsTitle": "Certificates",
-    "certs": [
-      "IBM Data Analyst Professional Certificate - Coursera",
-      "Business Analytics with Excel - Simplilearn",
-      "Google Developer Student Clubs - Arab Open University",
-      "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories - Coursera",
-      "ALX AI Career Essentials Data Science - Instant Software Solutions",
-      "Database Fundamentals - MaharaTech - ITI Mooca",
-      "Data Cleaning - Kaggle",
-      "NASA Space Apps Challenges - NASA",
-      "Python Programming Basics - MaharaTech - ITI Mooca"
-    ],
     "nasa": {
       "title": "NASA Space Apps Hackathon, Banha - 4th Place Winner",
       "points": [
@@ -90,7 +80,7 @@
     }
   },
   "work": {
-    "kicker": "03 / Selected work",
+    "kicker": "04 / Selected work",
     "title": "Case studies",
     "readCase": "Read case study",
     "context": "Context",
@@ -98,16 +88,19 @@
     "outcome": "Outcome",
     "toolsLabel": "Tools",
     "backToWork": "Back to all work",
-    "nextProject": "Next case study"
+    "nextProject": "Next case study",
+    "viewRepo": "View repository"
   },
   "contact": {
-    "kicker": "04 / Contact",
+    "kicker": "05 / Contact",
     "title": "Let's talk data",
     "body": "Open to data analyst roles and freelance dashboard work. The fastest way to reach me:",
     "email": "Email",
     "phone": "Phone",
     "linkedin": "LinkedIn",
-    "kaggle": "Kaggle"
+    "kaggle": "Kaggle",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "footer": {
     "note": "Designed and built by Ahmed Mohamed. Animated with Motion Canvas, video rendered with Remotion, 3D with React Three Fiber.",
@@ -150,6 +143,21 @@
       "Star Schema",
       "ETL",
       "EDA"
+    ]
+  },
+  "certs": {
+    "kicker": "03 / Certificates",
+    "title": "Certificates",
+    "items": [
+      "IBM Data Analyst Professional Certificate - Coursera",
+      "Business Analytics with Excel - Simplilearn",
+      "Google Developer Student Clubs - Arab Open University",
+      "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories - Coursera",
+      "ALX AI Career Essentials Data Science - Instant Software Solutions",
+      "Database Fundamentals - MaharaTech - ITI Mooca",
+      "Data Cleaning - Kaggle",
+      "NASA Space Apps Challenges - NASA",
+      "Python Programming Basics - MaharaTech - ITI Mooca"
     ]
   }
 }

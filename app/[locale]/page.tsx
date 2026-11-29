@@ -1,9 +1,10 @@
 import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import {ArrowUpRight, Mail, Phone, Globe} from 'lucide-react';
-import {Hero3DWrapper} from '@/components/hero-3d-wrapper';
+import {ArrowUpRight, Phone, Globe} from 'lucide-react';
 import {StatBand} from '@/components/stat-band';
+import {Sparkline} from '@/components/charts';
+import {CopyEmail} from '@/components/copy-email';
 import {ParallaxPhoto} from '@/components/parallax-photo';
 import {Reveal} from '@/components/reveal';
 import {projects} from '@/content/projects';
@@ -29,6 +30,7 @@ function Home({locale}: {locale: string}) {
               {t('hero.name')}
             </h1>
             <p className="mt-3 text-xl text-[var(--color-accent)]">{t('hero.role')}</p>
+            <p className="index-label mt-3 opacity-80">{t('hero.ribbon')}</p>
             <p className="text-muted-c mt-5 max-w-md text-lg leading-relaxed">{t('hero.intro')}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
@@ -55,7 +57,7 @@ function Home({locale}: {locale: string}) {
             </p>
           </div>
           <Reveal delay={0.15}>
-            <Hero3DWrapper />
+            <ParallaxPhoto src="/media/photo-original.jpg" alt={t('about.photoAlt')} />
           </Reveal>
         </div>
       </section>
@@ -81,29 +83,31 @@ function Home({locale}: {locale: string}) {
             <Reveal delay={0.1}>
               <p className="text-muted-c leading-relaxed">{t('about.body')}</p>
               <h3 className="index-label mt-8">{t('about.skillsTitle')}</h3>
-              <dl className="mt-4 space-y-3 text-sm">
-                {(['programming', 'analysis', 'viz', 'db', 'concepts', 'soft', 'lang'] as const).map((k) => (
-                  <div key={k} className="flex gap-3">
-                    <dt className="index-label w-28 shrink-0 pt-0.5 opacity-80">{t(`about.skills.${k}`)}</dt>
-                    <dd className="text-muted-c">
-                      {k === 'programming' && 'Python, SQL'}
-                      {k === 'analysis' && 'Pandas, NumPy, Data Cleaning, EDA, Statistics'}
-                      {k === 'viz' && 'Power BI (DAX, Power Query), Tableau, Excel (Pivot Tables, Dashboards)'}
-                      {k === 'db' && 'MySQL / SQL Server'}
-                      {k === 'concepts' && 'Data Modeling (Star Schema), ETL Pipelines'}
-                      {k === 'soft' && (loc === 'ar' ? 'حل المشكلات، التفكير النقدي، التواصل، السرد بالبيانات' : 'Problem Solving, Critical Thinking, Communication, Storytelling with Data')}
-                      {k === 'lang' && (loc === 'ar' ? 'العربية (لغة أم)، الإنجليزية' : 'Arabic (Native), English')}
-                    </dd>
+              <div className="mt-4 space-y-4 text-sm">
+                {([
+                  {k: 'programming', items: ['Python', 'SQL']},
+                  {k: 'analysis', items: ['Pandas', 'NumPy', 'Data Cleaning', 'EDA', 'Statistics']},
+                  {k: 'viz', items: ['Power BI', 'DAX', 'Power Query', 'Tableau', 'Excel']},
+                  {k: 'db', items: ['MySQL', 'SQL Server']},
+                  {k: 'concepts', items: ['Star Schema', 'ETL']},
+                  {k: 'soft', items: loc === 'ar' ? ['حل المشكلات', 'التفكير النقدي', 'التواصل', 'السرد بالبيانات'] : ['Problem Solving', 'Critical Thinking', 'Communication', 'Storytelling']},
+                  {k: 'lang', items: loc === 'ar' ? ['العربية (لغة أم)', 'الإنجليزية'] : ['Arabic (Native)', 'English']},
+                ] as const).map((g) => (
+                  <div key={g.k}>
+                    <p className="index-label opacity-80">{t(`about.skills.${g.k}`)}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {g.items.map((item) => (
+                        <span key={item} className="rounded-full border border-[var(--color-hair-light)] px-3 py-1 text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] dark:border-[var(--color-hair-dark)] dark:text-[var(--color-paper)]">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 ))}
-              </dl>
+              </div>
             </Reveal>
             <Reveal delay={0.2}>
               <figure className="space-y-8">
-                <ParallaxPhoto
-                  src="/media/photo-original.jpg"
-                  alt={t('about.photoAlt')}
-                />
                 <div>
                   <video
                     className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
@@ -174,6 +178,28 @@ function Home({locale}: {locale: string}) {
         </div>
       </section>
 
+      {/* CERTIFICATES */}
+      <section id="certificates" className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <Reveal>
+            <p className="index-label">{t('certs.kicker')}</p>
+            <h2 className="font-[family-name:var(--font-display)] mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('certs.title')}
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-x-10 md:grid-cols-2">
+            {(t.raw('certs.items') as string[]).map((cert, i) => (
+              <Reveal key={cert} delay={i * 0.04}>
+                <div className="hairline-t flex items-baseline gap-4 py-4 last:border-b last:border-[var(--color-hair-light)] dark:last:border-[var(--color-hair-dark)]">
+                  <span className="index-label shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="text-muted-c text-sm leading-relaxed">{cert}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WORK */}
       <section id="work" className="hairline-b">
         <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
@@ -200,6 +226,9 @@ function Home({locale}: {locale: string}) {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 px-2">
+                    <span className="hidden md:inline">
+                      <Sparkline data={p.chartData} />
+                    </span>
                     <span className="index-label hidden rounded-full border border-[var(--color-hair-light)] px-3 py-1 md:inline dark:border-[var(--color-hair-dark)]">
                       {p.fact[loc]}
                     </span>
@@ -225,10 +254,7 @@ function Home({locale}: {locale: string}) {
             </h2>
             <p className="text-muted-c mt-4 max-w-md leading-relaxed">{t('contact.body')}</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <a href="mailto:ahmedmo77766@gmail.com" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
-                <Mail size={18} className="text-[var(--color-accent)]" />
-                <span className="text-sm">ahmedmo77766@gmail.com</span>
-              </a>
+              <CopyEmail email="ahmedmo77766@gmail.com" copyLabel={t('contact.copy')} copiedLabel={t('contact.copied')} />
               <a href="tel:+201069008396" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
                 <Phone size={18} className="text-[var(--color-accent)]" />
                 <span className="text-sm" dir="ltr">+20 106 900 8396</span>
