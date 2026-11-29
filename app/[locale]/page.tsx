@@ -38,7 +38,8 @@ function Home({locale}: {locale: string}) {
                 {t('hero.ctaWork')}
               </Link>
               <a
-                href="mailto:ahmedmo77766@gmail.com"
+                href="/media/ahmed-mohamed-cv.pdf"
+                download="Ahmed-Mohamed-CV.pdf"
                 className="rounded-full border border-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-white"
               >
                 {t('hero.ctaCv')}
