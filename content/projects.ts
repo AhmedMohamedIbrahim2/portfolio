@@ -13,6 +13,7 @@ export type Project = {
   outcome: LocalText[];
   repo: string;
   kaggle?: string;
+  shots?: string[];
   chart: 'bars' | 'donut' | 'line' | 'kpi';
   chartData: {label: string; value: number}[];
 };
@@ -22,6 +23,7 @@ export const projects: Project[] = [
     slug: 'sales-analytics-dashboard',
     repo: 'https://github.com/AhmedMohamedIbrahim2/sales-analytics-dashboard',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/sales-dataset',
+    shots: ['/media/projects/sales-1.png', '/media/projects/sales-2.png', '/media/projects/sales-3.png', '/media/projects/sales-4.png', '/media/projects/sales-5.png'],
     index: '01',
     year: '2024',
     title: {en: 'Sales Analytics Dashboard', ar: 'لوحة تحليلات المبيعات'},
@@ -30,7 +32,7 @@ export const projects: Project[] = [
       ar: 'تقرير Power BI من أربع صفحات مبني على نموذج مخطط نجمي، مصمم للاستكشاف.',
     },
     tools: ['Power BI', 'Power Query', 'DAX'],
-    fact: {en: '4 pages · star schema', ar: '٤ صفحات · مخطط نجمي'},
+    fact: {en: '90.58M sales · 49.5K orders', ar: '٩٠٫٥٨ مليون مبيعات · ٤٩٫٥ ألف طلب'},
     context: {
       en: 'Sales data lived in flat tables that were hard to slice. The goal: a report a manager can open and answer questions from in seconds, not hours.',
       ar: 'كانت بيانات المبيعات موجودة في جداول مسطحة يصعب تقطيعها. الهدف: تقرير يفتحه المدير ويجيب على أسئلته في ثوانٍ، لا ساعات.',
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     ],
     outcome: [
       {en: 'A single report replaced several static exports; filtering by country, product or period happens in one click.', ar: 'حل تقرير واحد محل عدة ملفات ثابتة؛ وأصبحت الفلترة حسب الدولة أو المنتج أو الفترة بضغطة واحدة.'},
+      {en: 'Electronics and Home Appliances drove about 96% of the 90.58M in total sales analyzed.', ar: 'شكّلت الإلكترونيات والأجهزة المنزلية نحو ٩٦٪ من إجمالي المبيعات البالغ ٩٠٫٥٨ مليون.'},
     ],
     chart: 'bars',
     chartData: [
@@ -54,7 +57,7 @@ export const projects: Project[] = [
   {
     slug: 'bmw-car-sales-dashboard',
     repo: 'https://github.com/AhmedMohamedIbrahim2/bmw-car-sales-dashboard',
-    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
+    shots: ['/media/projects/bmw-1.png', '/media/projects/bmw-2.png', '/media/projects/bmw-3.png', '/media/projects/bmw-4.png', '/media/projects/bmw-5.png'],
     index: '02',
     year: '2024',
     title: {en: 'BMW Car Sales Dashboard', ar: 'لوحة مبيعات سيارات BMW'},
@@ -63,7 +66,7 @@ export const projects: Project[] = [
       ar: 'صفحة رئيسية وصفحة لكل موديل، وبيانات نظيفة في الأساس.',
     },
     tools: ['Power BI', 'Excel'],
-    fact: {en: '$371M+ YTD · 23,906 rows', ar: '+371 مليون دولار · ٢٣٩٠٦ صف'},
+    fact: {en: '50,000 rows · 4 models', ar: '٥٠ ألف صف · ٤ موديلات'},
     context: {
       en: 'BMW sales records (2022-2024) came with mixed-type fields and inconsistent formats that made quick analysis unreliable.',
       ar: 'جاءت سجلات مبيعات BMW (2022-2024) بحقول مختلطة الأنواع وصيغ غير متسقة جعلت التحليل السريع غير موثوق.',
@@ -74,6 +77,7 @@ export const projects: Project[] = [
     ],
     outcome: [
       {en: 'Model-level comparison became a one-page read instead of a spreadsheet exercise.', ar: 'أصبحت المقارنة بين الموديلات قراءة صفحة واحدة بدلًا من تمرين في الجداول.'},
+      {en: 'The X6 led total price value at 72.97M, ahead of the X3, i8 and M3; blue topped sales for the X6, X3 and i8, grey for the M3.', ar: 'تصدّر X6 إجمالي قيمة المبيعات بـ72.97 مليون، يليه X3 وi8 وM3؛ وكان الأزرق الأعلى مبيعًا لـX6 وX3 وi8، والرمادي لـM3.'},
     ],
     chart: 'donut',
     chartData: [

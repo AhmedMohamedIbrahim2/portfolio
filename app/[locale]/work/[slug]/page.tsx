@@ -124,6 +124,27 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
         </div>
       </section>
 
+      {project.shots && (
+        <section className="hairline-b">
+          <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+            <p className="index-label">{t('screens')}</p>
+            <div className="mt-8 space-y-6">
+              {project.shots.map((shot, i) => (
+                <Reveal key={shot} delay={i * 0.05}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={shot}
+                    alt={`${project.title[loc]} - page ${i + 1}`}
+                    className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
+                    loading="lazy"
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section>
         <div className="mx-auto max-w-5xl px-6 py-14">
           <Link href={`/work/${next.slug}`} className="group flex items-center justify-between">
