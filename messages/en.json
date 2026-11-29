@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "Ahmed Mohamed - Data Analyst",
+    "description": "Field notes of a data analyst in Cairo: dashboards, analysis and case studies in Power BI, SQL and Python."
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "hero": {
+    "kicker": "Field notes / Data analyst",
+    "name": "Ahmed Mohamed",
+    "role": "Data Analyst",
+    "intro": "I turn messy data into clear dashboards and decisions, using SQL, Python and Power BI.",
+    "ctaWork": "Read the case studies",
+    "ctaCv": "Download CV",
+    "location": "Cairo, Egypt"
+  },
+  "about": {
+    "kicker": "01 / About",
+    "title": "Analysis you can read like a story",
+    "body": "Data Analyst with a Computer Science and AI degree and hands-on experience turning raw data into clear business insights. Strong in Python (Pandas, NumPy), SQL and exploratory data analysis, with a portfolio of interactive Power BI and Tableau dashboards built on star-schema models. Currently working as a Fraud Monitoring Analyst at a digital payments company, with additional experience reviewing and validating AI-generated code and analyzing agent errors. Known for communicating findings simply to support decision-making.",
+    "reel": "Data, in motion - rendered with Remotion",
+    "skillsTitle": "Toolbox",
+    "skills": {
+      "programming": "Programming",
+      "analysis": "Data Analysis",
+      "viz": "Visualization",
+      "db": "Databases",
+      "concepts": "Concepts",
+      "soft": "Soft Skills",
+      "lang": "Languages"
+    }
+  },
+  "experience": {
+    "kicker": "02 / Experience",
+    "title": "Where I work",
+    "jobs": {
+      "taly": {
+        "role": "Fraud Monitoring Analyst",
+        "company": "Taly for Digital Payments - Cairo",
+        "period": "10/2026 - Present",
+        "points": [
+          "Monitor and analyze digital payment transactions to detect suspicious activity and potential fraud patterns.",
+          "Review and investigate flagged alerts, and escalate confirmed fraud cases in line with company procedures.",
+          "Use data analysis to identify anomalies and help improve fraud monitoring rules."
+        ]
+      },
+      "aligner": {
+        "role": "AI-Driven Code Tasking & PR Readiness Engineer",
+        "company": "Aligner platform - Cairo",
+        "period": "11/2024 - Present",
+        "points": [
+          "Contribute to AI-assisted development workflows covering code tasking, human preference alignment and pull request readiness.",
+          "Assess and improve code quality and agent performance across ATC, Code Human Preference and Agent Error Analysis projects.",
+          "Review, validate and refine code outputs to prepare reliable pull requests.",
+          "Analyze agent errors and implementation issues to improve workflow accuracy and consistency."
+        ]
+      }
+    },
+    "education": {
+      "kicker": "Education",
+      "degree": "Bachelor's Degree in Computer Science and Artificial Intelligence",
+      "school": "Helwan University - Cairo",
+      "period": "10/2020 - 06/2024",
+      "coursework": "Relevant coursework: Data Science, Probability & Statistics, Data Visualization, Software Engineering."
+    },
+    "certsTitle": "Certificates",
+    "certs": [
+      "IBM Data Analyst Professional Certificate - Coursera",
+      "Business Analytics with Excel - Simplilearn",
+      "Google Developer Student Clubs - Arab Open University",
+      "ChatGPT + Excel: Master Data, Make Decisions, Tell Stories - Coursera",
+      "ALX AI Career Essentials Data Science - Instant Software Solutions",
+      "Database Fundamentals - MaharaTech - ITI Mooca",
+      "Data Cleaning - Kaggle",
+      "NASA Space Apps Challenges - NASA",
+      "Python Programming Basics - MaharaTech - ITI Mooca"
+    ],
+    "nasa": {
+      "title": "NASA Space Apps Hackathon, Banha - 4th Place Winner",
+      "points": [
+        "Analyzed large-scale NASA datasets using data analysis techniques.",
+        "Delivered actionable insights under tight deadlines in a team environment."
+      ]
+    }
+  },
+  "work": {
+    "kicker": "03 / Selected work",
+    "title": "Case studies",
+    "readCase": "Read case study",
+    "context": "Context",
+    "approach": "Approach",
+    "outcome": "Outcome",
+    "toolsLabel": "Tools",
+    "backToWork": "Back to all work",
+    "nextProject": "Next case study"
+  },
+  "contact": {
+    "kicker": "04 / Contact",
+    "title": "Let's talk data",
+    "body": "Open to data analyst roles and freelance dashboard work. The fastest way to reach me:",
+    "email": "Email",
+    "phone": "Phone",
+    "linkedin": "LinkedIn",
+    "kaggle": "Kaggle"
+  },
+  "footer": {
+    "note": "Designed and built by Ahmed Mohamed. Animated with Motion Canvas, video rendered with Remotion, 3D with React Three Fiber.",
+    "rights": "All rights reserved."
+  }
+}

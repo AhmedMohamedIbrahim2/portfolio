@@ -1,0 +1,119 @@
+import {useTranslations} from 'next-intl';
+import {setRequestLocale} from 'next-intl/server';
+import {notFound} from 'next/navigation';
+import {Link} from '@/i18n/navigation';
+import {ArrowLeft, ArrowRight, ArrowUpRight} from 'lucide-react';
+import {projects} from '@/content/projects';
+import {ProjectChart} from '@/components/charts';
+import {Reveal} from '@/components/reveal';
+
+export function generateStaticParams() {
+  return projects.flatMap((p) => [
+    {locale: 'en', slug: p.slug},
+    {locale: 'ar', slug: p.slug},
+  ]);
+}
+
+export default async function CaseStudyPage({params}: {params: Promise<{locale: string; slug: string}>}) {
+  const {locale, slug} = await params;
+  setRequestLocale(locale);
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
+  const idx = projects.indexOf(project);
+  const next = projects[(idx + 1) % projects.length];
+  return <CaseStudy locale={locale} slug={slug} nextSlug={next.slug} />;
+}
+
+function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; nextSlug: string}) {
+  const t = useTranslations('work');
+  const loc = locale as 'en' | 'ar';
+  const project = projects.find((p) => p.slug === slug)!;
+  const next = projects.find((p) => p.slug === nextSlug)!;
+
+  return (
+    <article>
+      <section className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
+          <Link href="/#work" className="index-label inline-flex items-center gap-2 transition-colors hover:text-[var(--color-accent)]">
+            <ArrowLeft size={14} className="rtl:-scale-x-100" />
+            {t('backToWork')}
+          </Link>
+          <Reveal>
+            <p className="index-label mt-10">
+              {t('kicker')} - {project.index}
+            </p>
+            <h1 className="font-[family-name:var(--font-display)] mt-4 max-w-2xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+              {project.title[loc]}
+            </h1>
+            <p className="text-muted-c mt-4 max-w-xl text-lg leading-relaxed">{project.tagline[loc]}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {project.tools.map((tool) => (
+                <span key={tool} className="index-label rounded-full border border-[var(--color-accent)]/50 px-3 py-1">
+                  {tool}
+                </span>
+              ))}
+              <span className="index-label opacity-60">{project.year}</span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="hairline-b">
+        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 md:grid-cols-[200px_1fr] md:py-16">
+          <p className="index-label pt-1">{t('context')}</p>
+          <Reveal>
+            <p className="text-muted-c max-w-2xl text-lg leading-relaxed">{project.context[loc]}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="hairline-b">
+        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 md:grid-cols-[200px_1fr] md:py-16">
+          <p className="index-label pt-1">{t('approach')}</p>
+          <div className="space-y-6">
+            {project.approach.map((step, i) => (
+              <Reveal key={i} delay={i * 0.06}>
+                <div className="flex gap-4">
+                  <span className="index-label pt-1">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="text-muted-c max-w-2xl leading-relaxed">{step[loc]}</p>
+                </div>
+              </Reveal>
+            ))}
+            <Reveal delay={0.1}>
+              <div className="rounded-xl border border-[var(--color-hair-light)] p-6 dark:border-[var(--color-hair-dark)]">
+                <ProjectChart project={project} />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="hairline-b">
+        <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 md:grid-cols-[200px_1fr] md:py-16">
+          <p className="index-label pt-1">{t('outcome')}</p>
+          <div className="space-y-4">
+            {project.outcome.map((o, i) => (
+              <Reveal key={i}>
+                <p className="font-[family-name:var(--font-display)] max-w-2xl text-xl leading-relaxed">{o[loc]}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="mx-auto max-w-5xl px-6 py-14">
+          <Link href={`/work/${next.slug}`} className="group flex items-center justify-between">
+            <div>
+              <p className="index-label">{t('nextProject')}</p>
+              <p className="font-[family-name:var(--font-display)] mt-2 text-3xl font-semibold tracking-tight transition-colors group-hover:text-[var(--color-accent)]">
+                {next.title[loc]}
+              </p>
+            </div>
+            <ArrowRight className="text-[var(--color-accent)] transition-transform group-hover:translate-x-1 rtl:-scale-x-100" size={28} />
+          </Link>
+        </div>
+      </section>
+    </article>
+  );
+}

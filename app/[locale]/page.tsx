@@ -1,0 +1,223 @@
+import {useTranslations} from 'next-intl';
+import {setRequestLocale} from 'next-intl/server';
+import {Link} from '@/i18n/navigation';
+import {ArrowUpRight, Mail, Phone, Globe} from 'lucide-react';
+import {Hero3DWrapper} from '@/components/hero-3d-wrapper';
+import {Reveal} from '@/components/reveal';
+import {projects} from '@/content/projects';
+
+export default async function HomePage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  setRequestLocale(locale);
+  return <Home locale={locale} />;
+}
+
+function Home({locale}: {locale: string}) {
+  const t = useTranslations();
+  const loc = locale as 'en' | 'ar';
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="hairline-b">
+        <div className="mx-auto grid max-w-5xl gap-8 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
+          <div>
+            <p className="index-label">{t('hero.kicker')}</p>
+            <h1 className="font-[family-name:var(--font-display)] mt-4 text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
+              {t('hero.name')}
+            </h1>
+            <p className="mt-3 text-xl text-[var(--color-accent)]">{t('hero.role')}</p>
+            <p className="text-muted-c mt-5 max-w-md text-lg leading-relaxed">{t('hero.intro')}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#work"
+                className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              >
+                {t('hero.ctaWork')}
+              </Link>
+              <a
+                href="mailto:ahmedmo77766@gmail.com"
+                className="rounded-full border border-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-white"
+              >
+                {t('hero.ctaCv')}
+              </a>
+            </div>
+            <p className="index-label mt-8 opacity-70">{t('hero.location')}</p>
+          </div>
+          <Reveal delay={0.15}>
+            <Hero3DWrapper />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <Reveal>
+            <p className="index-label">{t('about.kicker')}</p>
+            <h2 className="font-[family-name:var(--font-display)] mt-3 max-w-xl text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('about.title')}
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-10 md:grid-cols-2">
+            <Reveal delay={0.1}>
+              <p className="text-muted-c leading-relaxed">{t('about.body')}</p>
+              <h3 className="index-label mt-8">{t('about.skillsTitle')}</h3>
+              <dl className="mt-4 space-y-3 text-sm">
+                {(['programming', 'analysis', 'viz', 'db', 'concepts', 'soft', 'lang'] as const).map((k) => (
+                  <div key={k} className="flex gap-3">
+                    <dt className="index-label w-28 shrink-0 pt-0.5 opacity-80">{t(`about.skills.${k}`)}</dt>
+                    <dd className="text-muted-c">
+                      {k === 'programming' && 'Python, SQL'}
+                      {k === 'analysis' && 'Pandas, NumPy, Data Cleaning, EDA, Statistics'}
+                      {k === 'viz' && 'Power BI (DAX, Power Query), Tableau, Excel (Pivot Tables, Dashboards)'}
+                      {k === 'db' && 'MySQL / SQL Server'}
+                      {k === 'concepts' && 'Data Modeling (Star Schema), ETL Pipelines'}
+                      {k === 'soft' && (loc === 'ar' ? 'حل المشكلات، التفكير النقدي، التواصل، السرد بالبيانات' : 'Problem Solving, Critical Thinking, Communication, Storytelling with Data')}
+                      {k === 'lang' && (loc === 'ar' ? 'العربية (لغة أم)، الإنجليزية' : 'Arabic (Native), English')}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <figure>
+                <video
+                  className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
+                  src="/media/intro.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                />
+                <figcaption className="index-label mt-3 opacity-80">{t('about.reel')}</figcaption>
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience" className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <Reveal>
+            <p className="index-label">{t('experience.kicker')}</p>
+            <h2 className="font-[family-name:var(--font-display)] mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('experience.title')}
+            </h2>
+          </Reveal>
+          <div className="mt-10 space-y-10">
+            {(['taly', 'aligner'] as const).map((job, i) => (
+              <Reveal key={job} delay={i * 0.1}>
+                <article className="grid gap-4 md:grid-cols-[180px_1fr]">
+                  <p className="index-label pt-1 opacity-80">{t(`experience.jobs.${job}.period`)}</p>
+                  <div>
+                    <h3 className="text-xl font-semibold">{t(`experience.jobs.${job}.role`)}</h3>
+                    <p className="text-muted-c mt-1 text-sm">{t(`experience.jobs.${job}.company`)}</p>
+                    <ul className="text-muted-c mt-4 list-disc space-y-2 ps-5 leading-relaxed">
+                      {(t.raw(`experience.jobs.${job}.points`) as string[]).map((point, n) => (
+                        <li key={n}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+            <Reveal delay={0.15}>
+              <article className="grid gap-4 md:grid-cols-[180px_1fr]">
+                <p className="index-label pt-1 opacity-80">{t('experience.education.kicker')}</p>
+                <div>
+                  <h3 className="text-xl font-semibold">{t('experience.education.degree')}</h3>
+                  <p className="text-muted-c mt-1 text-sm">
+                    {t('experience.education.school')} - {t('experience.education.period')}
+                  </p>
+                  <p className="text-muted-c mt-3 text-sm leading-relaxed">{t('experience.education.coursework')}</p>
+                </div>
+              </article>
+            </Reveal>
+            <Reveal delay={0.2}>
+              <article className="rounded-xl border border-[var(--color-accent)]/40 p-6">
+                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--color-accent)]">
+                  {t('experience.nasa.title')}
+                </h3>
+                <ul className="text-muted-c mt-3 list-disc space-y-2 ps-5 leading-relaxed">
+                  <li>{t('experience.nasa.points.0')}</li>
+                  <li>{t('experience.nasa.points.1')}</li>
+                </ul>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* WORK */}
+      <section id="work" className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <Reveal>
+            <p className="index-label">{t('work.kicker')}</p>
+            <h2 className="font-[family-name:var(--font-display)] mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('work.title')}
+            </h2>
+          </Reveal>
+          <div className="mt-8">
+            {projects.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.05}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="hairline-t group flex items-center justify-between gap-4 py-6 transition-colors last:border-b last:border-[var(--color-hair-light)] hover:bg-[var(--color-sand)]/30 dark:last:border-[var(--color-hair-dark)] dark:hover:bg-[var(--color-hair-dark)]/30"
+                >
+                  <div className="flex items-baseline gap-5 px-2">
+                    <span className="index-label">{p.index}</span>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight transition-colors group-hover:text-[var(--color-accent)]">
+                        {p.title[loc]}
+                      </h3>
+                      <p className="text-muted-c mt-1 text-sm">{p.tagline[loc]}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 px-2">
+                    <span className="index-label hidden rounded-full border border-[var(--color-accent)]/50 px-3 py-1 md:inline">
+                      {p.tools[0]}
+                    </span>
+                    <ArrowUpRight className="text-[var(--color-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" size={20} />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact">
+        <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">
+          <Reveal>
+            <p className="index-label">{t('contact.kicker')}</p>
+            <h2 className="font-[family-name:var(--font-display)] mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+              {t('contact.title')}
+            </h2>
+            <p className="text-muted-c mt-4 max-w-md leading-relaxed">{t('contact.body')}</p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <a href="mailto:ahmedmo77766@gmail.com" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
+                <Mail size={18} className="text-[var(--color-accent)]" />
+                <span className="text-sm">ahmedmo77766@gmail.com</span>
+              </a>
+              <a href="tel:+201069008396" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
+                <Phone size={18} className="text-[var(--color-accent)]" />
+                <span className="text-sm" dir="ltr">+20 106 900 8396</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ahmed-mohamed-ibrahim-mohamed-2b6507220" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
+                <Globe size={18} className="text-[var(--color-accent)]" />
+                <span className="text-sm">{t('contact.linkedin')}</span>
+              </a>
+              <a href="https://www.kaggle.com/ahmedmohamedibrahim1" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
+                <span className="index-label text-[var(--color-accent)]">k</span>
+                <span className="text-sm">{t('contact.kaggle')}</span>
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
