@@ -259,7 +259,7 @@ function Home({locale}: {locale: string}) {
                 <Phone size={18} className="text-[var(--color-accent)]" />
                 <span className="text-sm" dir="ltr">+20 106 900 8396</span>
               </a>
-              <a href="https://www.linkedin.com/in/ahmed-mohamed-ibrahim-mohamed-2b6507220" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
+              <a href="https://www.linkedin.com/in/ahmedmohameddata" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-[var(--color-hair-light)] p-4 transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]">
                 <Globe size={18} className="text-[var(--color-accent)]" />
                 <span className="text-sm">{t('contact.linkedin')}</span>
               </a>
