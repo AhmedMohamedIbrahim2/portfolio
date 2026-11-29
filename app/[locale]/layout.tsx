@@ -21,7 +21,29 @@ export function generateStaticParams() {
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'meta'});
-  return {title: t('title'), description: t('description')};
+  const title = t('title');
+  const description = t('description');
+  return {
+    metadataBase: new URL('https://ahmedmohameddata.vercel.app'),
+    title,
+    description,
+    alternates: {canonical: `/${locale}`, languages: {en: '/en', ar: '/ar'}},
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}`,
+      siteName: 'Ahmed Mohamed Ibrahim - Data Analyst',
+      images: [{url: '/media/og.png', width: 1200, height: 630, alt: 'Ahmed Mohamed Ibrahim - Data Analyst'}],
+      locale: locale === 'ar' ? 'ar_AR' : 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/media/og.png'],
+    },
+  };
 }
 
 export default async function LocaleLayout({
