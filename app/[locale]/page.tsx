@@ -3,6 +3,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {ArrowUpRight, Mail, Phone, Globe} from 'lucide-react';
 import {Hero3DWrapper} from '@/components/hero-3d-wrapper';
+import {ParallaxPhoto} from '@/components/parallax-photo';
 import {Reveal} from '@/components/reveal';
 import {projects} from '@/content/projects';
 
@@ -81,16 +82,23 @@ function Home({locale}: {locale: string}) {
               </dl>
             </Reveal>
             <Reveal delay={0.2}>
-              <figure>
-                <video
-                  className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
-                  src="/media/intro.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+              <figure className="space-y-8">
+                <ParallaxPhoto
+                  darkSrc="/media/photo-dark.jpg"
+                  lightSrc="/media/photo-light.jpg"
+                  alt={t('about.photoAlt')}
                 />
-                <figcaption className="index-label mt-3 opacity-80">{t('about.reel')}</figcaption>
+                <div>
+                  <video
+                    className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
+                    src="/media/intro.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                  <figcaption className="index-label mt-3 opacity-80">{t('about.reel')}</figcaption>
+                </div>
               </figure>
             </Reveal>
           </div>
