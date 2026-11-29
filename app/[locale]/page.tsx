@@ -197,6 +197,24 @@ function Home({locale}: {locale: string}) {
               </Reveal>
             ))}
           </div>
+          <Reveal delay={0.1}>
+            <a
+              href="https://www.kaggle.com/ahmedmohamedibrahim1"
+              target="_blank"
+              rel="noreferrer"
+              className="group mt-10 block rounded-xl border border-[var(--color-accent)]/40 p-6 transition-colors hover:border-[var(--color-accent)] md:p-8"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <p className="index-label text-[var(--color-accent)]">{t('certs.kaggleEyebrow')}</p>
+                <span className="index-label opacity-50 transition-opacity group-hover:opacity-100">kaggle.com/ahmedmohamedibrahim1 ↗</span>
+              </div>
+              <p className="font-[family-name:var(--font-display)] mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                {t('certs.kaggleTitle')}
+              </p>
+              <p className="text-muted-c mt-2 max-w-xl text-sm leading-relaxed">{t('certs.kaggleRank')}</p>
+              <p className="index-label mt-4 opacity-70">{t('certs.kaggleStats')}</p>
+            </a>
+          </Reveal>
         </div>
       </section>
 
