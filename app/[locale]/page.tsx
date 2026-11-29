@@ -3,6 +3,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import {ArrowUpRight, Mail, Phone, Globe} from 'lucide-react';
 import {Hero3DWrapper} from '@/components/hero-3d-wrapper';
+import {StatBand} from '@/components/stat-band';
 import {ParallaxPhoto} from '@/components/parallax-photo';
 import {Reveal} from '@/components/reveal';
 import {projects} from '@/content/projects';
@@ -44,11 +45,26 @@ function Home({locale}: {locale: string}) {
               </a>
             </div>
             <p className="index-label mt-8 opacity-70">{t('hero.location')}</p>
+            <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/50 px-3 py-1 text-xs text-[var(--color-accent)]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-60"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
+              </span>
+              {t('hero.current')}
+            </p>
           </div>
           <Reveal delay={0.15}>
             <Hero3DWrapper />
           </Reveal>
         </div>
+      </section>
+
+      {/* STATS */}
+      <section className="hairline-b">
+        <StatBand
+          stats={(t.raw('stats.items') as {value: number; suffix?: string; label: string}[])}
+          toolsTicker={(t.raw('stats.ticker') as string[])}
+        />
       </section>
 
       {/* ABOUT */}
@@ -84,8 +100,7 @@ function Home({locale}: {locale: string}) {
             <Reveal delay={0.2}>
               <figure className="space-y-8">
                 <ParallaxPhoto
-                  darkSrc="/media/photo-dark.jpg"
-                  lightSrc="/media/photo-light.jpg"
+                  src="/media/photo-original.jpg"
                   alt={t('about.photoAlt')}
                 />
                 <div>
@@ -184,6 +199,9 @@ function Home({locale}: {locale: string}) {
                     </div>
                   </div>
                   <div className="flex items-center gap-3 px-2">
+                    <span className="index-label hidden rounded-full border border-[var(--color-hair-light)] px-3 py-1 md:inline dark:border-[var(--color-hair-dark)]">
+                      {p.fact[loc]}
+                    </span>
                     <span className="index-label hidden rounded-full border border-[var(--color-accent)]/50 px-3 py-1 md:inline">
                       {p.tools[0]}
                     </span>

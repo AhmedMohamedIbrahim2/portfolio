@@ -6,7 +6,7 @@ import {useRef, useState, useCallback} from 'react';
  * Profile photo with a subtle 3D tilt that follows the pointer,
  * and swaps between dark / light background variants with the theme.
  */
-export function ParallaxPhoto({darkSrc, lightSrc, alt}: {darkSrc: string; lightSrc: string; alt: string}) {
+export function ParallaxPhoto({darkSrc, lightSrc, src, alt}: {darkSrc?: string; lightSrc?: string; src?: string; alt: string}) {
   const ref = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState('perspective(900px) rotateX(0deg) rotateY(0deg)');
 
@@ -35,9 +35,15 @@ export function ParallaxPhoto({darkSrc, lightSrc, alt}: {darkSrc: string; lightS
         className="overflow-hidden rounded-2xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)]"
         style={{transform: 'translateZ(30px)'}}
       >
-        {/* theme-swapped photo */}
-        <img src={lightSrc} alt={alt} className="block w-full dark:hidden" />
-        <img src={darkSrc} alt={alt} className="hidden w-full dark:block" />
+        {/* single photo or theme-swapped variants */}
+        {src ? (
+          <img src={src} alt={alt} className="block w-full" />
+        ) : (
+          <>
+            <img src={lightSrc} alt={alt} className="block w-full dark:hidden" />
+            <img src={darkSrc} alt={alt} className="hidden w-full dark:block" />
+          </>
+        )}
       </div>
       {/* accent ring that floats at a different depth */}
       <div

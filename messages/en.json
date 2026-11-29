@@ -16,7 +16,8 @@
     "intro": "I turn messy data into clear dashboards and decisions, using SQL, Python and Power BI.",
     "ctaWork": "Read the case studies",
     "ctaCv": "Download CV",
-    "location": "Cairo, Egypt"
+    "location": "Cairo, Egypt",
+    "current": "Currently: Fraud Monitoring Analyst at Taly for Digital Payments"
   },
   "about": {
     "kicker": "01 / About",
@@ -111,5 +112,44 @@
   "footer": {
     "note": "Designed and built by Ahmed Mohamed. Animated with Motion Canvas, video rendered with Remotion, 3D with React Three Fiber.",
     "rights": "All rights reserved."
+  },
+  "stats": {
+    "kicker": "By the numbers",
+    "items": [
+      {
+        "value": 4,
+        "suffix": "",
+        "label": "Case studies shipped"
+      },
+      {
+        "value": 149,
+        "suffix": "K+",
+        "label": "Transactions analyzed"
+      },
+      {
+        "value": 7,
+        "suffix": "",
+        "label": "Star-schema dimensions modeled"
+      },
+      {
+        "value": 9,
+        "suffix": "",
+        "label": "Certifications earned"
+      }
+    ],
+    "ticker": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Tableau",
+      "Excel",
+      "MySQL",
+      "Star Schema",
+      "ETL",
+      "EDA"
+    ]
   }
 }

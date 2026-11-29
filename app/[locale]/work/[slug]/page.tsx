@@ -52,6 +52,9 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
                   {tool}
                 </span>
               ))}
+              <span className="index-label rounded-full border border-[var(--color-hair-light)] px-3 py-1 dark:border-[var(--color-hair-dark)]">
+                {project.fact[loc]}
+              </span>
               <span className="index-label opacity-60">{project.year}</span>
             </div>
           </Reveal>

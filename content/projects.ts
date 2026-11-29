@@ -7,6 +7,7 @@ export type Project = {
   title: LocalText;
   tagline: LocalText;
   tools: string[];
+  fact: LocalText;
   context: LocalText;
   approach: LocalText[];
   outcome: LocalText[];
@@ -25,6 +26,7 @@ export const projects: Project[] = [
       ar: 'تقرير Power BI من أربع صفحات مبني على نموذج مخطط نجمي، مصمم للاستكشاف.',
     },
     tools: ['Power BI', 'Power Query', 'DAX'],
+    fact: {en: '4 pages · 7 dimensions', ar: '٤ صفحات · ٧ أبعاد'},
     context: {
       en: 'Sales data lived in flat tables that were hard to slice. The goal: a report a manager can open and answer questions from in seconds, not hours.',
       ar: 'كانت بيانات المبيعات موجودة في جداول مسطحة يصعب تقطيعها. الهدف: تقرير يفتحه المدير ويجيب على أسئلته في ثوانٍ، لا ساعات.',
@@ -55,6 +57,7 @@ export const projects: Project[] = [
       ar: 'صفحة رئيسية وصفحة لكل موديل، وبيانات نظيفة في الأساس.',
     },
     tools: ['Power BI', 'Excel'],
+    fact: {en: '4 models · 2022-2024', ar: '٤ موديلات · ٢٠٢٢-٢٠٢٤'},
     context: {
       en: 'BMW sales records (2022-2024) came with mixed-type fields and inconsistent formats that made quick analysis unreliable.',
       ar: 'جاءت سجلات مبيعات BMW (2022-2024) بحقول مختلطة الأنواع وصيغ غير متسقة جعلت التحليل السريع غير موثوق.',
@@ -84,6 +87,7 @@ export const projects: Project[] = [
       ar: 'تحويل بيانات demographics العملاء إلى توصيات للتسعير والتسويق.',
     },
     tools: ['Excel', 'SQL', 'Tableau'],
+    fact: {en: 'Demographics · segmentation', ar: 'ديموجرافيا · تقسيم الشرائح'},
     context: {
       en: 'A bike retailer wanted to know who actually buys, and why some regions underperform.',
       ar: 'أراد متجر دراجات معرفة من يشتري فعلًا، ولماذا تتأخر بعض المناطق في الأداء.',
@@ -116,6 +120,7 @@ export const projects: Project[] = [
       ar: 'Python للتنقيب، وPower BI للسرد.',
     },
     tools: ['Python', 'Pandas', 'Power BI'],
+    fact: {en: '149K transactions · 3 stores', ar: '١٤٩ ألف معاملة · ٣ فروع'},
     context: {
       en: 'Transaction-level coffee shop data across locations, with no clear picture of when or where revenue peaks.',
       ar: 'بيانات معاملات تفصيلية لمقهى عبر فروع متعددة، دون صورة واضحة عن موعد أو مكان ذروة الإيرادات.',

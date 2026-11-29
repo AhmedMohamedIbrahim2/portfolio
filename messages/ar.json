@@ -16,7 +16,8 @@
     "intro": "أحوّل البيانات المبعثرة إلى لوحات معلومات وقرارات واضحة، باستخدام SQL وPython وPower BI.",
     "ctaWork": "اقرأ دراسات الحالة",
     "ctaCv": "حمّل السيرة الذاتية",
-    "location": "القاهرة، مصر"
+    "location": "القاهرة، مصر",
+    "current": "حاليًا: محلل مراقبة الاحتيال في Taly للمدفوعات الرقمية"
   },
   "about": {
     "kicker": "01 / نبذة",
@@ -111,5 +112,44 @@
   "footer": {
     "note": "صمم وبناه أحمد محمد. الحركة بـ Motion Canvas، والفيديو بـ Remotion، والأبعاد الثلاثية بـ React Three Fiber.",
     "rights": "جميع الحقوق محفوظة."
+  },
+  "stats": {
+    "kicker": "بالأرقام",
+    "items": [
+      {
+        "value": 4,
+        "suffix": "",
+        "label": "دراسات حالة منشورة"
+      },
+      {
+        "value": 149,
+        "suffix": " ألف+",
+        "label": "معاملة تم تحليلها"
+      },
+      {
+        "value": 7,
+        "suffix": "",
+        "label": "أبعاد في المخطط النجمي"
+      },
+      {
+        "value": 9,
+        "suffix": "",
+        "label": "شهادات معتمدة"
+      }
+    ],
+    "ticker": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Tableau",
+      "Excel",
+      "MySQL",
+      "Star Schema",
+      "ETL",
+      "EDA"
+    ]
   }
 }
