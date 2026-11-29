@@ -65,6 +65,17 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
                 {t('viewRepo')}
                 <ArrowUpRight size={12} className="rtl:-scale-x-100" />
               </a>
+              {project.kaggle && (
+                <a
+                  href={project.kaggle}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="index-label inline-flex items-center gap-1 rounded-full border border-[var(--color-hair-light)] px-3 py-1 transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] dark:border-[var(--color-hair-dark)]"
+                >
+                  {t('viewDataset')}
+                  <ArrowUpRight size={12} className="rtl:-scale-x-100" />
+                </a>
+              )}
             </div>
           </Reveal>
         </div>

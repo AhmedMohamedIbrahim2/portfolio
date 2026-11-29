@@ -12,6 +12,7 @@ export type Project = {
   approach: LocalText[];
   outcome: LocalText[];
   repo: string;
+  kaggle?: string;
   chart: 'bars' | 'donut' | 'line' | 'kpi';
   chartData: {label: string; value: number}[];
 };
@@ -20,6 +21,7 @@ export const projects: Project[] = [
   {
     slug: 'sales-analytics-dashboard',
     repo: 'https://github.com/AhmedMohamedIbrahim2/sales-analytics-dashboard',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/sales-dataset',
     index: '01',
     year: '2024',
     title: {en: 'Sales Analytics Dashboard', ar: 'لوحة تحليلات المبيعات'},
@@ -28,7 +30,7 @@ export const projects: Project[] = [
       ar: 'تقرير Power BI من أربع صفحات مبني على نموذج مخطط نجمي، مصمم للاستكشاف.',
     },
     tools: ['Power BI', 'Power Query', 'DAX'],
-    fact: {en: '4 pages · 7 dimensions', ar: '٤ صفحات · ٧ أبعاد'},
+    fact: {en: '4 pages · star schema', ar: '٤ صفحات · مخطط نجمي'},
     context: {
       en: 'Sales data lived in flat tables that were hard to slice. The goal: a report a manager can open and answer questions from in seconds, not hours.',
       ar: 'كانت بيانات المبيعات موجودة في جداول مسطحة يصعب تقطيعها. الهدف: تقرير يفتحه المدير ويجيب على أسئلته في ثوانٍ، لا ساعات.',
@@ -52,6 +54,7 @@ export const projects: Project[] = [
   {
     slug: 'bmw-car-sales-dashboard',
     repo: 'https://github.com/AhmedMohamedIbrahim2/bmw-car-sales-dashboard',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
     index: '02',
     year: '2024',
     title: {en: 'BMW Car Sales Dashboard', ar: 'لوحة مبيعات سيارات BMW'},
@@ -60,7 +63,7 @@ export const projects: Project[] = [
       ar: 'صفحة رئيسية وصفحة لكل موديل، وبيانات نظيفة في الأساس.',
     },
     tools: ['Power BI', 'Excel'],
-    fact: {en: '4 models · 2022-2024', ar: '٤ موديلات · ٢٠٢٢-٢٠٢٤'},
+    fact: {en: '$371M+ YTD · 23,906 rows', ar: '+371 مليون دولار · ٢٣٩٠٦ صف'},
     context: {
       en: 'BMW sales records (2022-2024) came with mixed-type fields and inconsistent formats that made quick analysis unreliable.',
       ar: 'جاءت سجلات مبيعات BMW (2022-2024) بحقول مختلطة الأنواع وصيغ غير متسقة جعلت التحليل السريع غير موثوق.',
@@ -83,6 +86,7 @@ export const projects: Project[] = [
   {
     slug: 'bike-sales-analysis',
     repo: 'https://github.com/AhmedMohamedIbrahim2/bike-sales-analysis',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/bike-sales-dataset',
     index: '03',
     year: '2023',
     title: {en: 'Bike Sales Analysis', ar: 'تحليل مبيعات الدراجات'},
@@ -91,7 +95,7 @@ export const projects: Project[] = [
       ar: 'تحويل بيانات demographics العملاء إلى توصيات للتسعير والتسويق.',
     },
     tools: ['Excel', 'SQL', 'Tableau'],
-    fact: {en: 'Demographics · segmentation', ar: 'ديموجرافيا · تقسيم الشرائح'},
+    fact: {en: 'Buyer demographics · 12 attributes', ar: 'ديموجرافيا المشترين · ١٢ خاصية'},
     context: {
       en: 'A bike retailer wanted to know who actually buys, and why some regions underperform.',
       ar: 'أراد متجر دراجات معرفة من يشتري فعلًا، ولماذا تتأخر بعض المناطق في الأداء.',
@@ -117,6 +121,7 @@ export const projects: Project[] = [
   {
     slug: 'coffee-shop-sales-analysis',
     repo: 'https://github.com/AhmedMohamedIbrahim2/coffee-shop-sales-analysis',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/coffee-shop-sales-dataset',
     index: '04',
     year: '2023',
     title: {en: 'Coffee Shop Sales Analysis', ar: 'تحليل مبيعات مقهى'},
