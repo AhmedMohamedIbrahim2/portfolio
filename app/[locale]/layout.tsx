@@ -61,6 +61,25 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>
       <body className={`${fraunces.variable} ${plex.variable} ${plexArabic.variable} ${jbMono.variable} grain`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Ahmed Mohamed Ibrahim',
+              jobTitle: 'Data Analyst',
+              url: 'https://ahmedmohameddata.vercel.app',
+              image: 'https://ahmedmohameddata.vercel.app/media/photo-original.jpg',
+              address: {'@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG'},
+              sameAs: [
+                'https://www.linkedin.com/in/ahmedmohameddata',
+                'https://github.com/AhmedMohamedIbrahim2',
+                'https://www.kaggle.com/ahmedmohamedibrahim1',
+              ],
+            }),
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <NextIntlClientProvider>
             <SiteHeader />
