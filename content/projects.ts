@@ -11,7 +11,7 @@ export type Project = {
   context: LocalText;
   approach: LocalText[];
   outcome: LocalText[];
-  repo: string;
+  repo?: string;
   kaggle?: string;
   shots?: string[];
   chart: 'bars' | 'donut' | 'line' | 'kpi';
@@ -151,6 +151,73 @@ export const projects: Project[] = [
       {label: 'Astoria', value: 38},
       {label: "Hell's Kitchen", value: 33},
       {label: 'Lower Manhattan', value: 29},
+    ],
+  },
+  {
+    slug: 'car-sales-analysis',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
+    shots: ['/media/projects/car-sales-overview.jpg', '/media/projects/car-sales-details.jpg'],
+    index: '05',
+    year: '2026',
+    title: {en: 'Car Sales Analysis', ar: 'تحليل مبيعات السيارات'},
+    tagline: {
+      en: 'A two-page Power BI report tracking $371M in YTD sales across brands, dealers and regions.',
+      ar: 'تقرير Power BI من صفحتين يتتبع ٣٧١ مليون دولار من المبيعات السنوية عبر العلامات والموزعين والمناطق.',
+    },
+    tools: ['Power BI', 'DAX', 'Power Query'],
+    fact: {en: '$371.2M YTD sales · 13.3K cars sold', ar: '٣٧١٫٢ مليون دولار مبيعات سنوية · ١٣٫٣ ألف سيارة'},
+    context: {
+      en: 'A 23,906-row car sales dataset covering dealers, brands, body styles and regions, with no single view of how the year is actually going.',
+      ar: 'مجموعة بيانات مبيعات سيارات من ٢٣٬٩٠٦ صفوف تغطي الموزعين والعلامات وأنواع الهيكل والمناطق، دون رؤية موحدة لأداء العام.',
+    },
+    approach: [
+      {en: 'Built an Overview page with YTD KPI cards (total sales, average price, cars sold) showing MoM and YoY deltas, a weekly sales trend, body-style and color donuts, a dealer-region map and a company performance table.', ar: 'بنيت صفحة نظرة عامة ببطاقات مؤشرات سنوية (إجمالي المبيعات، متوسط السعر، السيارات المباعة) مع فروق شهرية وسنوية، واتجاه أسبوعي للمبيعات، ورسوم دائرية لنوع الهيكل واللون، وخريطة لمناطق الموزعين، وجدول أداء للشركات.'},
+      {en: 'Added a Details page with the full transaction table, kept consistent with the same KPI cards and global filters for body style, dealer, transmission and engine.', ar: 'أضفت صفحة تفاصيل بجدول المعاملات الكامل، متسقة مع نفس بطاقات المؤشرات وفلاتر عامة لنوع الهيكل والموزع وناقل الحركة والمحرك.'},
+      {en: 'Wrote DAX time-intelligence measures (TOTALYTD, TOTALMTD, SAMEPERIODLASTYEAR) on a dark, card-based layout.', ar: 'كتبت مقاييس DAX للحسابات الزمنية (TOTALYTD وTOTALMTD وSAMEPERIODLASTYEAR) على تصميم داكن ببطاقات.'},
+    ],
+    outcome: [
+      {en: 'YTD sales of $371.2M and 13.3K cars sold, up 23.59% and 19.73% year over year, readable at a glance from the first page.', ar: 'مبيعات سنوية بقيمة ٣٧١٫٢ مليون دولار و١٣٫٣ ألف سيارة مباعة، بنمو ٢٣٫٥٩٪ و١٩٫٧٣٪ عن العام السابق، تظهر بوضوح من الصفحة الأولى.'},
+      {en: 'Chevrolet leads company sales with 1,043 cars and $27.1M, ahead of Dodge and Ford.', ar: 'تتصدر شيفروليه مبيعات الشركات بـ١٬٠٤٣ سيارة و٢٧٫١ مليون دولار، متقدمة على دودج وفورد.'},
+    ],
+    chart: 'bars',
+    chartData: [
+      {label: 'Chevy', value: 1043},
+      {label: 'Dodge', value: 949},
+      {label: 'Ford', value: 886},
+      {label: 'Chrysler', value: 618},
+    ],
+  },
+  {
+    slug: 'pizza-sales-analysis',
+    kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/pizza-sales-dataset',
+    shots: ['/media/projects/pizza-sales-dashboard.jpg'],
+    index: '06',
+    year: '2026',
+    title: {en: 'Pizza Sales Analysis', ar: 'تحليل مبيعات البيتزا'},
+    tagline: {
+      en: 'SQL under the hood, an Excel dashboard on top, tracking $817K in pizza revenue.',
+      ar: 'استعلامات SQL في الأساس ولوحة Excel في الواجهة، لتتبع ٨١٧ ألف دولار من إيرادات البيتزا.',
+    },
+    tools: ['Excel', 'SQL'],
+    fact: {en: '$817K revenue · 21,350 orders', ar: '٨١٧ ألف دولار إيرادات · ٢١٬٣٥٠ طلبًا'},
+    context: {
+      en: 'A pizza chain order history held answers about when customers buy and what they prefer, but only as raw transactions.',
+      ar: 'كان سجل طلبات سلسلة بيتزا يحمل إجابات عن مواعيد الشراء وتفضيلات العملاء، لكن في صورة معاملات خام فقط.',
+    },
+    approach: [
+      {en: 'Aggregated revenue, orders and quantities with SQL, then built an interactive Excel dashboard with KPI cards and a timeline slicer.', ar: 'جمّعت الإيرادات والطلبات والكميات باستعلامات SQL، ثم بنيت لوحة Excel تفاعلية ببطاقات مؤشرات وشريط تصفية زمني.'},
+      {en: 'Charted daily and hourly order trends, sales by category and size, and the top and bottom five sellers.', ar: 'رسمت اتجاهات الطلبات اليومية والساعية، والمبيعات حسب الفئة والحجم، وأفضل وأسوأ خمسة منتجات مبيعًا.'},
+    ],
+    outcome: [
+      {en: 'Orders peak on Friday and Saturday evenings, with the busiest hours from 12-1pm and 4-8pm.', ar: 'تبلغ الطلبات ذروتها مساء الجمعة والسبت، وأكثر الساعات ازدحامًا من ١٢-١ ظهرًا ومن ٤-٨ مساءً.'},
+      {en: 'The Classic Deluxe is the best seller (2,453 pizzas) while the Brie Carre sits at the bottom (490), a clear target for menu and promo decisions.', ar: 'كلاسيك ديلوكس هي الأعلى مبيعًا (٢٬٤٥٣ بيتزا) بينما بري كاريه في القاع (٤٩٠)، ما يعطي هدفًا واضحًا لقرارات القائمة والعروض.'},
+    ],
+    chart: 'donut',
+    chartData: [
+      {label: 'Large', value: 45.9},
+      {label: 'Medium', value: 30.5},
+      {label: 'Regular', value: 21.8},
+      {label: 'X-Large', value: 1.7},
     ],
   },
 ];
