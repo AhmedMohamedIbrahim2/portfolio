@@ -155,6 +155,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'car-sales-analysis',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/car-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
     shots: ['/media/projects/car-sales-overview.jpg', '/media/projects/car-sales-details.jpg'],
     index: '05',
@@ -189,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pizza-sales-analysis',
+    repo: 'https://github.com/AhmedMohamedIbrahim2/pizza-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/pizza-sales-dataset',
     shots: ['/media/projects/pizza-sales-dashboard.jpg'],
     index: '06',
