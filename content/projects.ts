@@ -14,7 +14,6 @@ export type Project = {
   repo?: string;
   kaggle?: string;
   shots?: string[];
-  stats?: {value: LocalText; label: LocalText}[];
   chart: 'bars' | 'donut' | 'line' | 'kpi';
   chartData: {label: string; value: number}[];
 };
@@ -25,11 +24,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/AhmedMohamedIbrahim2/sales-analytics-dashboard',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/sales-dataset',
     shots: ['/media/projects/sales-1.png', '/media/projects/sales-2.png', '/media/projects/sales-3.png', '/media/projects/sales-4.png', '/media/projects/sales-5.png'],
-    stats: [
-      {value: {en: '90.58M', ar: '٩٠٫٥٨ مليون'}, label: {en: 'total sales analyzed', ar: 'إجمالي المبيعات المحللة'}},
-      {value: {en: '49.5K', ar: '٤٩٫٥ ألف'}, label: {en: 'transactions modeled', ar: 'معاملة في النموذج'}},
-      {value: {en: '~96%', ar: '~٩٦٪'}, label: {en: 'of revenue from Electronics & Home Appliances', ar: 'من الإيرادات من الإلكترونيات والأجهزة المنزلية'}},
-    ],
     index: '01',
     year: '2024',
     title: {en: 'Sales Analytics Dashboard', ar: 'لوحة تحليلات المبيعات'},
@@ -64,11 +58,6 @@ export const projects: Project[] = [
     slug: 'bmw-car-sales-dashboard',
     repo: 'https://github.com/AhmedMohamedIbrahim2/bmw-car-sales-dashboard',
     shots: ['/media/projects/bmw-1.png', '/media/projects/bmw-2.png', '/media/projects/bmw-3.png', '/media/projects/bmw-4.png', '/media/projects/bmw-5.png'],
-    stats: [
-      {value: {en: '50,000', ar: '٥٠٬٠٠٠'}, label: {en: 'rows cleaned & modeled', ar: 'صف تم تنظيفه ونمذجته'}},
-      {value: {en: '4', ar: '٤'}, label: {en: 'model pages (M3, i8, X3, X6)', ar: 'صفحات للموديلات (M3 وi8 وX3 وX6)'}},
-      {value: {en: '72.97M', ar: '٧٢٫٩٧ مليون'}, label: {en: 'top model total value (X6)', ar: 'أعلى قيمة لموديل (X6)'}},
-    ],
     index: '02',
     year: '2024',
     title: {en: 'BMW Car Sales Dashboard', ar: 'لوحة مبيعات سيارات BMW'},
@@ -139,11 +128,6 @@ export const projects: Project[] = [
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/coffee-shop-sales-dataset',
     index: '04',
     year: '2023',
-    stats: [
-      {value: {en: '149K', ar: '١٤٩ ألف'}, label: {en: 'transactions analyzed', ar: 'معاملة تم تحليلها'}},
-      {value: {en: '3', ar: '٣'}, label: {en: 'store locations compared', ar: 'فروع تمت مقارنتها'}},
-      {value: {en: '#1', ar: '#١'}, label: {en: 'top location: Astoria', ar: 'الفرع الأول: أستوريا'}},
-    ],
     title: {en: 'Coffee Shop Sales Analysis', ar: 'تحليل مبيعات مقهى'},
     tagline: {
       en: 'Python for the digging, Power BI for the telling.',
@@ -174,11 +158,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/AhmedMohamedIbrahim2/car-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
     shots: ['/media/projects/car-sales-overview.jpg', '/media/projects/car-sales-details.jpg'],
-    stats: [
-      {value: {en: '$371.2M', ar: '٣٧١٫٢ مليون$'}, label: {en: 'YTD total sales', ar: 'إجمالي المبيعات السنوية'}},
-      {value: {en: '13.3K', ar: '١٣٫٣ ألف'}, label: {en: 'cars sold YTD', ar: 'سيارة مباعة هذا العام'}},
-      {value: {en: '+23.59%', ar: '+٢٣٫٥٩٪'}, label: {en: 'sales growth YoY', ar: 'نمو المبيعات السنوي'}},
-    ],
     index: '05',
     year: '2026',
     title: {en: 'Car Sales Analysis', ar: 'تحليل مبيعات السيارات'},
@@ -214,11 +193,6 @@ export const projects: Project[] = [
     repo: 'https://github.com/AhmedMohamedIbrahim2/pizza-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/pizza-sales-dataset',
     shots: ['/media/projects/pizza-sales-dashboard.jpg'],
-    stats: [
-      {value: {en: '$817,860', ar: '٨١٧٬٨٦٠$'}, label: {en: 'total revenue', ar: 'إجمالي الإيرادات'}},
-      {value: {en: '21,350', ar: '٢١٬٣٥٠'}, label: {en: 'orders analyzed', ar: 'طلب تم تحليله'}},
-      {value: {en: '$38.31', ar: '٣٨٫٣١$'}, label: {en: 'average order value', ar: 'متوسط قيمة الطلب'}},
-    ],
     index: '06',
     year: '2026',
     title: {en: 'Pizza Sales Analysis', ar: 'تحليل مبيعات البيتزا'},

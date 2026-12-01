@@ -83,23 +83,6 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
         </div>
       </section>
 
-      {project.stats && (
-        <section className="hairline-b">
-          <div className="mx-auto grid max-w-5xl gap-px px-6 md:grid-cols-3">
-            {project.stats.map((stat, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <div className="py-8 md:py-10 md:pe-8">
-                  <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--color-accent)] md:text-4xl">
-                    {stat.value[loc]}
-                  </p>
-                  <p className="index-label mt-2">{stat.label[loc]}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-
       <section className="hairline-b">
         <div className="mx-auto grid max-w-5xl gap-10 px-6 py-14 md:grid-cols-[200px_1fr] md:py-16">
           <p className="index-label pt-1">{t('context')}</p>
