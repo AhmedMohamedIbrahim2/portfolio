@@ -243,16 +243,29 @@ function Home({locale}: {locale: string}) {
                       <p className="text-muted-c mt-1 text-sm">{p.tagline[loc]}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 px-2">
-                    <span className="hidden md:inline">
+                  <div className="relative flex items-center gap-3 px-2">
+                    <span className={`hidden items-center gap-3 md:flex${p.shots?.length ? ' transition-opacity duration-300 group-hover:opacity-0' : ''}`}>
                       <Sparkline data={p.chartData} />
+                      <span className="index-label rounded-full border border-[var(--color-hair-light)] px-3 py-1 dark:border-[var(--color-hair-dark)]">
+                        {p.fact[loc]}
+                      </span>
+                      <span className="index-label rounded-full border border-[var(--color-accent)]/50 px-3 py-1">
+                        {p.tools[0]}
+                      </span>
                     </span>
-                    <span className="index-label hidden rounded-full border border-[var(--color-hair-light)] px-3 py-1 md:inline dark:border-[var(--color-hair-dark)]">
-                      {p.fact[loc]}
-                    </span>
-                    <span className="index-label hidden rounded-full border border-[var(--color-accent)]/50 px-3 py-1 md:inline">
-                      {p.tools[0]}
-                    </span>
+                    {p.shots?.length ? (
+                      <span className="pointer-events-none absolute end-8 top-1/2 z-10 hidden w-52 -translate-y-1/2 scale-95 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 md:block">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={p.shots[0]}
+                          alt={`${p.title[loc]} dashboard`}
+                          loading="lazy"
+                          width={416}
+                          height={260}
+                          className="aspect-[16/10] w-full rounded-md border border-[var(--color-hair-light)] object-cover object-top shadow-lg dark:border-[var(--color-hair-dark)]"
+                        />
+                      </span>
+                    ) : null}
                     <ArrowUpRight className="text-[var(--color-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" size={20} />
                   </div>
                 </Link>
