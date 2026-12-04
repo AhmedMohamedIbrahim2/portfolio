@@ -1,6 +1,7 @@
 import {useTranslations} from 'next-intl';
 import {setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
+import {ShotLightbox} from '@/components/shot-lightbox';
 import {Link} from '@/i18n/navigation';
 import {ArrowLeft, ArrowRight, ArrowUpRight} from 'lucide-react';
 import {projects} from '@/content/projects';
@@ -148,12 +149,11 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
             <div className="mt-8 space-y-6">
               {project.shots.map((shot, i) => (
                 <Reveal key={shot} delay={i * 0.05}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <ShotLightbox
                     src={shot}
                     alt={`${project.title[loc]} - page ${i + 1}`}
-                    className="w-full rounded-xl border border-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)]"
-                    loading="lazy"
+                    enlargeLabel={t('enlarge')}
+                    closeLabel={t('closeViewer')}
                   />
                 </Reveal>
               ))}

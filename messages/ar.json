@@ -91,7 +91,9 @@
     "nextProject": "دراسة الحالة التالية",
     "screens": "صفحات اللوحة",
     "viewDataset": "مجموعة البيانات على Kaggle",
-    "viewRepo": "المستودع على GitHub"
+    "viewRepo": "المستودع على GitHub",
+    "enlarge": "تكبير",
+    "closeViewer": "إغلاق"
   },
   "contact": {
     "kicker": "05 / تواصل",

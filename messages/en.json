@@ -91,7 +91,9 @@
     "nextProject": "Next case study",
     "screens": "Dashboard pages",
     "viewDataset": "Dataset on Kaggle",
-    "viewRepo": "View repository"
+    "viewRepo": "View repository",
+    "enlarge": "Enlarge",
+    "closeViewer": "Close"
   },
   "contact": {
     "kicker": "05 / Contact",
