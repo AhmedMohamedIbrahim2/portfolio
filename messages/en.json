@@ -93,7 +93,12 @@
     "viewDataset": "Dataset on Kaggle",
     "viewRepo": "View repository",
     "enlarge": "Enlarge",
-    "closeViewer": "Close"
+    "closeViewer": "Close",
+    "ctaKicker": "Hiring for a data role",
+    "ctaTitle": "This is the kind of work I do every day.",
+    "ctaBody": "The CV is one click away. Or write to me about the role and I will reply.",
+    "ctaCv": "Download CV",
+    "ctaEmail": "Email me"
   },
   "contact": {
     "kicker": "05 / Contact",

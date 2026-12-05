@@ -3,7 +3,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {ShotLightbox} from '@/components/shot-lightbox';
 import {Link} from '@/i18n/navigation';
-import {ArrowLeft, ArrowRight, ArrowUpRight} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ArrowUpRight, Download, Mail} from 'lucide-react';
 import {projects} from '@/content/projects';
 import {ProjectChart} from '@/components/charts';
 import {Reveal} from '@/components/reveal';
@@ -161,6 +161,37 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
           </div>
         </section>
       )}
+
+      <section className="hairline-b">
+        <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+          <div className="flex flex-col gap-8 rounded-xl border border-[var(--color-accent)]/40 p-8 md:flex-row md:items-end md:justify-between md:p-10">
+            <div>
+              <p className="index-label text-[var(--color-accent)]">{t('ctaKicker')}</p>
+              <p className="font-[family-name:var(--font-display)] mt-3 max-w-md text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+                {t('ctaTitle')}
+              </p>
+              <p className="text-muted-c mt-2 max-w-sm text-sm leading-relaxed">{t('ctaBody')}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <a
+                href="/media/ahmed-mohamed-cv.pdf"
+                download="Ahmed-Mohamed-CV.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+              >
+                <Download size={15} />
+                {t('ctaCv')}
+              </a>
+              <a
+                href="mailto:ahmedmo77766@gmail.com"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-white"
+              >
+                <Mail size={15} />
+                {t('ctaEmail')}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section>
         <div className="mx-auto max-w-5xl px-6 py-14">
