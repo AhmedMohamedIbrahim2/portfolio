@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "rows": 23906,
+    "firstSale": "2022-01-02",
+    "lastSale": "2023-12-31",
+    "source": "https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard",
+    "license": "Apache 2.0",
+    "note": "Aggregates computed at build time from the same 23,906-row dataset behind the dashboard. No customer-level rows are published."
+  },
+  "totals": {
+    "sales": 671525465.0,
+    "cars": 23906,
+    "avgPrice": 28090.25,
+    "dealers": 28,
+    "companies": 30,
+    "models": 154,
+    "regions": 7
+  },
+  "yoy": {
+    "y2022": {
+      "sales": 300340345.0,
+      "cars": 10645,
+      "avgPrice": 28214.22
+    },
+    "y2023": {
+      "sales": 371185120.0,
+      "cars": 13261,
+      "avgPrice": 27990.73
+    },
+    "growthPct": 23.59
+  },
+  "monthly": [
+    {
+      "m": "2022-01",
+      "sales": 8931920.0,
+      "cars": 315
+    },
+    {
+      "m": "2022-02",
+      "sales": 8795365.0,
+      "cars": 320
+    },
+    {
+      "m": "2022-03",
+      "sales": 19502059.0,
+      "cars": 705
+    },
+    {
+      "m": "2022-04",
+      "sales": 22748867.0,
+      "cars": 800
+    },
+    {
+      "m": "2022-05",
+      "sales": 20608086.0,
+      "cars": 750
+    },
+    {
+      "m": "2022-06",
+      "sales": 19604211.0,
+      "cars": 690
+    },
+    {
+      "m": "2022-07",
+      "sales": 19935002.0,
+      "cars": 700
+    },
+    {
+      "m": "2022-08",
+      "sales": 23631362.0,
+      "cars": 810
+    },
+    {
+      "m": "2022-09",
+      "sales": 42218216.0,
+      "cars": 1475
+    },
+    {
+      "m": "2022-10",
+      "sales": 23991509.0,
+      "cars": 835
+    },
+    {
+      "m": "2022-11",
+      "sales": 45389290.0,
+      "cars": 1620
+    },
+    {
+      "m": "2022-12",
+      "sales": 44984458.0,
+      "cars": 1625
+    },
+    {
+      "m": "2023-01",
+      "sales": 12764298.0,
+      "cars": 475
+    },
+    {
+      "m": "2023-02",
+      "sales": 11848580.0,
+      "cars": 415
+    },
+    {
+      "m": "2023-03",
+      "sales": 22203814.0,
+      "cars": 830
+    },
+    {
+      "m": "2023-04",
+      "sales": 24115567.0,
+      "cars": 855
+    },
+    {
+      "m": "2023-05",
+      "sales": 32613157.0,
+      "cars": 1145
+    },
+    {
+      "m": "2023-06",
+      "sales": 28901691.0,
+      "cars": 1025
+    },
+    {
+      "m": "2023-07",
+      "sales": 28243030.0,
+      "cars": 1025
+    },
+    {
+      "m": "2023-08",
+      "sales": 25162276.0,
+      "cars": 895
+    },
+    {
+      "m": "2023-09",
+      "sales": 51416962.0,
+      "cars": 1830
+    },
+    {
+      "m": "2023-10",
+      "sales": 28043756.0,
+      "cars": 995
+    },
+    {
+      "m": "2023-11",
+      "sales": 51590388.0,
+      "cars": 1850
+    },
+    {
+      "m": "2023-12",
+      "sales": 54281601.0,
+      "cars": 1921
+    }
+  ],
+  "bodyStyle": [
+    {
+      "name": "SUV",
+      "cars": 6374,
+      "sales": 170617149.0,
+      "avgPrice": 26767.67
+    },
+    {
+      "name": "Hatchback",
+      "cars": 6128,
+      "sales": 166234474.0,
+      "avgPrice": 27127.04
+    },
+    {
+      "name": "Sedan",
+      "cars": 4488,
+      "sales": 133889619.0,
+      "avgPrice": 29832.8
+    },
+    {
+      "name": "Passenger",
+      "cars": 3945,
+      "sales": 114176315.0,
+      "avgPrice": 28942.03
+    },
+    {
+      "name": "Hardtop",
+      "cars": 2971,
+      "sales": 86607908.0,
+      "avgPrice": 29151.1
+    }
+  ],
+  "transmission": [
+    {
+      "name": "Auto",
+      "cars": 12571,
+      "sales": 355112220.0
+    },
+    {
+      "name": "Manual",
+      "cars": 11335,
+      "sales": 316413245.0
+    }
+  ],
+  "color": [
+    {
+      "name": "Pale White",
+      "cars": 11256,
+      "sales": 309358670.0
+    },
+    {
+      "name": "Black",
+      "cars": 7857,
+      "sales": 224433618.0
+    },
+    {
+      "name": "Red",
+      "cars": 4793,
+      "sales": 137733177.0
+    }
+  ],
+  "companies": [
+    {
+      "name": "Chevrolet",
+      "cars": 1043,
+      "sales": 27112493.0,
+      "avgPrice": 25994.72
+    },
+    {
+      "name": "Ford",
+      "cars": 886,
+      "sales": 25429240.0,
+      "avgPrice": 28701.17
+    },
+    {
+      "name": "Dodge",
+      "cars": 949,
+      "sales": 25017441.0,
+      "avgPrice": 26361.9
+    },
+    {
+      "name": "Oldsmobile",
+      "cars": 622,
+      "sales": 19627272.0,
+      "avgPrice": 31555.1
+    },
+    {
+      "name": "Mercedes-B",
+      "cars": 714,
+      "sales": 19030864.0,
+      "avgPrice": 26653.87
+    },
+    {
+      "name": "Mitsubishi",
+      "cars": 705,
+      "sales": 18722992.0,
+      "avgPrice": 26557.44
+    },
+    {
+      "name": "Volkswagen",
+      "cars": 718,
+      "sales": 18234357.0,
+      "avgPrice": 25396.04
+    },
+    {
+      "name": "Toyota",
+      "cars": 593,
+      "sales": 17502675.0,
+      "avgPrice": 29515.47
+    }
+  ],
+  "dealers": [
+    {
+      "name": "Rabun Used Car Sales",
+      "cars": 730,
+      "sales": 20699309.0,
+      "avgPrice": 28355.22
+    },
+    {
+      "name": "Progressive Shippers Cooperative Association No",
+      "cars": 729,
+      "sales": 20519760.0,
+      "avgPrice": 28147.82
+    },
+    {
+      "name": "Saab-Belle Dodge",
+      "cars": 709,
+      "sales": 20063167.0,
+      "avgPrice": 28297.84
+    },
+    {
+      "name": "U-Haul CO",
+      "cars": 695,
+      "sales": 19924999.0,
+      "avgPrice": 28669.06
+    },
+    {
+      "name": "Tri-State Mack Inc",
+      "cars": 710,
+      "sales": 19765326.0,
+      "avgPrice": 27838.49
+    },
+    {
+      "name": "Scrivener Performance Engineering",
+      "cars": 686,
+      "sales": 19502777.0,
+      "avgPrice": 28429.7
+    }
+  ],
+  "regions": [
+    {
+      "name": "Austin",
+      "cars": 4135,
+      "sales": 117192531.0
+    },
+    {
+      "name": "Janesville",
+      "cars": 3821,
+      "sales": 106351234.0
+    },
+    {
+      "name": "Scottsdale",
+      "cars": 3433,
+      "sales": 95969374.0
+    },
+    {
+      "name": "Aurora",
+      "cars": 3130,
+      "sales": 88687382.0
+    },
+    {
+      "name": "Greenville",
+      "cars": 3128,
+      "sales": 88149602.0
+    },
+    {
+      "name": "Pasco",
+      "cars": 3131,
+      "sales": 88040714.0
+    },
+    {
+      "name": "Middletown",
+      "cars": 3128,
+      "sales": 87134628.0
+    }
+  ],
+  "priceBands": [
+    {
+      "label": "Under 20K",
+      "cars": 7815
+    },
+    {
+      "label": "20K-30K",
+      "cars": 8544
+    },
+    {
+      "label": "30K-40K",
+      "cars": 2859
+    },
+    {
+      "label": "40K-50K",
+      "cars": 2642
+    },
+    {
+      "label": "50K+",
+      "cars": 2046
+    }
+  ],
+  "answers": {
+    "bodyStyle": {
+      "name": "SUV",
+      "cars": 6374,
+      "share": 26.7
+    },
+    "company": {
+      "name": "Chevrolet",
+      "sales": 27112493.0,
+      "cars": 1043
+    },
+    "dealer": {
+      "name": "Rabun Used Car Sales",
+      "sales": 20699309.0,
+      "cars": 730
+    },
+    "growth": {
+      "pct": 23.59,
+      "s2022": 300340345.0,
+      "s2023": 371185120.0
+    },
+    "month": {
+      "label": "2023-12",
+      "sales": 54281601.0,
+      "cars": 1921
+    },
+    "avgPrice": {
+      "overall": 28090.25,
+      "min": 1200.0,
+      "max": 85800.0
+    }
+  }
+}

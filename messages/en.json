@@ -172,5 +172,57 @@
     "kaggleTitle": "Kaggle Datasets Expert",
     "kaggleRank": "Ranked #389 of 12,454 dataset creators worldwide.",
     "kaggleStats": "16 datasets · 9 notebooks · 19 discussions"
+  },
+  "explorer": {
+    "kicker": "Data / Explorer",
+    "title": "Ask the data",
+    "intro": "The same 23,906 rows behind the dashboard, summarised when the site was built. Only group totals are published: no customer names, phone numbers or incomes, and no individual sale.",
+    "rowsWord": "rows",
+    "range": "Jan 2022 - Dec 2023",
+    "kpi": {
+      "cars": "Cars sold",
+      "sales": "Total sales",
+      "avgPrice": "Average price",
+      "dealers": "Dealerships"
+    },
+    "charts": {
+      "trend": "Monthly sales",
+      "body": "Body style",
+      "companies": "Top brands in 2023",
+      "dealers": "Top dealerships in 2023",
+      "bands": "Price bands ($K)",
+      "yoy": "Year on year"
+    },
+    "carsWord": "cars",
+    "yoyLine": "2023 sold {pct}% more than 2022 on the same dataset.",
+    "ask": {
+      "title": "Preset questions",
+      "note": "Answers computed at build time, with the query behind each one.",
+      "sql": "Query",
+      "q": {
+        "bodyStyle": "Which body style sells most?",
+        "company": "Which brand led in 2023?",
+        "dealer": "Which dealership sold the most?",
+        "growth": "How much did sales grow?",
+        "month": "Which month was strongest?",
+        "avgPrice": "What does a car cost on average?"
+      },
+      "a": {
+        "bodyStyle": "{name} leads with {cars} cars, {share}% of all sales.",
+        "company": "{name} led 2023 with {sales} across {cars} cars.",
+        "dealer": "{name} was the top dealership in 2023: {sales} across {cars} cars.",
+        "growth": "Sales went from {s2022} in 2022 to {s2023} in 2023, up {pct}%.",
+        "month": "{month} was the strongest month: {sales} across {cars} cars.",
+        "avgPrice": "The average car sold for {overall}, with a range of {min} to {max}."
+      }
+    },
+    "credit": "Data: Car Sales Dashboard dataset by Ahmed Mohamed Ibrahim (Kaggle, Apache 2.0). Aggregates computed at build time.",
+    "bands": {
+      "u20": "Under 20",
+      "b20": "20-30",
+      "b30": "30-40",
+      "b40": "40-50",
+      "b50": "50+"
+    }
   }
 }

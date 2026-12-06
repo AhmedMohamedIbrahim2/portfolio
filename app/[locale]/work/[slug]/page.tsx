@@ -7,6 +7,8 @@ import {ArrowLeft, ArrowRight, ArrowUpRight, Download, Mail} from 'lucide-react'
 import {projects} from '@/content/projects';
 import {ProjectChart} from '@/components/charts';
 import {Reveal} from '@/components/reveal';
+import {DatasetExplorer, type CarSalesData} from '@/components/dataset-explorer';
+import carSalesData from '@/content/car-sales-aggregates.json';
 
 export function generateStaticParams() {
   return projects.flatMap((p) => [
@@ -192,6 +194,14 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
           </div>
         </div>
       </section>
+
+      {slug === 'car-sales-analysis' && (
+        <section className="hairline-b">
+          <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+            <DatasetExplorer data={carSalesData as CarSalesData} locale={loc} />
+          </div>
+        </section>
+      )}
 
       <section>
         <div className="mx-auto max-w-5xl px-6 py-14">
