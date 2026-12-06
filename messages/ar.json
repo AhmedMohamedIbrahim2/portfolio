@@ -189,31 +189,43 @@
       "trend": "المبيعات الشهرية",
       "body": "فئة الهيكل",
       "companies": "أعلى الماركات في ٢٠٢٣",
-      "dealers": "أعلى الوكالات في ٢٠٢٣",
+      "dealers": "أعلى الوكالات إيرادًا",
       "bands": "شرائح السعر (ألف دولار)",
       "yoy": "سنة على سنة"
     },
     "carsWord": "سيارة",
-    "yoyLine": "باعت ٢٠٢٣ أكثر من ٢٠٢٢ بنسبة {pct}٪ على نفس البيانات.",
+    "yoyLine": "الإيراد أعلى بنسبة {pct}٪ في ٢٠٢٣، وعدد السيارات أكثر بـ{units}٪.",
     "ask": {
       "title": "أسئلة جاهزة",
       "note": "إجابات محسوبة وقت البناء، ومعها الاستعلام وراءها.",
       "sql": "الاستعلام",
       "q": {
         "bodyStyle": "أي فئة هيكل تُباع أكثر؟",
-        "company": "أي ماركة تصدّرت في ٢٠٢٣؟",
-        "dealer": "أي وكالة باعت أكثر؟",
-        "growth": "كم نمت المبيعات؟",
+        "brand2023": "أي ماركة تصدّرت في ٢٠٢٣؟",
+        "dealerCars": "أي وكالة باعت أكثر السيارات؟",
+        "dealerRevenue": "أي وكالة حقّقت أعلى إيراد؟",
+        "avgPriceByBody": "كم يكلّف كل نوع هيكل؟",
+        "region": "أي منطقة هي الأقوى؟",
         "month": "أي شهر كان الأقوى؟",
-        "avgPrice": "كم يبلغ سعر السيارة في المتوسط؟"
+        "model": "أي الموديلات تُباع أكثر؟",
+        "transmission": "أوتوماتيك أم مانيوال؟",
+        "colours": "أي الألوان هي الأكثر؟",
+        "price": "كم يبلغ سعر السيارة؟",
+        "growth": "كم نمت المبيعات؟"
       },
       "a": {
         "bodyStyle": "{name} في المقدمة بـ{cars} سيارة، أي {share}٪ من كل المبيعات.",
-        "company": "{name} تصدّرت في ٢٠٢٣ بـ{sales} على {cars} سيارة.",
-        "dealer": "{name} كانت أعلى وكالة في ٢٠٢٣: {sales} على {cars} سيارة.",
-        "growth": "ارتفعت المبيعات من {s2022} في ٢٠٢٢ إلى {s2023} في ٢٠٢٣، بنمو {pct}٪.",
+        "brand2023": "{name} تصدّرت في ٢٠٢٣ بـ{sales} على {cars} سيارة.",
+        "dealerCars": "{name} باعت أكثر السيارات: {cars}، قبل {secondName} بـ{secondCars}.",
+        "dealerRevenue": "{name} حقّقت أعلى إيراد: {sales} على {cars} سيارة.",
+        "avgPriceByBody": "سيارات {highName} الأغلى في المتوسط بـ{highAvg}، و{lowName} الأقل بـ{lowAvg}.",
+        "region": "{name} كانت أقوى منطقة: {sales} على {cars} سيارة.",
         "month": "{month} كان أقوى شهر: {sales} على {cars} سيارة.",
-        "avgPrice": "متوسط سعر السيارة {overall}، والمدى من {min} إلى {max}."
+        "model": "{name} كان أكثر الموديلات بـ{cars} سيارة، ثم {secondName} ({secondCars}) و{thirdName} ({thirdCars}).",
+        "transmission": "الأوتوماتيك {autoCars} سيارة ({autoShare}٪) والمانيوال {manualCars} ({manualShare}٪).",
+        "colours": "{firstName} كان اللون الأكثر بـ{firstCars} سيارة ({firstShare}٪)، ثم {secondName} ({secondCars}) و{thirdName} ({thirdCars}).",
+        "price": "المتوسط {avg}، والوسيط {median}، والمدى من {min} إلى {max}.",
+        "growth": "ارتفعت المبيعات من {s2022} في ٢٠٢٢ إلى {s2023} في ٢٠٢٣: {pct}٪ في الإيراد و{unitsPct}٪ في عدد السيارات."
       }
     },
     "credit": "البيانات: مجموعة Car Sales Dashboard لأحمد محمد إبراهيم (Kaggle، رخصة Apache 2.0). الإجماليات محسوبة وقت البناء.",

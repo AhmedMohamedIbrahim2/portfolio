@@ -189,31 +189,43 @@
       "trend": "Monthly sales",
       "body": "Body style",
       "companies": "Top brands in 2023",
-      "dealers": "Top dealerships in 2023",
+      "dealers": "Top dealerships by revenue",
       "bands": "Price bands ($K)",
       "yoy": "Year on year"
     },
     "carsWord": "cars",
-    "yoyLine": "2023 sold {pct}% more than 2022 on the same dataset.",
+    "yoyLine": "Revenue {pct}% higher in 2023, and {units}% more cars sold.",
     "ask": {
       "title": "Preset questions",
       "note": "Answers computed at build time, with the query behind each one.",
       "sql": "Query",
       "q": {
         "bodyStyle": "Which body style sells most?",
-        "company": "Which brand led in 2023?",
-        "dealer": "Which dealership sold the most?",
-        "growth": "How much did sales grow?",
+        "brand2023": "Which brand led in 2023?",
+        "dealerCars": "Which dealership sold the most cars?",
+        "dealerRevenue": "Which dealership earned the most?",
+        "avgPriceByBody": "What does each body style cost?",
+        "region": "Which region is strongest?",
         "month": "Which month was strongest?",
-        "avgPrice": "What does a car cost on average?"
+        "model": "Which models sell most?",
+        "transmission": "Automatic or manual?",
+        "colours": "Which colours dominate?",
+        "price": "What does a car cost?",
+        "growth": "How much did sales grow?"
       },
       "a": {
         "bodyStyle": "{name} leads with {cars} cars, {share}% of all sales.",
-        "company": "{name} led 2023 with {sales} across {cars} cars.",
-        "dealer": "{name} was the top dealership in 2023: {sales} across {cars} cars.",
-        "growth": "Sales went from {s2022} in 2022 to {s2023} in 2023, up {pct}%.",
+        "brand2023": "{name} led 2023 with {sales} across {cars} cars.",
+        "dealerCars": "{name} sold the most cars: {cars}, ahead of {secondName} at {secondCars}.",
+        "dealerRevenue": "{name} earned the most: {sales} across {cars} cars.",
+        "avgPriceByBody": "{highName} cars cost the most on average at {highAvg}, {lowName} the least at {lowAvg}.",
+        "region": "{name} was the strongest region: {sales} across {cars} cars.",
         "month": "{month} was the strongest month: {sales} across {cars} cars.",
-        "avgPrice": "The average car sold for {overall}, with a range of {min} to {max}."
+        "model": "{name} was the top model with {cars} cars, then {secondName} ({secondCars}) and {thirdName} ({thirdCars}).",
+        "transmission": "Automatic took {autoCars} cars ({autoShare}%), manual {manualCars} ({manualShare}%).",
+        "colours": "{firstName} was the most common colour with {firstCars} cars ({firstShare}%), ahead of {secondName} ({secondCars}) and {thirdName} ({thirdCars}).",
+        "price": "Average {avg}, median {median}, ranging from {min} to {max}.",
+        "growth": "Sales went from {s2022} in 2022 to {s2023} in 2023: up {pct}% in revenue and {unitsPct}% in cars."
       }
     },
     "credit": "Data: Car Sales Dashboard dataset by Ahmed Mohamed Ibrahim (Kaggle, Apache 2.0). Aggregates computed at build time.",

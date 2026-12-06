@@ -11,6 +11,7 @@
     "sales": 671525465.0,
     "cars": 23906,
     "avgPrice": 28090.25,
+    "medianPrice": 23000.0,
     "dealers": 28,
     "companies": 30,
     "models": 154,
@@ -27,7 +28,8 @@
       "cars": 13261,
       "avgPrice": 27990.73
     },
-    "growthPct": 23.59
+    "growthPct": 23.59,
+    "unitsPct": 24.57
   },
   "monthly": [
     {
@@ -187,29 +189,34 @@
     {
       "name": "Auto",
       "cars": 12571,
-      "sales": 355112220.0
+      "sales": 355112220.0,
+      "share": 52.6
     },
     {
       "name": "Manual",
       "cars": 11335,
-      "sales": 316413245.0
+      "sales": 316413245.0,
+      "share": 47.4
     }
   ],
   "color": [
     {
       "name": "Pale White",
       "cars": 11256,
-      "sales": 309358670.0
+      "sales": 309358670.0,
+      "share": 47.1
     },
     {
       "name": "Black",
       "cars": 7857,
-      "sales": 224433618.0
+      "sales": 224433618.0,
+      "share": 32.9
     },
     {
       "name": "Red",
       "cars": 4793,
-      "sales": 137733177.0
+      "sales": 137733177.0,
+      "share": 20.0
     }
   ],
   "companies": [
@@ -265,39 +272,39 @@
   "dealers": [
     {
       "name": "Rabun Used Car Sales",
-      "cars": 730,
-      "sales": 20699309.0,
-      "avgPrice": 28355.22
+      "cars": 1313,
+      "sales": 37456655.0,
+      "avgPrice": 28527.54
     },
     {
       "name": "Progressive Shippers Cooperative Association No",
-      "cars": 729,
-      "sales": 20519760.0,
-      "avgPrice": 28147.82
-    },
-    {
-      "name": "Saab-Belle Dodge",
-      "cars": 709,
-      "sales": 20063167.0,
-      "avgPrice": 28297.84
+      "cars": 1318,
+      "sales": 36751460.0,
+      "avgPrice": 27884.26
     },
     {
       "name": "U-Haul CO",
-      "cars": 695,
-      "sales": 19924999.0,
-      "avgPrice": 28669.06
+      "cars": 1247,
+      "sales": 35876089.0,
+      "avgPrice": 28769.92
     },
     {
-      "name": "Tri-State Mack Inc",
-      "cars": 710,
-      "sales": 19765326.0,
-      "avgPrice": 27838.49
+      "name": "Race Car Help",
+      "cars": 1253,
+      "sales": 35288706.0,
+      "avgPrice": 28163.37
+    },
+    {
+      "name": "Saab-Belle Dodge",
+      "cars": 1251,
+      "sales": 35265865.0,
+      "avgPrice": 28190.14
     },
     {
       "name": "Scrivener Performance Engineering",
-      "cars": 686,
-      "sales": 19502777.0,
-      "avgPrice": 28429.7
+      "cars": 1246,
+      "sales": 35258525.0,
+      "avgPrice": 28297.37
     }
   ],
   "regions": [
@@ -365,30 +372,72 @@
       "cars": 6374,
       "share": 26.7
     },
-    "company": {
+    "brand2023": {
       "name": "Chevrolet",
-      "sales": 27112493.0,
-      "cars": 1043
+      "cars": 1043,
+      "sales": 27112493.0
     },
-    "dealer": {
+    "dealerCars": {
+      "name": "Progressive Shippers Cooperative Association No",
+      "cars": 1318,
+      "secondName": "Rabun Used Car Sales",
+      "secondCars": 1313
+    },
+    "dealerRevenue": {
       "name": "Rabun Used Car Sales",
-      "sales": 20699309.0,
-      "cars": 730
+      "sales": 37456655.0,
+      "cars": 1313
     },
-    "growth": {
-      "pct": 23.59,
-      "s2022": 300340345.0,
-      "s2023": 371185120.0
+    "avgPriceByBody": {
+      "highName": "Sedan",
+      "highAvg": 29832.8,
+      "lowName": "SUV",
+      "lowAvg": 26767.67
+    },
+    "region": {
+      "name": "Austin",
+      "cars": 4135,
+      "sales": 117192531.0
     },
     "month": {
       "label": "2023-12",
       "sales": 54281601.0,
       "cars": 1921
     },
-    "avgPrice": {
-      "overall": 28090.25,
+    "model": {
+      "name": "Diamante",
+      "cars": 418,
+      "secondName": "Prizm",
+      "secondCars": 411,
+      "thirdName": "Silhouette",
+      "thirdCars": 411
+    },
+    "transmission": {
+      "autoCars": 12571,
+      "autoShare": 52.6,
+      "manualCars": 11335,
+      "manualShare": 47.4
+    },
+    "colours": {
+      "firstName": "Pale White",
+      "firstCars": 11256,
+      "firstShare": 47.1,
+      "secondName": "Black",
+      "secondCars": 7857,
+      "thirdName": "Red",
+      "thirdCars": 4793
+    },
+    "price": {
+      "avg": 28090.25,
+      "median": 23000.0,
       "min": 1200.0,
       "max": 85800.0
+    },
+    "growth": {
+      "pct": 23.59,
+      "unitsPct": 24.57,
+      "s2022": 300340345.0,
+      "s2023": 371185120.0
     }
   }
 }

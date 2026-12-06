@@ -3,13 +3,27 @@
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 
-type Bucket = {name: string; cars: number; sales: number; avgPrice?: number};
+type Bucket = {name: string; cars: number; sales: number; avgPrice?: number; share?: number};
 type Month = {m: string; sales: number; cars: number};
 
 export type CarSalesData = {
   meta: {rows: number; firstSale: string; lastSale: string; source: string; license: string; note: string};
-  totals: {sales: number; cars: number; avgPrice: number; dealers: number; companies: number; models: number; regions: number};
-  yoy: {y2022: {sales: number; cars: number; avgPrice: number}; y2023: {sales: number; cars: number; avgPrice: number}; growthPct: number};
+  totals: {
+    sales: number;
+    cars: number;
+    avgPrice: number;
+    medianPrice: number;
+    dealers: number;
+    companies: number;
+    models: number;
+    regions: number;
+  };
+  yoy: {
+    y2022: {sales: number; cars: number; avgPrice: number};
+    y2023: {sales: number; cars: number; avgPrice: number};
+    growthPct: number;
+    unitsPct: number;
+  };
   monthly: Month[];
   bodyStyle: Bucket[];
   transmission: Bucket[];
@@ -20,17 +34,36 @@ export type CarSalesData = {
   priceBands: {label: string; cars: number}[];
   answers: {
     bodyStyle: {name: string; cars: number; share: number};
-    company: {name: string; sales: number; cars: number};
-    dealer: {name: string; sales: number; cars: number};
-    growth: {pct: number; s2022: number; s2023: number};
+    brand2023: {name: string; cars: number; sales: number};
+    dealerCars: {name: string; cars: number; secondName: string; secondCars: number};
+    dealerRevenue: {name: string; sales: number; cars: number};
+    avgPriceByBody: {highName: string; highAvg: number; lowName: string; lowAvg: number};
+    region: {name: string; cars: number; sales: number};
     month: {label: string; sales: number; cars: number};
-    avgPrice: {overall: number; min: number; max: number};
+    model: {name: string; cars: number; secondName: string; secondCars: number; thirdName: string; thirdCars: number};
+    transmission: {autoCars: number; autoShare: number; manualCars: number; manualShare: number};
+    colours: {
+      firstName: string;
+      firstCars: number;
+      firstShare: number;
+      secondName: string;
+      secondCars: number;
+      thirdName: string;
+      thirdCars: number;
+    };
+    price: {avg: number; median: number; min: number; max: number};
+    growth: {pct: number; unitsPct: number; s2022: number; s2023: number};
   };
 };
 
 const ACCENT = 'var(--color-accent)';
 const TEAL = 'var(--color-teal)';
 const HAIR = 'var(--color-hair-light)';
+
+/** Bidi-isolated data token: keeps Latin names and money from reordering inside RTL text. */
+function Iso({children}: {children: React.ReactNode}) {
+  return <bdi dir="auto">{children}</bdi>;
+}
 
 function fmtNum(v: number, loc: 'en' | 'ar', digits = 0) {
   return new Intl.NumberFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {
@@ -49,7 +82,7 @@ function fmtUsd(v: number, loc: 'en' | 'ar') {
     return loc === 'ar' ? `${n} مليون دولار` : `$${n}M`;
   }
   if (v >= 1e3) {
-    const n = fmtNum(v / 1e3, loc, 0);
+    const n = fmtNum(v / 1e3, loc, 1);
     return loc === 'ar' ? `${n} ألف دولار` : `$${n}K`;
   }
   const n = fmtNum(v, loc, 0);
@@ -62,15 +95,29 @@ function monthLabel(m: string, loc: 'en' | 'ar') {
   return new Intl.DateTimeFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {month: 'short', year: '2-digit'}).format(d);
 }
 
-function HBars({items, loc, valueOf, max}: {items: Bucket[]; loc: 'en' | 'ar'; valueOf: 'sales' | 'cars'; max: number}) {
+function HBars({
+  items,
+  loc,
+  valueOf,
+  max,
+  renderValue,
+}: {
+  items: Bucket[];
+  loc: 'en' | 'ar';
+  valueOf: 'sales' | 'cars';
+  max: number;
+  renderValue?: (b: Bucket) => string;
+}) {
   return (
     <ul className="mt-4 space-y-3">
       {items.map((it, i) => (
         <li key={it.name}>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="min-w-0 truncate text-sm">{it.name}</span>
-            <span className="index-label shrink-0 tabular-nums opacity-70">
-              {valueOf === 'sales' ? fmtUsd(it.sales, loc) : fmtNum(it.cars, loc)}
+            <span className="min-w-0 flex-1 break-words text-sm" dir="auto" style={{unicodeBidi: 'isolate'}}>
+              {it.name}
+            </span>
+            <span className="index-label shrink-0 tabular-nums opacity-70" dir="auto" style={{unicodeBidi: 'isolate'}}>
+              {renderValue ? renderValue(it) : valueOf === 'sales' ? fmtUsd(it.sales, loc) : fmtNum(it.cars, loc)}
             </span>
           </div>
           <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-sand)]/40 dark:bg-[var(--color-hair-dark)]">
@@ -102,11 +149,10 @@ function TrendChart({data, loc}: {data: Month[]; loc: 'en' | 'ar'}) {
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="index-label opacity-70">
-          {monthLabel(data[active].m, loc)} · {fmtUsd(data[active].sales, loc)} · {fmtNum(data[active].cars, loc)}
-        </p>
-      </div>
+      <p className="index-label opacity-70">
+        <Iso>{monthLabel(data[active].m, loc)}</Iso> · <Iso>{fmtUsd(data[active].sales, loc)}</Iso> ·{' '}
+        <Iso>{fmtNum(data[active].cars, loc)}</Iso>
+      </p>
       <svg viewBox={`0 0 ${w} ${h}`} className="mt-2 w-full" role="img" aria-label="Monthly sales">
         <defs>
           <linearGradient id="cs-area" x1="0" y1="0" x2="0" y2="1">
@@ -137,7 +183,7 @@ function TrendChart({data, loc}: {data: Month[]; loc: 'en' | 'ar'}) {
         {data.map((d, i) => (
           <rect
             key={`hit-${d.m}`}
-            x={x(i) - (w / data.length) / 2}
+            x={x(i) - w / data.length / 2}
             y={pad.t}
             width={w / data.length}
             height={h - pad.t - pad.b}
@@ -151,88 +197,130 @@ function TrendChart({data, loc}: {data: Month[]; loc: 'en' | 'ar'}) {
   );
 }
 
+const QUESTION_ORDER = [
+  'bodyStyle',
+  'brand2023',
+  'dealerCars',
+  'dealerRevenue',
+  'avgPriceByBody',
+  'region',
+  'month',
+  'model',
+  'transmission',
+  'colours',
+  'price',
+  'growth',
+] as const;
+
+type Qid = (typeof QUESTION_ORDER)[number];
+
+const SQL: Record<Qid, string> = {
+  bodyStyle: `SELECT "Body Style", COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC;`,
+  brand2023: `SELECT Company, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nWHERE EXTRACT(YEAR FROM Date) = 2023\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
+  dealerCars: `SELECT Dealer_Name, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC\nLIMIT 2;`,
+  dealerRevenue: `SELECT Dealer_Name, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
+  avgPriceByBody: `SELECT "Body Style", ROUND(AVG("Price ($)"), 2) AS avg_price\nFROM car_data\nGROUP BY 1\nORDER BY avg_price DESC;`,
+  region: `SELECT Dealer_Region, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
+  month: `SELECT DATE_TRUNC('month', Date) AS m, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
+  model: `SELECT Model, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC\nLIMIT 3;`,
+  transmission: `SELECT Transmission, COUNT(*) AS cars,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC;`,
+  colours: `SELECT Color, COUNT(*) AS cars,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC\nLIMIT 3;`,
+  price: `SELECT ROUND(AVG("Price ($)"), 2) AS avg_price,\n       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY "Price ($)") AS median_price,\n       MIN("Price ($)") AS low, MAX("Price ($)") AS high\nFROM car_data;`,
+  growth: `SELECT EXTRACT(YEAR FROM Date) AS yr,\n       SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY 1;`,
+};
+
 export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en' | 'ar'}) {
   const t = useTranslations('explorer');
-  const [q, setQ] = useState<keyof CarSalesData['answers']>('bodyStyle');
-
-  const questions = useMemo(
-    () => [
-      {id: 'bodyStyle' as const, sql: `SELECT "Body Style", COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY cars DESC;`},
-      {
-        id: 'company' as const,
-        sql: `SELECT Company, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nWHERE EXTRACT(YEAR FROM Date) = 2023\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
-      },
-      {
-        id: 'dealer' as const,
-        sql: `SELECT Dealer_Name, SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nWHERE EXTRACT(YEAR FROM Date) = 2023\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
-      },
-      {
-        id: 'growth' as const,
-        sql: `SELECT EXTRACT(YEAR FROM Date) AS yr, SUM("Price ($)") AS sales\nFROM car_data\nGROUP BY 1\nORDER BY 1;`,
-      },
-      {
-        id: 'month' as const,
-        sql: `SELECT DATE_TRUNC('month', Date) AS m, SUM("Price ($)") AS sales\nFROM car_data\nGROUP BY 1\nORDER BY sales DESC\nLIMIT 1;`,
-      },
-      {
-        id: 'avgPrice' as const,
-        sql: `SELECT ROUND(AVG("Price ($)"), 2) AS avg_price,\n       MIN("Price ($)") AS low, MAX("Price ($)") AS high\nFROM car_data;`,
-      },
-    ],
-    []
-  );
-
+  const [q, setQ] = useState<Qid>('bodyStyle');
   const a = data.answers;
-  const fill = (s: string) => {
-    const map: Record<string, string> = {
-      '{name}': '',
-      '{cars}': '',
-      '{share}': '',
-      '{sales}': '',
-      '{pct}': '',
-      '{s2022}': '',
-      '{s2023}': '',
-      '{overall}': '',
-      '{min}': '',
-      '{max}': '',
-      '{month}': '',
+
+  const tokens = useMemo(() => {
+    const map: Record<string, string> = {};
+    const put = (k: string, v: string) => {
+      map[k] = `\u2068${v}\u2069`;
     };
     switch (q) {
       case 'bodyStyle':
-        map['{name}'] = a.bodyStyle.name;
-        map['{cars}'] = fmtNum(a.bodyStyle.cars, locale);
-        map['{share}'] = fmtNum(a.bodyStyle.share, locale, 1);
+        put('{name}', a.bodyStyle.name);
+        put('{cars}', fmtNum(a.bodyStyle.cars, locale));
+        put('{share}', fmtNum(a.bodyStyle.share, locale, 1));
         break;
-      case 'company':
-        map['{name}'] = a.company.name;
-        map['{sales}'] = fmtUsd(a.company.sales, locale);
-        map['{cars}'] = fmtNum(a.company.cars, locale);
+      case 'brand2023':
+        put('{name}', a.brand2023.name);
+        put('{sales}', fmtUsd(a.brand2023.sales, locale));
+        put('{cars}', fmtNum(a.brand2023.cars, locale));
         break;
-      case 'dealer':
-        map['{name}'] = a.dealer.name;
-        map['{sales}'] = fmtUsd(a.dealer.sales, locale);
-        map['{cars}'] = fmtNum(a.dealer.cars, locale);
+      case 'dealerCars':
+        put('{name}', a.dealerCars.name);
+        put('{cars}', fmtNum(a.dealerCars.cars, locale));
+        put('{secondName}', a.dealerCars.secondName);
+        put('{secondCars}', fmtNum(a.dealerCars.secondCars, locale));
         break;
-      case 'growth':
-        map['{pct}'] = fmtNum(a.growth.pct, locale, 2);
-        map['{s2022}'] = fmtUsd(a.growth.s2022, locale);
-        map['{s2023}'] = fmtUsd(a.growth.s2023, locale);
+      case 'dealerRevenue':
+        put('{name}', a.dealerRevenue.name);
+        put('{sales}', fmtUsd(a.dealerRevenue.sales, locale));
+        put('{cars}', fmtNum(a.dealerRevenue.cars, locale));
+        break;
+      case 'avgPriceByBody':
+        put('{highName}', a.avgPriceByBody.highName);
+        put('{highAvg}', fmtUsd(a.avgPriceByBody.highAvg, locale));
+        put('{lowName}', a.avgPriceByBody.lowName);
+        put('{lowAvg}', fmtUsd(a.avgPriceByBody.lowAvg, locale));
+        break;
+      case 'region':
+        put('{name}', a.region.name);
+        put('{sales}', fmtUsd(a.region.sales, locale));
+        put('{cars}', fmtNum(a.region.cars, locale));
         break;
       case 'month':
-        map['{month}'] = monthLabel(a.month.label, locale);
-        map['{sales}'] = fmtUsd(a.month.sales, locale);
-        map['{cars}'] = fmtNum(a.month.cars, locale);
+        put('{month}', monthLabel(a.month.label, locale));
+        put('{sales}', fmtUsd(a.month.sales, locale));
+        put('{cars}', fmtNum(a.month.cars, locale));
         break;
-      case 'avgPrice':
-        map['{overall}'] = fmtUsd(a.avgPrice.overall, locale);
-        map['{min}'] = fmtUsd(a.avgPrice.min, locale);
-        map['{max}'] = fmtUsd(a.avgPrice.max, locale);
+      case 'model':
+        put('{name}', a.model.name);
+        put('{cars}', fmtNum(a.model.cars, locale));
+        put('{secondName}', a.model.secondName);
+        put('{secondCars}', fmtNum(a.model.secondCars, locale));
+        put('{thirdName}', a.model.thirdName);
+        put('{thirdCars}', fmtNum(a.model.thirdCars, locale));
+        break;
+      case 'transmission':
+        put('{autoCars}', fmtNum(a.transmission.autoCars, locale));
+        put('{autoShare}', fmtNum(a.transmission.autoShare, locale, 1));
+        put('{manualCars}', fmtNum(a.transmission.manualCars, locale));
+        put('{manualShare}', fmtNum(a.transmission.manualShare, locale, 1));
+        break;
+      case 'colours':
+        put('{firstName}', a.colours.firstName);
+        put('{firstCars}', fmtNum(a.colours.firstCars, locale));
+        put('{firstShare}', fmtNum(a.colours.firstShare, locale, 1));
+        put('{secondName}', a.colours.secondName);
+        put('{secondCars}', fmtNum(a.colours.secondCars, locale));
+        put('{thirdName}', a.colours.thirdName);
+        put('{thirdCars}', fmtNum(a.colours.thirdCars, locale));
+        break;
+      case 'price':
+        put('{avg}', fmtUsd(a.price.avg, locale));
+        put('{median}', fmtUsd(a.price.median, locale));
+        put('{min}', fmtUsd(a.price.min, locale));
+        put('{max}', fmtUsd(a.price.max, locale));
+        break;
+      case 'growth':
+        put('{pct}', fmtNum(a.growth.pct, locale, 1));
+        put('{unitsPct}', fmtNum(a.growth.unitsPct, locale, 1));
+        put('{s2022}', fmtUsd(a.growth.s2022, locale));
+        put('{s2023}', fmtUsd(a.growth.s2023, locale));
         break;
     }
-    return Object.entries(map).reduce((acc, [k, v]) => acc.split(k).join(v), s);
-  };
+    return map;
+  }, [q, a, locale]);
 
-  const sql = questions.find((x) => x.id === q)!.sql;
+  const answer = useMemo(() => {
+    const template = t(`ask.a.${q}`);
+    return Object.entries(tokens).reduce((acc, [k, v]) => acc.split(k).join(v), template);
+  }, [q, tokens, t]);
+
   const kpis = [
     {v: fmtNum(data.totals.cars, locale), l: t('kpi.cars')},
     {v: fmtUsd(data.totals.sales, locale), l: t('kpi.sales')},
@@ -248,14 +336,14 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
       </h2>
       <p className="text-muted-c mt-3 max-w-xl leading-relaxed">{t('intro')}</p>
       <p className="index-label mt-2 opacity-60">
-        {fmtNum(data.meta.rows, locale)} {t('rowsWord')} · {t('range')}
+        <Iso>{fmtNum(data.meta.rows, locale)}</Iso> {t('rowsWord')} · {t('range')}
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--color-hair-light)] bg-[var(--color-hair-light)] dark:border-[var(--color-hair-dark)] dark:bg-[var(--color-hair-dark)] md:grid-cols-4">
         {kpis.map((k) => (
           <div key={k.l} className="bg-[var(--color-paper)] px-5 py-4 dark:bg-[var(--color-canvas)]">
             <p className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--color-accent)]">
-              {k.v}
+              <Iso>{k.v}</Iso>
             </p>
             <p className="index-label mt-1 opacity-70">{k.l}</p>
           </div>
@@ -296,19 +384,23 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
           <p className="index-label">{t('charts.yoy')}</p>
           <div className="mt-4 grid grid-cols-2 gap-4">
             {[
-              {k: '2022', d: data.yoy.y2022},
-              {k: '2023', d: data.yoy.y2023},
+              {k: 2022, d: data.yoy.y2022},
+              {k: 2023, d: data.yoy.y2023},
             ].map((row) => (
               <div key={row.k} className="rounded-xl border border-[var(--color-hair-light)] p-4 dark:border-[var(--color-hair-dark)]">
-                <p className="index-label opacity-60">{fmtYear(Number(row.k), locale)}</p>
-                <p className="font-[family-name:var(--font-display)] mt-1 text-xl font-semibold">{fmtUsd(row.d.sales, locale)}</p>
+                <p className="index-label opacity-60">
+                  <Iso>{fmtYear(row.k, locale)}</Iso>
+                </p>
+                <p className="font-[family-name:var(--font-display)] mt-1 text-xl font-semibold">
+                  <Iso>{fmtUsd(row.d.sales, locale)}</Iso>
+                </p>
                 <p className="index-label mt-1 opacity-70">
-                  {fmtNum(row.d.cars, locale)} {t('carsWord')}
+                  <Iso>{fmtNum(row.d.cars, locale)}</Iso> {t('carsWord')}
                 </p>
               </div>
             ))}
             <p className="text-muted-c col-span-2 text-sm">
-              {t('yoyLine', {pct: fmtNum(data.yoy.growthPct, locale, 2)})}
+              {t('yoyLine', {pct: fmtNum(data.yoy.growthPct, locale, 1), units: fmtNum(data.yoy.unitsPct, locale, 1)})}
             </p>
           </div>
         </div>
@@ -319,15 +411,15 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
           <p className="index-label text-[var(--color-accent)]">{t('ask.title')}</p>
           <p className="index-label opacity-60">{t('ask.note')}</p>
         </div>
-        <div className="mt-5 grid gap-6 md:grid-cols-[260px_1fr]">
+        <div className="mt-5 grid gap-6 md:grid-cols-[300px_1fr]">
           <ul className="space-y-1">
-            {questions.map((item) => {
-              const on = item.id === q;
+            {QUESTION_ORDER.map((id) => {
+              const on = id === q;
               return (
-                <li key={item.id}>
+                <li key={id}>
                   <button
                     type="button"
-                    onClick={() => setQ(item.id)}
+                    onClick={() => setQ(id)}
                     aria-pressed={on}
                     className={`w-full rounded-lg px-3 py-2 text-start text-sm transition-colors ${
                       on
@@ -335,20 +427,22 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
                         : 'text-muted-c hover:bg-[var(--color-sand)]/40 dark:hover:bg-[var(--color-hair-dark)]/50'
                     }`}
                   >
-                    {t(`ask.q.${item.id}`)}
+                    {t(`ask.q.${id}`)}
                   </button>
                 </li>
               );
             })}
           </ul>
           <div>
-            <p className="font-[family-name:var(--font-display)] text-xl leading-snug md:text-2xl">{fill(t(`ask.a.${q}`))}</p>
+            <p data-explorer-answer className="font-[family-name:var(--font-display)] text-xl leading-snug md:text-2xl">
+              {answer}
+            </p>
             <p className="index-label mt-5 opacity-60">{t('ask.sql')}</p>
             <pre
               dir="ltr"
               className="mt-2 overflow-x-auto rounded-lg bg-[var(--color-sand)]/40 p-4 text-start text-xs leading-relaxed text-[var(--color-ink)] dark:bg-[var(--color-hair-dark)]/40 dark:text-[var(--color-paper)]"
             >
-              <code>{sql}</code>
+              <code>{SQL[q]}</code>
             </pre>
           </div>
         </div>
