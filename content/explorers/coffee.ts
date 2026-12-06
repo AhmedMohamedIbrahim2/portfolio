@@ -20,6 +20,13 @@ const monthLabel = (m: string, loc: Loc) => {
   );
 };
 
+const monthShort = (m: string, loc: Loc) => {
+  const [y, mo] = m.split('-');
+  return new Intl.DateTimeFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {month: 'short', year: '2-digit'}).format(
+    new Date(Number(y), Number(mo) - 1, 1)
+  );
+};
+
 const pick = (t: T, loc: Loc) => t[loc];
 
 export function coffeeModel(loc: Loc): ExplorerModel {
@@ -160,7 +167,7 @@ export function coffeeModel(loc: Loc): ExplorerModel {
     trend: {
       title: pick({en: 'Monthly revenue', ar: 'الإيراد الشهري'}, loc),
       caption: pick({en: 'revenue', ar: 'إيراد'}, loc),
-      points: d.monthly.map((m) => ({label: monthLabel(m.m, loc), value: Math.round(m.revenue)})),
+      points: d.monthly.map((m) => ({label: monthShort(m.m, loc), value: Math.round(m.revenue)})),
     },
     charts: [
       {
