@@ -142,7 +142,7 @@ export const projects: Project[] = [
     stats: [
       {value: {en: '149K', ar: '١٤٩ ألف'}, label: {en: 'transactions analyzed', ar: 'معاملة تم تحليلها'}},
       {value: {en: '3', ar: '٣'}, label: {en: 'store locations compared', ar: 'فروع تمت مقارنتها'}},
-      {value: {en: '#1', ar: '#١'}, label: {en: 'top location: Astoria', ar: 'الفرع الأول: أستوريا'}},
+      {value: {en: '$4.81', ar: '٤٫٨١$'}, label: {en: 'highest ticket: Lower Manhattan', ar: 'أعلى فاتورة: لوير مانهاتن'}},
     ],
     title: {en: 'Coffee Shop Sales Analysis', ar: 'تحليل مبيعات مقهى'},
     tagline: {
@@ -160,13 +160,14 @@ export const projects: Project[] = [
       {en: 'Built an interactive Power BI dashboard to track KPIs and sales performance.', ar: 'بنيت لوحة Power BI تفاعلية لتتبع مؤشرات الأداء وأداء المبيعات.'},
     ],
     outcome: [
-      {en: 'Identified the top-performing location (Astoria) and peak sales periods (May-June), giving the team a concrete target for staffing and promos.', ar: 'حدّدت الفرع الأعلى أداءً (أستوريا) وفترات ذروة المبيعات (مايو-يونيو)، مما أعطى الفريق هدفًا واضحًا للتوظيف والعروض.'},
+      {en: 'Hell\'s Kitchen leads on revenue ($236.5K), Astoria second ($232.2K) and Lower Manhattan third ($230.1K) - all within one percentage point, so the useful finding is the shape of the day, not the ranking.', ar: 'هيلز كيتشن في المقدمة إيرادًا (٢٣٦٫٥ ألف دولار)، ثم أستوريا (٢٣٢٫٢ ألف) ثم لوير مانهاتن (٢٣٠٫١ ألف) - الفارق أقل من نقطة مئوية واحدة، لذا الفائدة الحقيقية في شكل اليوم لا في الترتيب.'},
+      {en: 'Lower Manhattan has the highest average ticket ($4.81 per transaction) on the fewest transactions, and revenue doubles from January to June.', ar: 'لوير مانهاتن لديه أعلى متوسط فاتورة (٤٫٨١ دولار للمعاملة) على أقل عدد معاملات، والإيراد يتضاعف من يناير إلى يونيو.'},
     ],
     chart: 'kpi',
     chartData: [
-      {label: 'Astoria', value: 38},
-      {label: "Hell's Kitchen", value: 33},
-      {label: 'Lower Manhattan', value: 29},
+      {label: "Hell's Kitchen", value: 33.8},
+      {label: 'Astoria', value: 33.2},
+      {label: 'Lower Manhattan', value: 32.9},
     ],
   },
   {

@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "rows": 48620,
+    "orders": 21350,
+    "firstSale": "2015-01-01",
+    "lastSale": "2015-12-31",
+    "source": "https://www.kaggle.com/datasets/ahmedmohamedibrahim1/pizza-sales-dataset",
+    "license": "see dataset page",
+    "note": "Order-line aggregates computed at build time. No order-level rows are published."
+  },
+  "totals": {
+    "revenue": 817860.05,
+    "orders": 21350,
+    "pizzas": 49574,
+    "aov": 38.31,
+    "perOrder": 2.32,
+    "items": 32,
+    "categories": 4,
+    "sizes": 5
+  },
+  "monthly": [
+    {
+      "m": "2015-01",
+      "revenue": 69793.3,
+      "orders": 1845
+    },
+    {
+      "m": "2015-02",
+      "revenue": 65159.6,
+      "orders": 1685
+    },
+    {
+      "m": "2015-03",
+      "revenue": 70397.1,
+      "orders": 1840
+    },
+    {
+      "m": "2015-04",
+      "revenue": 68736.8,
+      "orders": 1799
+    },
+    {
+      "m": "2015-05",
+      "revenue": 71402.75,
+      "orders": 1853
+    },
+    {
+      "m": "2015-06",
+      "revenue": 68230.2,
+      "orders": 1773
+    },
+    {
+      "m": "2015-07",
+      "revenue": 72557.9,
+      "orders": 1935
+    },
+    {
+      "m": "2015-08",
+      "revenue": 68278.25,
+      "orders": 1841
+    },
+    {
+      "m": "2015-09",
+      "revenue": 64180.05,
+      "orders": 1661
+    },
+    {
+      "m": "2015-10",
+      "revenue": 64027.6,
+      "orders": 1646
+    },
+    {
+      "m": "2015-11",
+      "revenue": 70395.35,
+      "orders": 1792
+    },
+    {
+      "m": "2015-12",
+      "revenue": 64701.15,
+      "orders": 1680
+    }
+  ],
+  "byDay": [
+    {
+      "name": "Monday",
+      "orders": 6369,
+      "revenue": 107329.55
+    },
+    {
+      "name": "Tuesday",
+      "orders": 6753,
+      "revenue": 114133.8
+    },
+    {
+      "name": "Wednesday",
+      "orders": 6797,
+      "revenue": 114408.4
+    },
+    {
+      "name": "Thursday",
+      "orders": 7323,
+      "revenue": 123528.5
+    },
+    {
+      "name": "Friday",
+      "orders": 8106,
+      "revenue": 136073.9
+    },
+    {
+      "name": "Saturday",
+      "orders": 7355,
+      "revenue": 123182.4
+    },
+    {
+      "name": "Sunday",
+      "orders": 5917,
+      "revenue": 99203.5
+    }
+  ],
+  "byHour": [
+    {
+      "name": "09",
+      "orders": 4,
+      "revenue": 83.0
+    },
+    {
+      "name": "10",
+      "orders": 17,
+      "revenue": 303.65
+    },
+    {
+      "name": "11",
+      "orders": 2672,
+      "revenue": 44935.8
+    },
+    {
+      "name": "12",
+      "orders": 6543,
+      "revenue": 111877.9
+    },
+    {
+      "name": "13",
+      "orders": 6203,
+      "revenue": 106065.7
+    },
+    {
+      "name": "14",
+      "orders": 3521,
+      "revenue": 59201.4
+    },
+    {
+      "name": "15",
+      "orders": 3170,
+      "revenue": 52992.3
+    },
+    {
+      "name": "16",
+      "orders": 4185,
+      "revenue": 70055.4
+    },
+    {
+      "name": "17",
+      "orders": 5143,
+      "revenue": 86237.45
+    },
+    {
+      "name": "18",
+      "orders": 5359,
+      "revenue": 89296.85
+    },
+    {
+      "name": "19",
+      "orders": 4350,
+      "revenue": 72628.9
+    },
+    {
+      "name": "20",
+      "orders": 3487,
+      "revenue": 58215.4
+    },
+    {
+      "name": "21",
+      "orders": 2528,
+      "revenue": 42029.8
+    },
+    {
+      "name": "22",
+      "orders": 1370,
+      "revenue": 22815.15
+    },
+    {
+      "name": "23",
+      "orders": 68,
+      "revenue": 1121.35
+    }
+  ],
+  "categories": [
+    {
+      "name": "Classic",
+      "qty": 14888,
+      "revenue": 220053.1,
+      "share": 30.0
+    },
+    {
+      "name": "Supreme",
+      "qty": 11987,
+      "revenue": 208197.0,
+      "share": 24.2
+    },
+    {
+      "name": "Chicken",
+      "qty": 11050,
+      "revenue": 195919.5,
+      "share": 22.3
+    },
+    {
+      "name": "Veggie",
+      "qty": 11649,
+      "revenue": 193690.45,
+      "share": 23.5
+    }
+  ],
+  "sizes": [
+    {
+      "name": "L",
+      "qty": 18956,
+      "revenue": 375318.7,
+      "qtyShare": 38.2,
+      "revShare": 45.9
+    },
+    {
+      "name": "M",
+      "qty": 15635,
+      "revenue": 249382.25,
+      "qtyShare": 31.5,
+      "revShare": 30.5
+    },
+    {
+      "name": "S",
+      "qty": 14403,
+      "revenue": 178076.5,
+      "qtyShare": 29.1,
+      "revShare": 21.8
+    },
+    {
+      "name": "XL",
+      "qty": 552,
+      "revenue": 14076.0,
+      "qtyShare": 1.1,
+      "revShare": 1.7
+    },
+    {
+      "name": "XXL",
+      "qty": 28,
+      "revenue": 1006.6,
+      "qtyShare": 0.1,
+      "revShare": 0.1
+    }
+  ],
+  "pizzas": [
+    {
+      "name": "The Classic Deluxe Pizza",
+      "qty": 2453,
+      "revenue": 38180.5
+    },
+    {
+      "name": "The Barbecue Chicken Pizza",
+      "qty": 2432,
+      "revenue": 42768.0
+    },
+    {
+      "name": "The Hawaiian Pizza",
+      "qty": 2422,
+      "revenue": 32273.25
+    },
+    {
+      "name": "The Pepperoni Pizza",
+      "qty": 2418,
+      "revenue": 30161.75
+    },
+    {
+      "name": "The Thai Chicken Pizza",
+      "qty": 2371,
+      "revenue": 43434.25
+    },
+    {
+      "name": "The California Chicken Pizza",
+      "qty": 2370,
+      "revenue": 41409.5
+    },
+    {
+      "name": "The Sicilian Pizza",
+      "qty": 1938,
+      "revenue": 30940.5
+    },
+    {
+      "name": "The Spicy Italian Pizza",
+      "qty": 1924,
+      "revenue": 34831.25
+    },
+    {
+      "name": "The Southwest Chicken Pizza",
+      "qty": 1917,
+      "revenue": 34705.75
+    },
+    {
+      "name": "The Big Meat Pizza",
+      "qty": 1914,
+      "revenue": 22968.0
+    },
+    {
+      "name": "The Four Cheese Pizza",
+      "qty": 1902,
+      "revenue": 32265.7
+    },
+    {
+      "name": "The Italian Supreme Pizza",
+      "qty": 1884,
+      "revenue": 33476.75
+    },
+    {
+      "name": "The Vegetables + Vegetables Pizza",
+      "qty": 1526,
+      "revenue": 24374.75
+    },
+    {
+      "name": "The Mexicana Pizza",
+      "qty": 1484,
+      "revenue": 26780.75
+    },
+    {
+      "name": "The Napolitana Pizza",
+      "qty": 1464,
+      "revenue": 24087.0
+    },
+    {
+      "name": "The Prosciutto and Arugula Pizza",
+      "qty": 1457,
+      "revenue": 24193.25
+    },
+    {
+      "name": "The Pepper Salami Pizza",
+      "qty": 1446,
+      "revenue": 25529.0
+    },
+    {
+      "name": "The Spinach and Feta Pizza",
+      "qty": 1446,
+      "revenue": 23271.25
+    },
+    {
+      "name": "The Italian Capocollo Pizza",
+      "qty": 1438,
+      "revenue": 25094.0
+    },
+    {
+      "name": "The Greek Pizza",
+      "qty": 1420,
+      "revenue": 28454.1
+    },
+    {
+      "name": "The Five Cheese Pizza",
+      "qty": 1409,
+      "revenue": 26066.5
+    },
+    {
+      "name": "The Pepperoni, Mushroom, and Peppers Pizza",
+      "qty": 1359,
+      "revenue": 18834.5
+    },
+    {
+      "name": "The Green Garden Pizza",
+      "qty": 997,
+      "revenue": 13955.75
+    },
+    {
+      "name": "The Chicken Alfredo Pizza",
+      "qty": 987,
+      "revenue": 16900.25
+    },
+    {
+      "name": "The Italian Vegetables Pizza",
+      "qty": 981,
+      "revenue": 16019.25
+    },
+    {
+      "name": "The Chicken Pesto Pizza",
+      "qty": 973,
+      "revenue": 16701.75
+    },
+    {
+      "name": "The Spinach Pesto Pizza",
+      "qty": 970,
+      "revenue": 15596.0
+    },
+    {
+      "name": "The Soppressata Pizza",
+      "qty": 961,
+      "revenue": 16425.75
+    },
+    {
+      "name": "The Spinach Supreme Pizza",
+      "qty": 950,
+      "revenue": 15277.75
+    },
+    {
+      "name": "The Calabrese Pizza",
+      "qty": 937,
+      "revenue": 15934.25
+    },
+    {
+      "name": "The Mediterranean Pizza",
+      "qty": 934,
+      "revenue": 15360.5
+    },
+    {
+      "name": "The Brie Carre Pizza",
+      "qty": 490,
+      "revenue": 11588.5
+    }
+  ],
+  "answers": {
+    "revenue": {
+      "revenue": 817860.05,
+      "orders": 21350
+    },
+    "aov": {
+      "aov": 38.31,
+      "perOrder": 2.32,
+      "pizzas": 49574
+    },
+    "day": {
+      "name": "Friday",
+      "orders": 8106,
+      "revenue": 136073.9
+    },
+    "hours": {
+      "first": 12,
+      "firstOrders": 6543,
+      "second": 13,
+      "secondOrders": 6203
+    },
+    "topPizza": {
+      "name": "The Classic Deluxe Pizza",
+      "qty": 2453
+    },
+    "lowPizza": {
+      "name": "The Brie Carre Pizza",
+      "qty": 490
+    },
+    "category": {
+      "name": "Classic",
+      "qty": 14888,
+      "share": 30.0
+    },
+    "size": {
+      "name": "L",
+      "qtyShare": 38.2,
+      "revShare": 45.9
+    },
+    "month": {
+      "label": "2015-07",
+      "revenue": 72557.9,
+      "orders": 1935
+    },
+    "topThree": [
+      {
+        "name": "The Classic Deluxe Pizza",
+        "qty": 2453
+      },
+      {
+        "name": "The Barbecue Chicken Pizza",
+        "qty": 2432
+      },
+      {
+        "name": "The Hawaiian Pizza",
+        "qty": 2422
+      }
+    ],
+    "revenuePerPizza": 16.5
+  }
+}
