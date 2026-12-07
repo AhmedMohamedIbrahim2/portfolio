@@ -14,6 +14,8 @@ export type Project = {
   repo?: string;
   kaggle?: string;
   shots?: string[];
+  /** caption under each shot, same order as shots */
+  shotCaptions?: LocalText[];
   stats?: {value: LocalText; label: LocalText}[];
   chart: 'bars' | 'donut' | 'line' | 'kpi';
   /** hide the decorative trend chart on the case page until real numbers exist */
@@ -105,6 +107,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AhmedMohamedIbrahim2/bike-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/bike-sales-dataset',
     shots: ['/media/projects/bike-1.png'],
+    shotCaptions: [{en: 'Bike Sales Dashboard', ar: 'لوحة مبيعات الدراجات'}],
     stats: [
       {value: {en: '1,000', ar: '١٬٠٠٠'}, label: {en: 'buyers analysed', ar: 'مشترٍ تم تحليلهم'}},
       {value: {en: '48.1%', ar: '٤٨٫١٪'}, label: {en: 'bought a bike', ar: 'اشتروا دراجة'}},
@@ -145,6 +148,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/AhmedMohamedIbrahim2/coffee-shop-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/coffee-shop-sales-dataset',
     shots: ['/media/projects/coffee-1.png'],
+    shotCaptions: [{en: 'Coffee Sales Dashboard', ar: 'لوحة مبيعات القهوة'}],
     index: '04',
     year: '2023',
     stats: [
@@ -184,7 +188,11 @@ export const projects: Project[] = [
     slug: 'car-sales-analysis',
     repo: 'https://github.com/AhmedMohamedIbrahim2/car-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/car-sales-dashboard',
-    shots: ['/media/projects/car-sales-overview.jpg', '/media/projects/car-sales-details.jpg'],
+    shots: ['/media/projects/car-sales-overview.png', '/media/projects/car-sales-details.png'],
+    shotCaptions: [
+      {en: 'Car Sales - Overview', ar: 'مبيعات السيارات - نظرة عامة'},
+      {en: 'Car Sales - Details', ar: 'مبيعات السيارات - التفاصيل'},
+    ],
     stats: [
       {value: {en: '$371.2M', ar: '٣٧١٫٢ مليون$'}, label: {en: 'YTD total sales', ar: 'إجمالي المبيعات السنوية'}},
       {value: {en: '13.3K', ar: '١٣٫٣ ألف'}, label: {en: 'cars sold YTD', ar: 'سيارة مباعة هذا العام'}},
@@ -224,7 +232,8 @@ export const projects: Project[] = [
     slug: 'pizza-sales-analysis',
     repo: 'https://github.com/AhmedMohamedIbrahim2/pizza-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/pizza-sales-dataset',
-    shots: ['/media/projects/pizza-sales-dashboard.jpg'],
+    shots: ['/media/projects/pizza-1.png'],
+    shotCaptions: [{en: 'Pizza Sales Dashboard', ar: 'لوحة مبيعات البيتزا'}],
     stats: [
       {value: {en: '$817,860', ar: '٨١٧٬٨٦٠$'}, label: {en: 'total revenue', ar: 'إجمالي الإيرادات'}},
       {value: {en: '21,350', ar: '٢١٬٣٥٠'}, label: {en: 'orders analyzed', ar: 'طلب تم تحليله'}},
@@ -262,6 +271,7 @@ export const projects: Project[] = [
   {
     slug: 'sales-dashboard',
     shots: ['/media/projects/superstore-1.png'],
+    shotCaptions: [{en: 'Sales Dashboard', ar: 'لوحة المبيعات'}],
     index: '07',
     year: '2025',
     title: {en: 'Sales Dashboard', ar: 'لوحة المبيعات'},

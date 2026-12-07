@@ -161,6 +161,7 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
                   <ShotLightbox
                     src={shot}
                     alt={`${project.title[loc]} - page ${i + 1}`}
+                    caption={project.shotCaptions?.[i]?.[loc]}
                     enlargeLabel={t('enlarge')}
                     closeLabel={t('closeViewer')}
                   />

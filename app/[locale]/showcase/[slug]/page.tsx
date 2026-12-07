@@ -171,6 +171,7 @@ export default async function ShowcaseProjectPage({params}: {params: Promise<Par
                     key={shot}
                     src={shot}
                     alt={`${project.title[loc]} - page ${i + 1}`}
+                    caption={project.shotCaptions?.[i]?.[loc]}
                     enlargeLabel={t('enlarge')}
                     closeLabel={t('closeViewer')}
                   />

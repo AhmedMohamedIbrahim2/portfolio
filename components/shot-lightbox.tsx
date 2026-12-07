@@ -5,28 +5,38 @@ import {useRef} from 'react';
 type Props = {
   src: string;
   alt: string;
+  /** dashboard name shown under the frame */
+  caption?: string;
   enlargeLabel: string;
   closeLabel: string;
 };
 
-export function ShotLightbox({src, alt, enlargeLabel, closeLabel}: Props) {
+export function ShotLightbox({src, alt, caption, enlargeLabel, closeLabel}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   return (
-    <>
+    <figure className="m-0">
       <button
         type="button"
         aria-label={enlargeLabel}
         onClick={() => dialogRef.current?.showModal()}
-        className="group/shot block w-full cursor-zoom-in"
+        className="group/shot block w-full cursor-zoom-in overflow-hidden rounded-lg border border-[var(--color-hair-light)] bg-[var(--color-canvas-dark)] transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt={alt}
           loading="lazy"
-          className="w-full rounded-xl border border-[var(--color-hair-light)] transition-colors group-hover/shot:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]"
+          className="block h-auto w-full"
         />
       </button>
+      {caption ? (
+        <figcaption
+          className="mt-3 index-label text-[var(--color-ink)]/55 dark:text-[var(--color-paper)]/50"
+          dir="auto"
+        >
+          {caption}
+        </figcaption>
+      ) : null}
       <dialog
         ref={dialogRef}
         aria-label={alt}
@@ -50,6 +60,6 @@ export function ShotLightbox({src, alt, enlargeLabel, closeLabel}: Props) {
           </div>
         </div>
       </dialog>
-    </>
+    </figure>
   );
 }
