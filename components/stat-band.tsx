@@ -20,10 +20,18 @@ function CountUp({value, suffix, started}: {value: number; suffix?: string; star
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [started, value]);
+  // Arabic units (e.g. "149 ألف+") are longer than "K+", so they get a smaller
+  // unit size and step up to the largest display size only where the column is
+  // wide enough to keep them on one line.
+  const arabicUnit = !!suffix && /[\u0600-\u06FF]/.test(suffix);
   return (
-    <span className="font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight text-[var(--color-accent)] md:text-6xl">
+    <span
+      className={`whitespace-nowrap font-[family-name:var(--font-display)] text-5xl font-semibold tracking-tight text-[var(--color-accent)] ${
+        arabicUnit ? 'lg:text-6xl' : 'md:text-6xl'
+      }`}
+    >
       {n}
-      {suffix}
+      {suffix ? arabicUnit ? <span className="text-[0.6em]">{suffix}</span> : suffix : null}
     </span>
   );
 }
