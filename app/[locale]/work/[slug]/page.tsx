@@ -13,6 +13,7 @@ import {ProjectExplorer} from '@/components/project-explorer';
 import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
 import {bikeModel} from '@/content/explorers/bike';
+import {superstoreModel} from '@/content/explorers/superstore';
 
 export function generateStaticParams() {
   return projects.flatMap((p) => [
@@ -213,6 +214,14 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
         <section className="hairline-b">
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
             <ProjectExplorer model={pizzaModel(loc)} />
+          </div>
+        </section>
+      )}
+
+      {slug === 'sales-dashboard' && (
+        <section className="hairline-b">
+          <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+            <ProjectExplorer model={superstoreModel(loc)} />
           </div>
         </section>
       )}

@@ -259,4 +259,37 @@ export const projects: Project[] = [
       {label: 'X-Large', value: 1.7},
     ],
   },
+  {
+    slug: 'sales-dashboard',
+    shots: ['/media/projects/superstore-1.png'],
+    index: '07',
+    year: '2025',
+    title: {en: 'Sales Dashboard', ar: 'لوحة المبيعات'},
+    tagline: {
+      en: 'Four years of US retail sales, and the discount policy the margin exposed.',
+      ar: 'أربع سنوات من مبيعات التجزئة في الولايات المتحدة، وسياسة الخصم التي كشفها الهامش.',
+    },
+    tools: ['Excel', 'Pivot Tables', 'Dashboard Design'],
+    fact: {en: '9,994 order lines · $2.30M sales · $286K profit', ar: '٩٬٩٩٤ سطر طلب · ٢٫٣٠ مليون دولار مبيعات · ٢٨٦ ألف دولار ربح'},
+    context: {
+      en: 'A US retailer with four years of orders across three categories, four regions and three customer segments, and no view of which products and discounts actually make money.',
+      ar: 'تاجر تجزئة أمريكي لديه أربع سنوات من الطلبات عبر ثلاث فئات وأربع مناطق وثلاث شرائح عملاء، دون رؤية لأي المنتجات والخصومات تصنع الربح فعلًا.',
+    },
+    approach: [
+      {en: 'Cleaned 9,994 order lines, joined the returns table to the orders and derived delivery duration, margin and discount bands.', ar: 'نظّفت ٩٬٩٩٤ سطر طلب، وربطت جدول المرتجعات بالطلبات، واستخرجت مدة التوصيل والهامش وشرائح الخصم.'},
+      {en: 'Built pivot views by category, sub-category, region, state, segment, ship mode and year, with profit and margin beside sales.', ar: 'بنيت جداول محورية حسب الفئة والفئة الفرعية والمنطقة والولاية والشريحة وطريقة الشحن والسنة، مع الربح والهامش بجانب المبيعات.'},
+      {en: 'Wrote the analysis up in the Company X report: where the margin leaks, which states lose money, and what the discount ladder costs.', ar: 'كتبت التحليل في تقرير Company X: أين يتسرب الهامش، وأي الولايات تخسر، وما تكلفة سلّم الخصومات.'},
+    ],
+    outcome: [
+      {en: 'Furniture turns $742K of sales into $18.5K of profit, a 2.5% margin, against 17.4% for Technology - and Tables alone lose $17.7K.', ar: 'الأثاث يحوّل ٧٤٢ ألف دولار مبيعات إلى ١٨٫٥ ألف دولار ربحًا، أي هامش ٢٫٥٪، مقابل ١٧٫٤٪ للتقنية - والطاولات وحدها تخسر ١٧٫٧ ألف دولار.'},
+      {en: 'Discounts above 20% destroy value: the 21-40% band runs at a negative margin and anything over 40% turns $350K of sales into a $99.6K loss.', ar: 'الخصومات فوق ٢٠٪ تهدر القيمة: شريحة ٢١-٤٠٪ بهامش سالب، وما يتجاوز ٤٠٪ يحوّل ٣٥٠ ألف دولار مبيعات إلى خسارة ٩٩٫٦ ألف دولار.'},
+      {en: 'Texas is the clearest example: $170K of sales and a $25.7K loss, while California returns $76.4K of profit. 5.9% of orders came back, most of them Technology.', ar: 'تكساس أوضح مثال: ١٧٠ ألف دولار مبيعات وخسارة ٢٥٫٧ ألف دولار، بينما تعيد كاليفورنيا ٧٦٫٤ ألف دولار ربحًا. و٥٫٩٪ من الطلبات رجعت، وأكثرها من التقنية.'},
+    ],
+    chart: 'bars',
+    chartData: [
+      {label: 'Technology', value: 17.4},
+      {label: 'Office Supplies', value: 17.0},
+      {label: 'Furniture', value: 2.5},
+    ],
+  },
 ];

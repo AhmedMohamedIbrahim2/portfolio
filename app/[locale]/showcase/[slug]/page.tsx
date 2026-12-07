@@ -11,6 +11,7 @@ import {ProjectExplorer} from '@/components/project-explorer';
 import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
 import {bikeModel} from '@/content/explorers/bike';
+import {superstoreModel} from '@/content/explorers/superstore';
 import carSalesData from '@/content/car-sales-aggregates.json';
 
 type Params = {locale: string; slug: string};
@@ -184,6 +185,7 @@ export default async function ShowcaseProjectPage({params}: {params: Promise<Par
             {entry.explorer === 'car-sales' && <DatasetExplorer data={carSalesData as CarSalesData} locale={loc} />}
             {entry.explorer === 'coffee' && <ProjectExplorer model={coffeeModel(loc)} />}
             {entry.explorer === 'bike' && <ProjectExplorer model={bikeModel(loc)} />}
+            {entry.explorer === 'superstore' && <ProjectExplorer model={superstoreModel(loc)} />}
             {entry.explorer === 'pizza' && <ProjectExplorer model={pizzaModel(loc)} />}
           </div>
         </section>
