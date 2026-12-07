@@ -9,7 +9,7 @@ type Params = {locale: string};
 
 const COPY = {
   kicker: {en: 'Selected dashboards', ar: 'لوحات مختارة'},
-  title: {en: 'Power BI work', ar: 'أعمال Power BI'},
+  title: {en: 'Dashboard work', ar: 'أعمال اللوحات'},
   intro: {
     en: 'Each one opens on its own page: what the report was for, the dashboard pages themselves, and the data behind them - every number computed from the file.',
     ar: 'كل واحدة لها صفحتها: الغرض من التقرير، وصفحات اللوحة نفسها، والبيانات وراءها - كل رقم محسوب من الملف.',

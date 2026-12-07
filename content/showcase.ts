@@ -16,10 +16,10 @@ export type ShowcaseEntry = {
 
 export const showcaseEntries: ShowcaseEntry[] = [
   {slug: 'car-sales-analysis', projectSlug: 'car-sales-analysis', explorer: 'car-sales'},
+  {slug: 'sales-dashboard', projectSlug: 'sales-dashboard', explorer: 'superstore'},
   {slug: 'coffee-shop-sales-analysis', projectSlug: 'coffee-shop-sales-analysis', explorer: 'coffee'},
   {slug: 'bike-sales-analysis', projectSlug: 'bike-sales-analysis', explorer: 'bike'},
   {slug: 'pizza-sales-analysis', projectSlug: 'pizza-sales-analysis', explorer: 'pizza'},
-  {slug: 'sales-dashboard', projectSlug: 'sales-dashboard', explorer: 'superstore'},
 ];
 
 export function findShowcase(slug: string) {
