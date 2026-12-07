@@ -14,6 +14,7 @@ import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
 import {bikeModel} from '@/content/explorers/bike';
 import {superstoreModel} from '@/content/explorers/superstore';
+import {DaxSection} from '@/components/dax-section';
 
 export function generateStaticParams() {
   return projects.flatMap((p) => [
@@ -171,6 +172,8 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
           </div>
         </section>
       )}
+
+      {slug === 'car-sales-analysis' && <DaxSection loc={loc} />}
 
       <section className="hairline-b">
         <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">

@@ -12,6 +12,7 @@ import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
 import {bikeModel} from '@/content/explorers/bike';
 import {superstoreModel} from '@/content/explorers/superstore';
+import {DaxSection} from '@/components/dax-section';
 import carSalesData from '@/content/car-sales-aggregates.json';
 
 type Params = {locale: string; slug: string};
@@ -180,6 +181,8 @@ export default async function ShowcaseProjectPage({params}: {params: Promise<Par
             </div>
           </section>
         )}
+
+        {entry.slug === 'car-sales-analysis' && <DaxSection loc={loc} />}
 
         <section>
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
