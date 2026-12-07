@@ -14,12 +14,12 @@
     "kicker": "دفتر ميداني / محلل بيانات",
     "name": "أحمد محمد",
     "role": "محلل بيانات",
-    "intro": "أحوّل البيانات المبعثرة إلى لوحات معلومات وقرارات واضحة، باستخدام SQL وPython وPower BI.",
+    "intro": "أحوّل البيانات المبعثرة إلى لوحات معلومات وقرارات واضحة، باستخدام SQL وPython وExcel وPower BI.",
     "ctaWork": "اقرأ دراسات الحالة",
     "ctaCv": "حمّل السيرة الذاتية",
     "location": "القاهرة، مصر",
     "current": "حاليًا: محلل مراقبة الاحتيال في Taly للمدفوعات الرقمية",
-    "ribbon": "SQL · Python · Power BI · Tableau · DAX"
+    "ribbon": "SQL · Python · Excel · Power BI · Tableau · DAX"
   },
   "about": {
     "kicker": "01 / نبذة",
@@ -28,6 +28,7 @@
     "reel": "البيانات في حركة - معروض بـ Remotion",
     "skillsTitle": "صندوق الأدوات",
     "skills": {
+      "spreadsheets": "جداول البيانات",
       "programming": "البرمجة",
       "analysis": "تحليل البيانات",
       "viz": "العرض المرئي",

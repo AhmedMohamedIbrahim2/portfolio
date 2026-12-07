@@ -14,12 +14,12 @@
     "kicker": "Field notes / Data analyst",
     "name": "Ahmed Mohamed",
     "role": "Data Analyst",
-    "intro": "I turn messy data into clear dashboards and decisions, using SQL, Python and Power BI.",
+    "intro": "I turn messy data into clear dashboards and decisions, using SQL, Python, Excel and Power BI.",
     "ctaWork": "Read the case studies",
     "ctaCv": "Download CV",
     "location": "Cairo, Egypt",
     "current": "Currently: Fraud Monitoring Analyst at Taly for Digital Payments",
-    "ribbon": "SQL · Python · Power BI · Tableau · DAX"
+    "ribbon": "SQL · Python · Excel · Power BI · Tableau · DAX"
   },
   "about": {
     "kicker": "01 / About",
@@ -28,6 +28,7 @@
     "reel": "Data, in motion - rendered with Remotion",
     "skillsTitle": "Toolbox",
     "skills": {
+      "spreadsheets": "Spreadsheets",
       "programming": "Programming",
       "analysis": "Data Analysis",
       "viz": "Visualization",

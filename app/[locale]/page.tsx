@@ -87,7 +87,8 @@ function Home({locale}: {locale: string}) {
                 {([
                   {k: 'programming', items: ['Python', 'SQL']},
                   {k: 'analysis', items: ['Pandas', 'NumPy', 'Data Cleaning', 'EDA', 'Statistics']},
-                  {k: 'viz', items: ['Power BI', 'DAX', 'Power Query', 'Tableau', 'Excel']},
+                  {k: 'spreadsheets', items: ['Excel', 'Pivot Tables', 'Slicers']},
+                  {k: 'viz', items: ['Power BI', 'DAX', 'Power Query', 'Tableau']},
                   {k: 'db', items: ['MySQL', 'SQL Server']},
                   {k: 'concepts', items: ['Star Schema', 'ETL']},
                   {k: 'soft', items: loc === 'ar' ? ['حل المشكلات', 'التفكير النقدي', 'التواصل', 'السرد بالبيانات'] : ['Problem Solving', 'Critical Thinking', 'Communication', 'Storytelling']},
