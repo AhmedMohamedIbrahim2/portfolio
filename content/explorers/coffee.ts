@@ -9,260 +9,247 @@ const num = (v: number, loc: Loc, d = 0) =>
   new Intl.NumberFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {minimumFractionDigits: d, maximumFractionDigits: d}).format(v);
 
 const money = (v: number, loc: Loc) => {
-  if (v >= 1e6) return loc === 'ar' ? `${num(v / 1e6, loc, 2)} مليون دولار` : `$${num(v / 1e6, loc, 2)}M`;
   if (v >= 1e3) return loc === 'ar' ? `${num(v / 1e3, loc, 1)} ألف دولار` : `$${num(v / 1e3, loc, 1)}K`;
   return loc === 'ar' ? `${num(v, loc, 2)} دولار` : `$${num(v, loc, 2)}`;
 };
 
-const monthLabel = (m: string, loc: Loc) => {
-  const [y, mo] = m.split('-');
-  return new Intl.DateTimeFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {month: 'long', year: 'numeric'}).format(
-    new Date(Number(y), Number(mo) - 1, 1)
-  );
-};
-
-const monthShort = (m: string, loc: Loc) => {
-  const [y, mo] = m.split('-');
-  return new Intl.DateTimeFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {month: 'short', year: '2-digit'}).format(
-    new Date(Number(y), Number(mo) - 1, 1)
-  );
-};
+const yearNum = (y: number, loc: Loc) =>
+  new Intl.NumberFormat(loc === 'ar' ? 'ar-EG' : 'en-US', {useGrouping: false, maximumFractionDigits: 0}).format(y);
 
 const pick = (t: T, loc: Loc) => t[loc];
+const iso = (s: string) => `\u2068${s}\u2069`;
+
+const COUNTRY_AR: Record<string, string> = {
+  'United States': 'الولايات المتحدة',
+  Ireland: 'أيرلندا',
+  'United Kingdom': 'المملكة المتحدة',
+};
+const TYPE_AR: Record<string, string> = {
+  Arabica: 'أرابيكا',
+  Excelsa: 'إكسلسا',
+  Libriac: 'ليبريكا',
+  Robusta: 'روبوستا',
+};
+// The workbook labels the light roast "Large"; its product codes use L for the roast and
+// the other two levels are Medium and Dark, so it is shown here as Light and flagged in the credit.
+const ROAST_AR: Record<string, string> = {Large: 'فاتح', Medium: 'متوسط', Dark: 'غامق'};
+const ROAST_EN: Record<string, string> = {Large: 'Light', Medium: 'Medium', Dark: 'Dark'};
+const MONTH_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+const sizeLabel = (name: string, loc: Loc) => {
+  const v = Number(name);
+  const kg = loc === 'ar' ? `${num(v, loc, v % 1 ? 1 : 0)} كجم` : `${num(v, loc, v % 1 ? 1 : 0)} kg`;
+  return kg;
+};
 
 export function coffeeModel(loc: Loc): ExplorerModel {
   const d = data;
-  const a = d.answers;
-  const iso = (s: string) => `\u2068${s}\u2069`;
+  const t = d.totals;
   const pct = pick({en: '%', ar: '٪'}, loc);
-  const DAYS_AR = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+  const pc = (v: number) => `${num(v, loc, 1)}${pct}`;
 
-  // One chart per preset answer, built from the same aggregates the answer quotes.
+  const country = d.country.map((c) => ({...c, label: pick({en: c.name, ar: COUNTRY_AR[c.name] ?? c.name}, loc), aov: c.sales / Math.max(1, c.orders)}));
+  const year = d.year.map((y) => ({...y, label: yearNum(Number(y.name), loc)}));
+  const month = d.month.map((m) => ({...m, label: pick({en: m.name, ar: MONTH_AR[m.month - 1]}, loc)}));
+  const type = d.coffeeType.map((c) => ({...c, label: pick({en: c.name, ar: TYPE_AR[c.name] ?? c.name}, loc)}));
+  const roast = [...d.roast]
+    .map((r) => ({...r, label: pick({en: ROAST_EN[r.name] ?? r.name, ar: ROAST_AR[r.name] ?? r.name}, loc)}))
+    .sort((a, b) => b.sales - a.sales);
+  const size = d.size.map((s) => ({...s, label: sizeLabel(s.name, loc)}));
+
+  const best = month.reduce((a, b) => (b.sales > a.sales ? b : a), month[0]);
+  const worst = month.reduce((a, b) => (b.sales < a.sales ? b : a), month[0]);
+  const yoy = (i: number) => (d.year[i - 1] ? 100 * (d.year[i].sales / d.year[i - 1].sales - 1) : 0);
+  const loy = d.loyalty['Yes'];
+  const nonLoy = d.loyalty['No'];
+  const small = size[0];
+  const bulk = size[size.length - 1];
+
+  const bars = (pts: {label: string; value: number; display?: string}[], caption?: string): AnswerChartModel => ({
+    kind: 'bars',
+    points: pts,
+    caption,
+  });
+
   const charts: Record<string, AnswerChartModel> = {
-    topStore: {
-      kind: 'bars',
-      points: d.stores.map((s) => ({label: s.name, value: s.revenue, display: money(s.revenue, loc)})),
+    total: {
+      kind: 'kpi',
+      value: money(t.sales, loc),
+      label: pick({en: 'in coffee sales, 2019-2022', ar: 'مبيعات قهوة، ٢٠١٩-٢٠٢٢'}, loc),
+      caption: `${num(t.orders, loc)} ${pick({en: 'orders across', ar: 'طلبًا عبر'}, loc)} ${num(t.years.length, loc)} ${pick({en: 'years', ar: 'سنوات'}, loc)}`,
     },
-    rankCheck: {
-      kind: 'bars',
-      points: d.stores.map((s) => ({label: s.name, value: s.tx, display: num(s.tx, loc)})),
-    },
+    country: bars(country.map((c) => ({label: c.label, value: c.sales, display: money(c.sales, loc)}))),
+    year: bars(year.map((y) => ({label: y.label, value: y.sales, display: money(y.sales, loc)}))),
     month: {
       kind: 'line',
-      points: d.monthly.map((m) => ({label: monthShort(m.m, loc), value: Math.round(m.revenue), display: money(m.revenue, loc)})),
+      points: month.map((m) => ({label: m.label, value: m.sales, display: money(m.sales, loc)})),
     },
-    growth: {
-      kind: 'bars',
-      points: [
-        {label: monthShort(a.growth.first, loc), value: a.growth.firstRevenue, display: money(a.growth.firstRevenue, loc)},
-        {label: monthShort(a.growth.last, loc), value: a.growth.lastRevenue, display: money(a.growth.lastRevenue, loc)},
-      ],
-    },
-    hour: {
-      kind: 'bars',
-      points: [...d.byHour]
-        .sort((x, y) => y.tx - x.tx)
-        .slice(0, 6)
-        .map((h) => ({label: `${h.name}:00`, value: h.tx, display: num(h.tx, loc)})),
-    },
-    day: {
-      kind: 'bars',
-      points: d.byDay.map((x, i) => ({label: DAYS_AR[i], value: x.tx, display: num(x.tx, loc)})),
-    },
-    category: {
-      kind: 'bars',
-      points: d.categories.slice(0, 6).map((c) => ({label: c.name, value: c.revenue, display: money(c.revenue, loc)})),
-    },
-    coffeeTea: {
+    type: bars(type.map((c) => ({label: c.label, value: c.sales, display: `${money(c.sales, loc)} · ${pc(c.share)}`}))),
+    roast: bars(roast.map((r) => ({label: r.label, value: r.sales, display: `${money(r.sales, loc)} · ${pc(r.share)}`}))),
+    size: bars(size.map((s) => ({label: s.label, value: s.sales, display: `${money(s.sales, loc)} · ${pc(s.share)}`}))),
+    per100g: bars(size.map((s) => ({label: s.label, value: s.per100g, display: loc === 'ar' ? `${num(s.per100g, loc, 2)} دولار` : `$${num(s.per100g, loc, 2)}`}))),
+    loyalty: bars([
+      {label: pick({en: 'Loyalty card', ar: 'بطاقة ولاء'}, loc), value: loy.share, display: `${pc(loy.share)} · ${money(loy.sales, loc)}`},
+      {label: pick({en: 'No card', ar: 'بدون بطاقة'}, loc), value: nonLoy.share, display: `${pc(nonLoy.share)} · ${money(nonLoy.sales, loc)}`},
+    ]),
+    aov: {
       kind: 'kpi',
-      value: `${num(a.coffeeTea.share, loc, 1)}${pct}`,
-      label: pick({en: 'Coffee and tea share of revenue', ar: 'حصة القهوة والشاي من الإيراد'}, loc),
+      value: money(t.aov, loc),
+      label: pick({en: 'average order value', ar: 'متوسط قيمة الطلب'}, loc),
+      caption: `${pick({en: 'largest single order', ar: 'أكبر طلب واحد'}, loc)} ${iso(money(t.biggestOrder, loc))}`,
     },
-    type: {
-      kind: 'bars',
-      points: d.types.slice(0, 6).map((x) => ({label: x.name, value: x.revenue, display: money(x.revenue, loc)})),
-    },
-    product: {
+    countryAov: bars(
+      [...country]
+        .sort((a, b) => b.aov - a.aov)
+        .map((c) => ({label: c.label, value: c.aov, display: money(c.aov, loc)}))
+    ),
+    profit: {
       kind: 'kpi',
-      value: money(a.product.revenue, loc),
-      label: pick({en: 'Top product revenue', ar: 'إيراد أعلى منتج'}, loc),
-      caption: a.product.name,
-    },
-    ticket: {
-      kind: 'kpi',
-      value: money(a.ticket.avg, loc),
-      label: pick({en: 'Average ticket', ar: 'متوسط الفاتورة'}, loc),
-    },
-    bestTicket: {
-      kind: 'bars',
-      points: [...d.stores]
-        .sort((x, y) => y.revPerTx - x.revPerTx)
-        .map((s) => ({label: s.name, value: s.revPerTx, display: money(s.revPerTx, loc)})),
+      value: money(t.profit, loc),
+      label: pick({en: 'gross profit in his product table', ar: 'ربح إجمالي من جدول منتجاته'}, loc),
+      caption: `${pc(t.profitMargin)} ${pick({en: 'margin on sales', ar: 'هامش على المبيعات'}, loc)}`,
     },
   };
 
-  const kpis = [
-    {value: num(d.totals.transactions, loc), label: pick({en: 'Transactions', ar: 'معاملة'}, loc)},
-    {value: money(d.totals.revenue, loc), label: pick({en: 'Revenue', ar: 'الإيراد'}, loc)},
-    {value: money(d.totals.avgTicket, loc), label: pick({en: 'Average ticket', ar: 'متوسط الفاتورة'}, loc)},
-    {value: num(d.totals.products, loc), label: pick({en: 'Products', ar: 'منتج'}, loc)},
-  ];
-
   const questions = [
     {
-      id: 'topStore',
-      q: {en: 'Which store earns the most?', ar: 'أي فرع يحقّق أعلى إيراد؟'},
+      id: 'total',
+      q: {en: 'How much did the shop sell in total?', ar: 'كم باع المتجر إجمالًا؟'},
       a: {
-        en: `${iso(a.topStore.name)} earns the most: ${iso(money(a.topStore.revenue, 'en'))}, ${iso(num(a.topStore.share, 'en', 1))}% of revenue, ahead of ${iso(a.topStore.secondName)} at ${iso(money(a.topStore.secondRevenue, 'en'))}.`,
-        ar: `${iso(a.topStore.name)} يحقّق أعلى إيراد: ${iso(money(a.topStore.revenue, 'ar'))}، أي ${iso(num(a.topStore.share, 'ar', 1))}٪ من الإيراد، قبل ${iso(a.topStore.secondName)} بـ${iso(money(a.topStore.secondRevenue, 'ar'))}.`,
+        en: `${iso(money(t.sales, 'en'))} across ${iso(num(t.orders, 'en'))} orders and ${iso(num(t.units, 'en'))} units of coffee, from ${iso(yearNum(t.firstYear, 'en'))} to ${iso(yearNum(t.lastYear, 'en'))}. ${iso(num(t.customers, 'en'))} customers placed them, so most bought once.`,
+        ar: `${iso(money(t.sales, 'ar'))} عبر ${iso(num(t.orders, 'ar'))} طلبًا و${iso(num(t.units, 'ar'))} وحدة قهوة، من ${iso(yearNum(t.firstYear, 'ar'))} إلى ${iso(yearNum(t.lastYear, 'ar'))}. ${iso(num(t.customers, 'ar'))} عميلًا قاموا بها، أي أن معظمهم اشترى مرة واحدة.`,
       },
-      sql: `SELECT store_location, SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC;`,
+      sql: `SELECT ROUND(SUM(sales), 2) AS total_sales,\n       COUNT(DISTINCT order_id) AS orders,\n       SUM(quantity) AS units\nFROM orders;`,
     },
     {
-      id: 'rankCheck',
-      q: {en: 'Does the busiest store also earn the most?', ar: 'هل الفرع الأكثر حركة هو الأعلى إيرادًا؟'},
+      id: 'country',
+      q: {en: 'Which country carries the business?', ar: 'أي دولة تحمل العبء الأكبر؟'},
       a: {
-        en: `Yes. ${iso(d.stores[0].name)} leads on both: ${iso(num(d.stores[0].tx, 'en'))} transactions and ${iso(money(d.stores[0].revenue, 'en'))}. The three stores sit within one percentage point of each other on revenue.`,
-        ar: `نعم. ${iso(d.stores[0].name)} في المقدمة في الاثنين: ${iso(num(d.stores[0].tx, 'ar'))} معاملة و${iso(money(d.stores[0].revenue, 'ar'))}. الفروع الثلاثة متقاربة في الإيراد داخل نقطة مئوية واحدة.`,
+        en: `The United States, by a distance: ${iso(pc(country[0].share))} of sales (${iso(money(country[0].sales, 'en'))}) on ${iso(num(country[0].orders, 'en'))} orders. Ireland follows at ${iso(pc(country[1].share))} and the United Kingdom at ${iso(pc(country[2].share))}.`,
+        ar: `الولايات المتحدة بفارق كبير: ${iso(pc(country[0].share))} من المبيعات (${iso(money(country[0].sales, 'ar'))}) على ${iso(num(country[0].orders, 'ar'))} طلبًا. ثم أيرلندا ${iso(pc(country[1].share))} والمملكة المتحدة ${iso(pc(country[2].share))}.`,
       },
-      sql: `SELECT store_location, COUNT(*) AS transactions,\n       SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC;`,
+      sql: `SELECT country,\n       ROUND(SUM(sales), 2) AS sales,\n       COUNT(DISTINCT order_id) AS orders\nFROM orders\nGROUP BY 1\nORDER BY sales DESC;`,
+    },
+    {
+      id: 'year',
+      q: {en: 'Is the shop growing?', ar: 'هل ينمو المتجر؟'},
+      a: {
+        en: `It grew three years running: ${iso(money(d.year[0].sales, 'en'))} in ${iso(yearNum(2019, 'en'))}, then ${iso(pc(yoy(1)))} in 2020 and ${iso(pc(yoy(2)))} in 2021 to ${iso(money(d.year[2].sales, 'en'))}. 2022 shows ${iso(money(d.year[3].sales, 'en'))} but the file stops early in that year, so it is not a decline.`,
+        ar: `نما ثلاثة أعوام متتالية: ${iso(money(d.year[0].sales, 'ar'))} في ${iso(yearNum(2019, 'ar'))}، ثم ${iso(pc(yoy(1)))} في ٢٠٢٠ و${iso(pc(yoy(2)))} في ٢٠٢١ ليصل إلى ${iso(money(d.year[2].sales, 'ar'))}. أما ٢٠٢٢ فيظهر ${iso(money(d.year[3].sales, 'ar'))} لكن الملف يتوقف مبكرًا في ذلك العام، فليس تراجعًا.`,
+      },
+      sql: `SELECT YEAR(order_date) AS year,\n       ROUND(SUM(sales), 2) AS sales\nFROM orders\nGROUP BY 1\nORDER BY 1;`,
     },
     {
       id: 'month',
-      q: {en: 'Which month was strongest?', ar: 'أي شهر كان الأقوى؟'},
+      q: {en: 'Which month sells most?', ar: 'أي شهر يبيع أكثر؟'},
       a: {
-        en: `${iso(monthLabel(a.month.label, 'en'))} brought ${iso(money(a.month.revenue, 'en'))}, the best month in the file.`,
-        ar: `${iso(monthLabel(a.month.label, 'ar'))} سجّل ${iso(money(a.month.revenue, 'ar'))}، وهو أفضل شهر في الملف.`,
+        en: `${iso(best.label)} is the strongest month across the four years at ${iso(money(best.sales, 'en'))}, and ${iso(worst.label)} the weakest at ${iso(money(worst.sales, 'en'))} - under half. The shape is spiky rather than seasonal: sales jump in June and October and fall away in August.`,
+        ar: `${iso(best.label)} أقوى شهر عبر الأعوام الأربعة بـ${iso(money(best.sales, 'ar'))}، و${iso(worst.label)} الأضعف بـ${iso(money(worst.sales, 'ar'))} - أقل من النصف. النمط متذبذب لا موسمي: ترتفع المبيعات في يونيو وأكتوبر وتتراجع في أغسطس.`,
       },
-      sql: `SELECT DATE_TRUNC('month', transaction_date) AS m,\n       SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC\nLIMIT 1;`,
-    },
-    {
-      id: 'growth',
-      q: {en: 'How fast did revenue grow?', ar: 'كم سرعة نمو الإيراد؟'},
-      a: {
-        en: `From ${iso(money(a.growth.firstRevenue, 'en'))} in January to ${iso(money(a.growth.lastRevenue, 'en'))} in June: up ${iso(num(a.growth.pct, 'en', 1))}% in six months.`,
-        ar: `من ${iso(money(a.growth.firstRevenue, 'ar'))} في يناير إلى ${iso(money(a.growth.lastRevenue, 'ar'))} في يونيو: نمو ${iso(num(a.growth.pct, 'ar', 1))}٪ في ستة أشهر.`,
-      },
-      sql: `SELECT DATE_TRUNC('month', transaction_date) AS m,\n       SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY 1;`,
-    },
-    {
-      id: 'hour',
-      q: {en: 'What is the busiest hour?', ar: 'ما أكثر ساعة ازدحامًا؟'},
-      a: {
-        en: `${iso(`${String(a.hour.hour).padStart(2, '0')}:00`)} is the peak, with ${iso(num(a.hour.tx, 'en'))} transactions.`,
-        ar: `${iso(`${String(a.hour.hour).padStart(2, '0')}:00`)} هي الذروة، بـ${iso(num(a.hour.tx, 'ar'))} معاملة.`,
-      },
-      sql: `SELECT EXTRACT(HOUR FROM transaction_time) AS hr, COUNT(*) AS transactions\nFROM coffee_sales\nGROUP BY 1\nORDER BY transactions DESC\nLIMIT 1;`,
-    },
-    {
-      id: 'day',
-      q: {en: 'Which day is busiest?', ar: 'أي يوم هو الأكثر ازدحامًا؟'},
-      a: {
-        en: `${iso(a.day.name)} carries the most transactions: ${iso(num(a.day.tx, 'en'))}.`,
-        ar: `${iso(pick({en: a.day.name, ar: 'الجمعة'}, loc))} يحمل أكبر عدد معاملات: ${iso(num(a.day.tx, 'ar'))}.`,
-      },
-      sql: `SELECT TO_CHAR(transaction_date, 'Day') AS day, COUNT(*) AS transactions\nFROM coffee_sales\nGROUP BY 1\nORDER BY transactions DESC\nLIMIT 1;`,
-    },
-    {
-      id: 'category',
-      q: {en: 'Which category earns most?', ar: 'أي فئة تحقّق أعلى إيراد؟'},
-      a: {
-        en: `${iso(a.category.name)} leads with ${iso(money(a.category.revenue, 'en'))}, ${iso(num(a.category.share, 'en', 1))}% of revenue.`,
-        ar: `${iso(pick({en: a.category.name, ar: 'القهوة'}, loc))} في المقدمة بـ${iso(money(a.category.revenue, 'ar'))}، أي ${iso(num(a.category.share, 'ar', 1))}٪ من الإيراد.`,
-      },
-      sql: `SELECT product_category, SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC\nLIMIT 1;`,
-    },
-    {
-      id: 'coffeeTea',
-      q: {en: 'How much is drinks, not food?', ar: 'كم حصة المشروبات مقابل الطعام؟'},
-      a: {
-        en: `Coffee and tea together are ${iso(num(a.coffeeTea.share, 'en', 1))}% of revenue. Bakery and the rest make up the difference.`,
-        ar: `القهوة والشاي معًا ${iso(num(a.coffeeTea.share, 'ar', 1))}٪ من الإيراد، والباقي للمخبوزات.`,
-      },
-      sql: `SELECT product_category, SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nWHERE product_category IN ('Coffee', 'Tea')\nGROUP BY 1;`,
+      sql: `SELECT MONTH(order_date) AS month,\n       ROUND(SUM(sales), 2) AS sales\nFROM orders\nGROUP BY 1\nORDER BY 2 DESC;`,
     },
     {
       id: 'type',
-      q: {en: 'Which product type leads?', ar: 'أي نوع منتج في المقدمة؟'},
+      q: {en: 'Which coffee sells most?', ar: 'أي نوع قهوة يبيع أكثر؟'},
       a: {
-        en: `${iso(a.type.name)} is the top type at ${iso(money(a.type.revenue, 'en'))}.`,
-        ar: `${iso(pick({en: a.type.name, ar: 'بارِستا إسبريسو'}, loc))} هو النوع الأول بـ${iso(money(a.type.revenue, 'ar'))}.`,
+        en: `The four types are almost level: ${iso(type[0].label)} leads at ${iso(pc(type[0].share))} (${iso(money(type[0].sales, 'en'))}), ${iso(type[1].label)} is second at ${iso(pc(type[1].share))}, and ${iso(type[3].label)} trails at ${iso(pc(type[3].share))}. No single type carries the shop, so stock can follow margin instead of volume.`,
+        ar: `الأنواع الأربعة متقاربة جدًا: ${iso(type[0].label)} في المقدمة بـ${iso(pc(type[0].share))} (${iso(money(type[0].sales, 'ar'))})، ثم ${iso(type[1].label)} بـ${iso(pc(type[1].share))}، و${iso(type[3].label)} الأخير بـ${iso(pc(type[3].share))}. لا نوع واحد يحمل المتجر، فيمكن بناء المخزون على الهامش لا على الكمية.`,
       },
-      sql: `SELECT product_type, SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC\nLIMIT 1;`,
+      sql: `SELECT coffee_type_name,\n       ROUND(SUM(sales), 2) AS sales,\n       SUM(quantity) AS units\nFROM orders\nGROUP BY 1\nORDER BY sales DESC;`,
     },
     {
-      id: 'product',
-      q: {en: 'Which single product earns most?', ar: 'أي منتج منفرد يحقّق أعلى إيراد؟'},
+      id: 'roast',
+      q: {en: 'Which roast wins?', ar: 'أي درجة تحميص تتفوق؟'},
       a: {
-        en: `${iso(a.product.name)} earns the most of any product: ${iso(money(a.product.revenue, 'en'))}.`,
-        ar: `${iso(a.product.name)} هو الأعلى إيرادًا بين المنتجات: ${iso(money(a.product.revenue, 'ar'))}.`,
+        en: `Light roast leads at ${iso(pc(roast[0].share))} (${iso(money(roast[0].sales, 'en'))}), then medium at ${iso(pc(roast[1].share))} and dark at ${iso(pc(roast[2].share))}. One caveat: the workbook labels light roast "Large", a size word; its product codes use L for the roast beside M and D, so it is shown here as light.`,
+        ar: `التحميص الفاتح في المقدمة بـ${iso(pc(roast[0].share))} (${iso(money(roast[0].sales, 'ar'))})، ثم المتوسط ${iso(pc(roast[1].share))} والغامق ${iso(pc(roast[2].share))}. ملاحظة: الملف يسمّي التحميص الفاتح "Large" وهي كلمة حجم؛ أكواد منتجاته تستخدم L للتحميص بجانب M وD، لذا يظهر هنا فاتحًا.`,
       },
-      sql: `SELECT product_detail, SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_sales\nGROUP BY 1\nORDER BY revenue DESC\nLIMIT 1;`,
+      sql: `SELECT roast_type_name,\n       ROUND(SUM(sales), 2) AS sales,\n       SUM(quantity) AS units\nFROM orders\nGROUP BY 1\nORDER BY sales DESC;`,
     },
     {
-      id: 'ticket',
-      q: {en: 'What is the average ticket?', ar: 'ما متوسط الفاتورة؟'},
+      id: 'size',
+      q: {en: 'Which bag size sells most?', ar: 'أي حجم كيس يبيع أكثر؟'},
       a: {
-        en: `Average ticket is ${iso(money(a.ticket.avg, 'en'))} across ${iso(num(d.totals.transactions, 'en'))} transactions.`,
-        ar: `متوسط الفاتورة ${iso(money(a.ticket.avg, 'ar'))} عبر ${iso(num(d.totals.transactions, 'ar'))} معاملة.`,
+        en: `The 2.5 kg bag takes ${iso(pc(bulk.share))} of sales (${iso(money(bulk.sales, 'en'))}) and the 0.2 kg bag only ${iso(pc(small.share))}. Big bags are the business, which matters when the per-kilo price falls the other way.`,
+        ar: `كيس ٢٫٥ كجم يستحوذ على ${iso(pc(bulk.share))} من المبيعات (${iso(money(bulk.sales, 'ar'))})، وكيس ٠٫٢ كجم على ${iso(pc(small.share))} فقط. الأحجام الكبيرة هي العمل نفسه، وهذا مهم لأن سعر الكيلو يتحرك في الاتجاه المعاكس.`,
       },
-      sql: `SELECT ROUND(SUM(transaction_qty * unit_price) / COUNT(*), 2) AS avg_ticket\nFROM coffee_sales;`,
+      sql: `SELECT size,\n       ROUND(SUM(sales), 2) AS sales,\n       SUM(quantity) AS units\nFROM orders\nGROUP BY 1\nORDER BY size;`,
     },
     {
-      id: 'bestTicket',
-      q: {en: 'Which store has the highest ticket?', ar: 'أي فرع لديه أعلى فاتورة؟'},
+      id: 'per100g',
+      q: {en: 'What does the customer pay per 100g?', ar: 'كم يدفع العميل لكل ١٠٠ جرام؟'},
       a: {
-        en: `${iso(a.ticket.bestName)} rings the highest average ticket: ${iso(money(a.ticket.best, 'en'))} per transaction, even though it is the smallest store by revenue.`,
-        ar: `${iso(a.ticket.bestName)} لديه أعلى متوسط فاتورة: ${iso(money(a.ticket.best, 'ar'))} للمعاملة، رغم أنه الأصغر إيرادًا.`,
+        en: `It falls with size: ${iso(loc === 'ar' ? `${num(small.per100g, 'ar', 2)} دولار` : `$${num(small.per100g, 'en', 2)}`)} per 100g in the 0.2 kg bag against ${iso(loc === 'ar' ? `${num(bulk.per100g, 'ar', 2)} دولار` : `$${num(bulk.per100g, 'en', 2)}`)} in the 2.5 kg one - about ${iso(pc(100 * (1 - bulk.per100g / small.per100g)))} cheaper. The bulk discount is real and worth stating on the shelf.`,
+        ar: `ينخفض مع الحجم: ${iso(loc === 'ar' ? `${num(small.per100g, 'ar', 2)} دولار` : `$${num(small.per100g, 'en', 2)}`)} لكل ١٠٠ جرام في كيس ٠٫٢ كجم مقابل ${iso(loc === 'ar' ? `${num(bulk.per100g, 'ar', 2)} دولار` : `$${num(bulk.per100g, 'en', 2)}`)} في كيس ٢٫٥ كجم - أرخص بنحو ${iso(pc(100 * (1 - bulk.per100g / small.per100g)))}. خصم الكمية حقيقي ويستحق إظهاره على الرف.`,
       },
-      sql: `SELECT store_location, ROUND(SUM(transaction_qty * unit_price) / COUNT(*), 2) AS avg_ticket\nFROM coffee_sales\nGROUP BY 1\nORDER BY avg_ticket DESC;`,
+      sql: `SELECT o.size,\n       ROUND(AVG(p.price_per_100g), 2) AS price_per_100g\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nGROUP BY 1\nORDER BY o.size;`,
+    },
+    {
+      id: 'loyalty',
+      q: {en: 'Do loyalty cards pay off?', ar: 'هل بطاقات الولاء مجدية؟'},
+      a: {
+        en: `Card holders placed ${iso(num(loy.orders, 'en'))} of ${iso(num(t.orders, 'en'))} orders and ${iso(pc(loy.share))} of sales, but their average order is ${iso(money(loy.aov, 'en'))} against ${iso(money(nonLoy.aov, 'en'))} without a card. The card buys frequency, not basket size.`,
+        ar: `حاملو البطاقة قاموا بـ${iso(num(loy.orders, 'ar'))} من ${iso(num(t.orders, 'ar'))} طلبًا و${iso(pc(loy.share))} من المبيعات، لكن متوسط طلبهم ${iso(money(loy.aov, 'ar'))} مقابل ${iso(money(nonLoy.aov, 'ar'))} بدون بطاقة. البطاقة تشتري التكرار لا حجم السلة.`,
+      },
+      sql: `SELECT loyalty_card,\n       ROUND(SUM(sales), 2) AS sales,\n       COUNT(DISTINCT order_id) AS orders,\n       ROUND(SUM(sales) / COUNT(DISTINCT order_id), 2) AS aov\nFROM orders\nGROUP BY 1;`,
+    },
+    {
+      id: 'aov',
+      q: {en: 'What is an average order worth?', ar: 'كم قيمة الطلب المتوسط؟'},
+      a: {
+        en: `${iso(money(t.aov, 'en'))}, with the largest single order at ${iso(money(t.biggestOrder, 'en'))} - ${iso(num(t.biggestOrder / t.aov, 'en', 1))} times the average. Orders cluster tightly, so revenue comes from order count, not from big baskets.`,
+        ar: `${iso(money(t.aov, 'ar'))}، وأكبر طلب واحد ${iso(money(t.biggestOrder, 'ar'))} - أي ${iso(num(t.biggestOrder / t.aov, 'ar', 1))} أضعاف المتوسط. الطلبات متقاربة جدًا، فالإيراد يأتي من عدد الطلبات لا من سلال كبيرة.`,
+      },
+      sql: `SELECT ROUND(SUM(sales) / COUNT(DISTINCT order_id), 2) AS aov,\n       ROUND(MAX(sales), 2) AS biggest_line\nFROM orders;`,
+    },
+    {
+      id: 'countryAov',
+      q: {en: 'Which country spends most per order?', ar: 'أي دولة تصرف أكثر لكل طلب؟'},
+      a: {
+        en: `${iso(country[0].label)} has the highest average order at ${iso(money(country[0].aov, 'en'))}, ahead of ${iso(country[2].label)} at ${iso(money(country[2].aov, 'en'))} and ${iso(country[1].label)} at ${iso(money(country[1].aov, 'en'))}. The gap is small, so no market needs a different price list.`,
+        ar: `${iso(country[0].label)} لديها أعلى متوسط طلب ${iso(money(country[0].aov, 'ar'))}، ثم ${iso(country[2].label)} ${iso(money(country[2].aov, 'ar'))} و${iso(country[1].label)} ${iso(money(country[1].aov, 'ar'))}. الفارق صغير، فلا يحتاج أي سوق قائمة أسعار مختلفة.`,
+      },
+      sql: `SELECT country,\n       ROUND(SUM(sales) / COUNT(DISTINCT order_id), 2) AS aov\nFROM orders\nGROUP BY 1\nORDER BY aov DESC;`,
+    },
+    {
+      id: 'profit',
+      q: {en: 'What is the gross profit?', ar: 'كم الربح الإجمالي؟'},
+      a: {
+        en: `${iso(money(t.profit, 'en'))} at a ${iso(pc(t.profitMargin))} margin, from the unit profit in his product table multiplied by quantity sold. ${iso(type[0].label)} contributes the most profit (${iso(money(type[0].profit, 'en'))}) even though it is only just ahead on sales.`,
+        ar: `${iso(money(t.profit, 'ar'))} بهامش ${iso(pc(t.profitMargin))}، محسوبًا من ربح الوحدة في جدول منتجاته مضروبًا في الكمية المباعة. ${iso(type[0].label)} يساهم بأكبر ربح (${iso(money(type[0].profit, 'ar'))}) رغم أنه متقدم بفارق ضئيل في المبيعات.`,
+      },
+      sql: `SELECT o.coffee_type_name,\n       ROUND(SUM(o.quantity * p.profit), 2) AS gross_profit\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nGROUP BY 1\nORDER BY gross_profit DESC;`,
     },
   ];
 
   return {
     kicker: pick({en: 'Data / Explorer', ar: 'البيانات / مستكشف'}, loc),
-    title: pick({en: 'Ask the coffee data', ar: 'اسأل بيانات المقهى'}, loc),
+    title: pick({en: 'Ask the coffee data', ar: 'اسأل بيانات القهوة'}, loc),
     intro: pick(
       {
-        en: '149,116 transactions across three stores, January to June 2023, summarised at build time. Only group totals are published: no transaction rows, no order identifiers.',
-        ar: '١٤٩٬١١٦ معاملة عبر ثلاثة فروع، من يناير إلى يونيو ٢٠٢٣، مُلخّصة وقت البناء. لا تُنشر إلا الإجماليات: بلا صفوف معاملات ولا معرّفات طلبات.',
+        en: '794 order lines from his coffee sales workbook: four years, three countries, four coffee types and three roasts. Summarised at build time; only group totals are published, no customer name, email, phone or address.',
+        ar: '٧٩٤ سطر طلب من ملف مبيعات القهوة: أربع سنوات وثلاث دول وأربعة أنواع قهوة وثلاث درجات تحميص. مُلخّصة وقت البناء؛ تُنشر الإجماليات فقط، بلا اسم عميل أو بريد أو هاتف أو عنوان.',
       },
       loc
     ),
-    meta: pick({en: '149,116 transactions · 80 products · 3 stores · Jan-Jun 2023', ar: '١٤٩٬١١٦ معاملة · ٨٠ منتجًا · ٣ فروع · يناير-يونيو ٢٠٢٣'}, loc),
-    kpis,
-    trend: {
-      title: pick({en: 'Monthly revenue', ar: 'الإيراد الشهري'}, loc),
-      caption: pick({en: 'revenue', ar: 'إيراد'}, loc),
-      points: d.monthly.map((m) => ({label: monthShort(m.m, loc), value: Math.round(m.revenue)})),
-    },
-    charts: [
-      {
-        title: pick({en: 'Revenue by store', ar: 'الإيراد حسب الفرع'}, loc),
-        items: d.stores.map((s) => ({name: s.name, value: s.revenue, label: money(s.revenue, loc)})),
-      },
-      {
-        title: pick({en: 'Transactions by hour', ar: 'المعاملات حسب الساعة'}, loc),
-        items: d.byHour.map((h) => ({name: `${h.name}:00`, value: h.tx, label: num(h.tx, loc)})),
-      },
-      {
-        title: pick({en: 'Transactions by day', ar: 'المعاملات حسب اليوم'}, loc),
-        items: d.byDay.map((x) => ({
-          name: pick({en: x.name, ar: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'][d.byDay.indexOf(x)]}, loc),
-          value: x.tx,
-          label: num(x.tx, loc),
-        })),
-      },
-      {
-        title: pick({en: 'Revenue by category', ar: 'الإيراد حسب الفئة'}, loc),
-        items: d.categories.map((c) => ({name: c.name, value: c.revenue, label: money(c.revenue, loc)})),
-      },
-      {
-        title: pick({en: 'Top product types', ar: 'أعلى أنواع المنتجات'}, loc),
-        items: d.types.map((t) => ({name: t.name, value: t.revenue, label: money(t.revenue, loc)})),
-      },
-    ],
+    meta: pick(
+      {en: '794 order lines · 758 orders · 2019-2022 · $34.8K sales', ar: `٧٩٤ سطر طلب · ٧٥٨ طلبًا · ${iso('٢٠١٩-٢٠٢٢')} · ٣٤٫٨ ألف دولار مبيعات`},
+      loc
+    ),
     sqlLabel: pick({en: 'Query', ar: 'الاستعلام'}, loc),
+    kpis: [
+      {value: money(t.sales, loc), label: pick({en: 'Total sales', ar: 'إجمالي المبيعات'}, loc)},
+      {value: num(t.orders, loc), label: pick({en: 'Orders', ar: 'الطلبات'}, loc)},
+      {value: num(t.units, loc), label: pick({en: 'Units sold', ar: 'الوحدات المباعة'}, loc)},
+      {value: money(t.aov, loc), label: pick({en: 'Avg order value', ar: 'متوسط قيمة الطلب'}, loc)},
+    ],
+    charts: [
+      {title: pick({en: 'Sales by country', ar: 'المبيعات حسب الدولة'}, loc), items: [...country].sort((a, b) => b.sales - a.sales).map((c) => ({name: c.label, value: c.sales, label: money(c.sales, loc)}))},
+      {title: pick({en: 'Sales by year', ar: 'المبيعات حسب السنة'}, loc), items: [...year].sort((a, b) => b.sales - a.sales).map((y) => ({name: y.label, value: y.sales, label: money(y.sales, loc)}))},
+      {title: pick({en: 'Sales by coffee type', ar: 'المبيعات حسب نوع القهوة'}, loc), items: [...type].sort((a, b) => b.sales - a.sales).map((c) => ({name: c.label, value: c.sales, label: pc(c.share)}))},
+      {title: pick({en: 'Sales by roast', ar: 'المبيعات حسب التحميص'}, loc), items: roast.map((r) => ({name: r.label, value: r.sales, label: pc(r.share)}))},
+      {title: pick({en: 'Sales by bag size', ar: 'المبيعات حسب حجم الكيس'}, loc), items: [...size].sort((a, b) => b.sales - a.sales).map((s) => ({name: s.label, value: s.sales, label: pc(s.share)}))},
+    ],
     questions: questions.map((q) => ({
       id: q.id,
       question: pick(q.q, loc),
@@ -272,8 +259,8 @@ export function coffeeModel(loc: Loc): ExplorerModel {
     })),
     credit: pick(
       {
-        en: 'Data: Coffee Shop Sales dataset by Ahmed Mohamed Ibrahim (Kaggle). Aggregates computed at build time.',
-        ar: 'البيانات: مجموعة Coffee Shop Sales لأحمد محمد إبراهيم (Kaggle). الإجماليات محسوبة وقت البناء.',
+        en: 'Data: Coffee Sales Dashboard by Ahmed Mohamed Ibrahim (Kaggle). Figures computed at build time from his 794 order lines. The workbook records light roast under the label "Large"; it is shown as Light here, with his figures otherwise unchanged.',
+        ar: 'البيانات: Coffee Sales Dashboard لأحمد محمد إبراهيم (Kaggle). الأرقام محسوبة وقت البناء من ٧٩٤ سطر طلب. يسجّل الملف التحميص الفاتح تحت وسم "Large"، ويُعرض هنا فاتحًا مع بقاء أرقامه كما هي.',
       },
       loc
     ),

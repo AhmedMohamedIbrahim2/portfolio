@@ -1,356 +1,222 @@
 {
-  "meta": {
-    "rows": 149116,
-    "firstSale": "2023-01-01",
-    "lastSale": "2023-06-30",
-    "source": "https://www.kaggle.com/datasets/ahmedmohamedibrahim1/coffee-shop-sales-dataset",
-    "note": "Transaction aggregates computed at build time. No transaction-level rows are published."
+ "totals": {
+  "sales": 34788.15,
+  "orders": 758,
+  "lines": 794,
+  "units": 2818,
+  "customers": 726,
+  "aov": 45.89,
+  "years": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "firstYear": 2019,
+  "lastYear": 2022,
+  "biggestOrder": 204.93,
+  "profit": 3474.84,
+  "profitMargin": 10.0
+ },
+ "country": [
+  {
+   "name": "United States",
+   "sales": 27541.3,
+   "share": 79.2,
+   "orders": 592,
+   "units": 2176
   },
-  "totals": {
-    "revenue": 698812.33,
-    "transactions": 149116,
-    "items": 214470,
-    "avgTicket": 4.69,
-    "stores": 3,
-    "products": 80,
-    "categories": 9
+  {
+   "name": "Ireland",
+   "sales": 4647.56,
+   "share": 13.4,
+   "orders": 107,
+   "units": 409
   },
-  "stores": [
-    {
-      "name": "Hell's Kitchen",
-      "tx": 50735,
-      "revenue": 236511.17,
-      "revShare": 33.8,
-      "revPerTx": 4.66
-    },
-    {
-      "name": "Astoria",
-      "tx": 50599,
-      "revenue": 232243.91,
-      "revShare": 33.2,
-      "revPerTx": 4.59
-    },
-    {
-      "name": "Lower Manhattan",
-      "tx": 47782,
-      "revenue": 230057.25,
-      "revShare": 32.9,
-      "revPerTx": 4.81
-    }
-  ],
-  "monthly": [
-    {
-      "m": "2023-01",
-      "revenue": 81677.74
-    },
-    {
-      "m": "2023-02",
-      "revenue": 76145.19
-    },
-    {
-      "m": "2023-03",
-      "revenue": 98834.68
-    },
-    {
-      "m": "2023-04",
-      "revenue": 118941.08
-    },
-    {
-      "m": "2023-05",
-      "revenue": 156727.76
-    },
-    {
-      "m": "2023-06",
-      "revenue": 166485.88
-    }
-  ],
-  "byDay": [
-    {
-      "name": "Monday",
-      "tx": 21643
-    },
-    {
-      "name": "Tuesday",
-      "tx": 21202
-    },
-    {
-      "name": "Wednesday",
-      "tx": 21310
-    },
-    {
-      "name": "Thursday",
-      "tx": 21654
-    },
-    {
-      "name": "Friday",
-      "tx": 21701
-    },
-    {
-      "name": "Saturday",
-      "tx": 20510
-    },
-    {
-      "name": "Sunday",
-      "tx": 21096
-    }
-  ],
-  "byHour": [
-    {
-      "name": "06",
-      "tx": 4594,
-      "revenue": 21900.27
-    },
-    {
-      "name": "07",
-      "tx": 13428,
-      "revenue": 63526.47
-    },
-    {
-      "name": "08",
-      "tx": 17654,
-      "revenue": 82699.87
-    },
-    {
-      "name": "09",
-      "tx": 17764,
-      "revenue": 85169.53
-    },
-    {
-      "name": "10",
-      "tx": 18545,
-      "revenue": 88673.39
-    },
-    {
-      "name": "11",
-      "tx": 9766,
-      "revenue": 46319.14
-    },
-    {
-      "name": "12",
-      "tx": 8708,
-      "revenue": 40192.79
-    },
-    {
-      "name": "13",
-      "tx": 8714,
-      "revenue": 40367.45
-    },
-    {
-      "name": "14",
-      "tx": 8933,
-      "revenue": 41304.74
-    },
-    {
-      "name": "15",
-      "tx": 8979,
-      "revenue": 41733.1
-    },
-    {
-      "name": "16",
-      "tx": 9093,
-      "revenue": 41122.75
-    },
-    {
-      "name": "17",
-      "tx": 8745,
-      "revenue": 40134.31
-    },
-    {
-      "name": "18",
-      "tx": 7498,
-      "revenue": 34286.2
-    },
-    {
-      "name": "19",
-      "tx": 6092,
-      "revenue": 28446.68
-    },
-    {
-      "name": "20",
-      "tx": 603,
-      "revenue": 2935.64
-    }
-  ],
-  "categories": [
-    {
-      "name": "Coffee",
-      "revenue": 269952.45,
-      "share": 38.6
-    },
-    {
-      "name": "Tea",
-      "revenue": 196405.95,
-      "share": 28.1
-    },
-    {
-      "name": "Bakery",
-      "revenue": 82315.64,
-      "share": 11.8
-    },
-    {
-      "name": "Drinking Chocolate",
-      "revenue": 72416.0,
-      "share": 10.4
-    },
-    {
-      "name": "Coffee beans",
-      "revenue": 40085.25,
-      "share": 5.7
-    },
-    {
-      "name": "Branded",
-      "revenue": 13607.0,
-      "share": 1.9
-    },
-    {
-      "name": "Loose Tea",
-      "revenue": 11213.6,
-      "share": 1.6
-    },
-    {
-      "name": "Flavours",
-      "revenue": 8408.8,
-      "share": 1.2
-    },
-    {
-      "name": "Packaged Chocolate",
-      "revenue": 4407.64,
-      "share": 0.6
-    }
-  ],
-  "types": [
-    {
-      "name": "Barista Espresso",
-      "revenue": 91406.2
-    },
-    {
-      "name": "Brewed Chai tea",
-      "revenue": 77081.95
-    },
-    {
-      "name": "Hot chocolate",
-      "revenue": 72416.0
-    },
-    {
-      "name": "Gourmet brewed coffee",
-      "revenue": 70034.6
-    },
-    {
-      "name": "Brewed Black tea",
-      "revenue": 47932.0
-    },
-    {
-      "name": "Brewed herbal tea",
-      "revenue": 47539.5
-    },
-    {
-      "name": "Premium brewed coffee",
-      "revenue": 38781.15
-    },
-    {
-      "name": "Organic brewed coffee",
-      "revenue": 37746.5
-    }
-  ],
-  "products": [
-    {
-      "name": "Sustainably Grown Organic Lg",
-      "revenue": 21151.75,
-      "qty": 4453
-    },
-    {
-      "name": "Dark chocolate Lg",
-      "revenue": 21006.0,
-      "qty": 4668
-    },
-    {
-      "name": "Latte Rg",
-      "revenue": 19112.25,
-      "qty": 4497
-    },
-    {
-      "name": "Cappuccino Lg",
-      "revenue": 17641.75,
-      "qty": 4151
-    },
-    {
-      "name": "Morning Sunrise Chai Lg",
-      "revenue": 17384.0,
-      "qty": 4346
-    },
-    {
-      "name": "Latte",
-      "revenue": 17257.5,
-      "qty": 4602
-    },
-    {
-      "name": "Jamaican Coffee River Lg",
-      "revenue": 16481.25,
-      "qty": 4395
-    },
-    {
-      "name": "Sustainably Grown Organic Rg",
-      "revenue": 16233.75,
-      "qty": 4329
-    },
-    {
-      "name": "Cappuccino",
-      "revenue": 15997.5,
-      "qty": 4266
-    },
-    {
-      "name": "Brazilian Lg",
-      "revenue": 15109.5,
-      "qty": 4317
-    }
-  ],
-  "answers": {
-    "topStore": {
-      "name": "Hell's Kitchen",
-      "revenue": 236511.17,
-      "share": 33.8,
-      "secondName": "Astoria",
-      "secondRevenue": 232243.91
-    },
-    "month": {
-      "label": "2023-06",
-      "revenue": 166485.88
-    },
-    "hour": {
-      "hour": 10,
-      "tx": 18545
-    },
-    "day": {
-      "name": "Friday",
-      "tx": 21701
-    },
-    "category": {
-      "name": "Coffee",
-      "revenue": 269952.45,
-      "share": 38.6
-    },
-    "product": {
-      "name": "Sustainably Grown Organic Lg",
-      "revenue": 21151.75
-    },
-    "type": {
-      "name": "Barista Espresso",
-      "revenue": 91406.2
-    },
-    "ticket": {
-      "avg": 4.69,
-      "best": 4.81,
-      "bestName": "Lower Manhattan"
-    },
-    "growth": {
-      "first": "2023-01",
-      "firstRevenue": 81677.74,
-      "last": "2023-06",
-      "lastRevenue": 166485.88,
-      "pct": 103.8
-    },
-    "coffeeTea": {
-      "share": 66.7
-    }
+  {
+   "name": "United Kingdom",
+   "sales": 2599.29,
+   "share": 7.5,
+   "orders": 59,
+   "units": 233
   }
+ ],
+ "year": [
+  {
+   "name": "2019",
+   "sales": 9472.96,
+   "orders": 198
+  },
+  {
+   "name": "2020",
+   "sales": 9683.27,
+   "orders": 205
+  },
+  {
+   "name": "2021",
+   "sales": 10660.71,
+   "orders": 238
+  },
+  {
+   "name": "2022",
+   "sales": 4971.22,
+   "orders": 117
+  }
+ ],
+ "month": [
+  {
+   "name": "Jan",
+   "month": 1,
+   "sales": 2816.17
+  },
+  {
+   "name": "Feb",
+   "month": 2,
+   "sales": 2804.99
+  },
+  {
+   "name": "Mar",
+   "month": 3,
+   "sales": 3812.35
+  },
+  {
+   "name": "Apr",
+   "month": 4,
+   "sales": 2688.31
+  },
+  {
+   "name": "May",
+   "month": 5,
+   "sales": 2512.04
+  },
+  {
+   "name": "Jun",
+   "month": 6,
+   "sales": 4312.7
+  },
+  {
+   "name": "Jul",
+   "month": 7,
+   "sales": 2881.22
+  },
+  {
+   "name": "Aug",
+   "month": 8,
+   "sales": 1834.88
+  },
+  {
+   "name": "Sep",
+   "month": 9,
+   "sales": 2536.16
+  },
+  {
+   "name": "Oct",
+   "month": 10,
+   "sales": 3203.05
+  },
+  {
+   "name": "Nov",
+   "month": 11,
+   "sales": 2821.55
+  },
+  {
+   "name": "Dec",
+   "month": 12,
+   "sales": 2564.72
+  }
+ ],
+ "coffeeType": [
+  {
+   "name": "Excelsa",
+   "sales": 9556.99,
+   "share": 27.5,
+   "units": 705,
+   "profit": 1051.27
+  },
+  {
+   "name": "Arabica",
+   "sales": 9516.3,
+   "share": 27.4,
+   "units": 762,
+   "profit": 856.47
+  },
+  {
+   "name": "Libriac",
+   "sales": 8917.34,
+   "share": 25.6,
+   "units": 675,
+   "profit": 1159.25
+  },
+  {
+   "name": "Robusta",
+   "sales": 6797.52,
+   "share": 19.5,
+   "units": 676,
+   "profit": 407.85
+  }
+ ],
+ "roast": [
+  {
+   "name": "Large",
+   "sales": 13429.25,
+   "share": 38.6,
+   "units": 998
+  },
+  {
+   "name": "Medium",
+   "sales": 10978.96,
+   "share": 31.6,
+   "units": 910
+  },
+  {
+   "name": "Dark",
+   "sales": 10379.94,
+   "share": 29.8,
+   "units": 910
+  }
+ ],
+ "size": [
+  {
+   "name": "0.2",
+   "sales": 2729.29,
+   "share": 7.8,
+   "units": 729,
+   "per100g": 1.87
+  },
+  {
+   "name": "0.5",
+   "sales": 5804.16,
+   "share": 16.7,
+   "units": 774,
+   "per100g": 1.5
+  },
+  {
+   "name": "1",
+   "sales": 8644.75,
+   "share": 24.8,
+   "units": 687,
+   "per100g": 1.25
+  },
+  {
+   "name": "2.5",
+   "sales": 17609.95,
+   "share": 50.6,
+   "units": 628,
+   "per100g": 1.13
+  }
+ ],
+ "loyalty": {
+  "Yes": {
+   "sales": 15937.72,
+   "orders": 365,
+   "share": 45.8,
+   "aov": 43.66
+  },
+  "No": {
+   "sales": 18850.43,
+   "orders": 393,
+   "share": 54.2,
+   "aov": 47.97
+  }
+ }
 }
