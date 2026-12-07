@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "rows": 1000,
+    "source": "Bike Sales dataset - buyer demographics with Purchased Bike as the target",
+    "note": "Group totals and purchase rates only. No individual buyer, name or income is published."
+  },
+  "totals": {
+    "buyers": 1000,
+    "bought": 481,
+    "notBought": 519,
+    "rate": 48.1,
+    "avgIncome": 56360.0,
+    "avgIncomeBought": 57963.0,
+    "avgIncomeNot": 54875.0,
+    "avgAge": 44.0,
+    "avgAgeBought": 43.0,
+    "childrenAvg": 1.9,
+    "regions": 3,
+    "occupations": 5
+  },
+  "gender": [
+    {
+      "name": "Female",
+      "total": 489,
+      "bought": 239,
+      "rate": 48.9,
+      "avgIncomeBought": 55774.0
+    },
+    {
+      "name": "Male",
+      "total": 511,
+      "bought": 242,
+      "rate": 47.4,
+      "avgIncomeBought": 60124.0
+    }
+  ],
+  "ageBracket": [
+    {
+      "name": "Adolescent",
+      "total": 110,
+      "bought": 39,
+      "rate": 35.5,
+      "avgIncomeBought": 30769.0
+    },
+    {
+      "name": "Middle Age",
+      "total": 701,
+      "bought": 383,
+      "rate": 54.6,
+      "avgIncomeBought": 60757.0
+    },
+    {
+      "name": "Old",
+      "total": 189,
+      "bought": 59,
+      "rate": 31.2,
+      "avgIncomeBought": 57797.0
+    }
+  ],
+  "commute": [
+    {
+      "name": "0-1 Miles",
+      "total": 366,
+      "bought": 200,
+      "rate": 54.6,
+      "avgIncomeBought": 50950.0
+    },
+    {
+      "name": "1-2 Miles",
+      "total": 169,
+      "bought": 77,
+      "rate": 45.6,
+      "avgIncomeBought": 51299.0
+    },
+    {
+      "name": "2-5 Miles",
+      "total": 162,
+      "bought": 95,
+      "rate": 58.6,
+      "avgIncomeBought": 63158.0
+    },
+    {
+      "name": "5-10 Miles",
+      "total": 192,
+      "bought": 76,
+      "rate": 39.6,
+      "avgIncomeBought": 66053.0
+    },
+    {
+      "name": "More than 10 Miles",
+      "total": 111,
+      "bought": 33,
+      "rate": 29.7,
+      "avgIncomeBought": 82424.0
+    }
+  ],
+  "region": [
+    {
+      "name": "Pacific",
+      "total": 192,
+      "bought": 113,
+      "rate": 58.9,
+      "avgIncomeBought": 64336.0
+    },
+    {
+      "name": "Europe",
+      "total": 300,
+      "bought": 148,
+      "rate": 49.3,
+      "avgIncomeBought": 42365.0
+    },
+    {
+      "name": "North America",
+      "total": 508,
+      "bought": 220,
+      "rate": 43.3,
+      "avgIncomeBought": 65182.0
+    }
+  ],
+  "education": [
+    {
+      "name": "Bachelors",
+      "total": 306,
+      "bought": 169,
+      "rate": 55.2,
+      "avgIncomeBought": 60414.0
+    },
+    {
+      "name": "Graduate Degree",
+      "total": 174,
+      "bought": 94,
+      "rate": 54.0,
+      "avgIncomeBought": 64468.0
+    },
+    {
+      "name": "Partial College",
+      "total": 265,
+      "bought": 119,
+      "rate": 44.9,
+      "avgIncomeBought": 56723.0
+    },
+    {
+      "name": "High School",
+      "total": 179,
+      "bought": 79,
+      "rate": 44.1,
+      "avgIncomeBought": 50127.0
+    },
+    {
+      "name": "Partial High School",
+      "total": 76,
+      "bought": 20,
+      "rate": 26.3,
+      "avgIncomeBought": 45000.0
+    }
+  ],
+  "occupation": [
+    {
+      "name": "Professional",
+      "total": 276,
+      "bought": 150,
+      "rate": 54.3,
+      "avgIncomeBought": 75267.0
+    },
+    {
+      "name": "Clerical",
+      "total": 177,
+      "bought": 88,
+      "rate": 49.7,
+      "avgIncomeBought": 33295.0
+    },
+    {
+      "name": "Manual",
+      "total": 119,
+      "bought": 55,
+      "rate": 46.2,
+      "avgIncomeBought": 19091.0
+    },
+    {
+      "name": "Skilled Manual",
+      "total": 255,
+      "bought": 115,
+      "rate": 45.1,
+      "avgIncomeBought": 53826.0
+    },
+    {
+      "name": "Management",
+      "total": 173,
+      "bought": 73,
+      "rate": 42.2,
+      "avgIncomeBought": 87945.0
+    }
+  ],
+  "cars": [
+    {
+      "name": "0",
+      "total": 247,
+      "bought": 151,
+      "rate": 61.1,
+      "avgIncomeBought": 49272.0
+    },
+    {
+      "name": "1",
+      "total": 267,
+      "bought": 152,
+      "rate": 56.9,
+      "avgIncomeBought": 51711.0
+    },
+    {
+      "name": "2",
+      "total": 342,
+      "bought": 124,
+      "rate": 36.3,
+      "avgIncomeBought": 54758.0
+    },
+    {
+      "name": "3",
+      "total": 85,
+      "bought": 33,
+      "rate": 38.8,
+      "avgIncomeBought": 104545.0
+    },
+    {
+      "name": "4",
+      "total": 59,
+      "bought": 21,
+      "rate": 35.6,
+      "avgIncomeBought": 111429.0
+    }
+  ],
+  "homeOwner": [
+    {
+      "name": "No",
+      "total": 317,
+      "bought": 156,
+      "rate": 49.2,
+      "avgIncomeBought": 58526.0
+    },
+    {
+      "name": "Yes",
+      "total": 683,
+      "bought": 325,
+      "rate": 47.6,
+      "avgIncomeBought": 57692.0
+    }
+  ],
+  "marital": [
+    {
+      "name": "Single",
+      "total": 462,
+      "bought": 250,
+      "rate": 54.1,
+      "avgIncomeBought": 55760.0
+    },
+    {
+      "name": "Married",
+      "total": 538,
+      "bought": 231,
+      "rate": 42.9,
+      "avgIncomeBought": 60346.0
+    }
+  ],
+  "children": [
+    {
+      "name": "0",
+      "total": 281,
+      "bought": 142,
+      "rate": 50.5,
+      "avgIncomeBought": 52042.0
+    },
+    {
+      "name": "1",
+      "total": 169,
+      "bought": 97,
+      "rate": 57.4,
+      "avgIncomeBought": 56392.0
+    },
+    {
+      "name": "2",
+      "total": 209,
+      "bought": 97,
+      "rate": 46.4,
+      "avgIncomeBought": 54330.0
+    },
+    {
+      "name": "3",
+      "total": 134,
+      "bought": 73,
+      "rate": 54.5,
+      "avgIncomeBought": 64110.0
+    },
+    {
+      "name": "4",
+      "total": 126,
+      "bought": 54,
+      "rate": 42.9,
+      "avgIncomeBought": 69815.0
+    },
+    {
+      "name": "5",
+      "total": 81,
+      "bought": 18,
+      "rate": 22.2,
+      "avgIncomeBought": 72222.0
+    }
+  ],
+  "incomeBands": [
+    {
+      "name": "Under 30K",
+      "total": 147,
+      "bought": 59,
+      "rate": 40.1
+    },
+    {
+      "name": "30-50K",
+      "total": 289,
+      "bought": 144,
+      "rate": 49.8
+    },
+    {
+      "name": "50-70K",
+      "total": 205,
+      "bought": 101,
+      "rate": 49.3
+    },
+    {
+      "name": "70-90K",
+      "total": 215,
+      "bought": 101,
+      "rate": 47.0
+    },
+    {
+      "name": "90K+",
+      "total": 144,
+      "bought": 76,
+      "rate": 52.8
+    }
+  ],
+  "answers": {
+    "share": {
+      "bought": 481,
+      "total": 1000,
+      "rate": 48.1
+    },
+    "income": {
+      "boughtAvg": 57963.0,
+      "notAvg": 54875.0,
+      "diff": 3088.0
+    },
+    "ageBracket": {
+      "name": "Middle Age",
+      "total": 701,
+      "bought": 383,
+      "rate": 54.6,
+      "avgIncomeBought": 60757.0
+    },
+    "commute": {
+      "name": "2-5 Miles",
+      "total": 162,
+      "bought": 95,
+      "rate": 58.6,
+      "avgIncomeBought": 63158.0
+    },
+    "region": {
+      "name": "Pacific",
+      "total": 192,
+      "bought": 113,
+      "rate": 58.9,
+      "avgIncomeBought": 64336.0
+    },
+    "gender": {
+      "name": "Female",
+      "total": 489,
+      "bought": 239,
+      "rate": 48.9,
+      "avgIncomeBought": 55774.0
+    },
+    "education": {
+      "name": "Bachelors",
+      "total": 306,
+      "bought": 169,
+      "rate": 55.2,
+      "avgIncomeBought": 60414.0
+    },
+    "occupation": {
+      "name": "Professional",
+      "total": 276,
+      "bought": 150,
+      "rate": 54.3,
+      "avgIncomeBought": 75267.0
+    },
+    "cars": {
+      "name": "0",
+      "total": 247,
+      "bought": 151,
+      "rate": 61.1,
+      "avgIncomeBought": 49272.0
+    },
+    "homeOwner": {
+      "name": "No",
+      "total": 317,
+      "bought": 156,
+      "rate": 49.2,
+      "avgIncomeBought": 58526.0
+    },
+    "marital": {
+      "name": "Single",
+      "total": 462,
+      "bought": 250,
+      "rate": 54.1,
+      "avgIncomeBought": 55760.0
+    },
+    "children": {
+      "name": "1",
+      "total": 169,
+      "bought": 97,
+      "rate": 57.4,
+      "avgIncomeBought": 56392.0
+    },
+    "incomeBand": {
+      "name": "90K+",
+      "total": 144,
+      "bought": 76,
+      "rate": 52.8
+    },
+    "lowest": {
+      "commute": {
+        "name": "More than 10 Miles",
+        "total": 111,
+        "bought": 33,
+        "rate": 29.7,
+        "avgIncomeBought": 82424.0
+      },
+      "ageBracket": {
+        "name": "Old",
+        "total": 189,
+        "bought": 59,
+        "rate": 31.2,
+        "avgIncomeBought": 57797.0
+      }
+    }
+  }
+}

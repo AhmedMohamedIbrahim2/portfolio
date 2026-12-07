@@ -10,6 +10,7 @@ import {DatasetExplorer, type CarSalesData} from '@/components/dataset-explorer'
 import {ProjectExplorer} from '@/components/project-explorer';
 import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
+import {bikeModel} from '@/content/explorers/bike';
 import carSalesData from '@/content/car-sales-aggregates.json';
 
 type Params = {locale: string; slug: string};
@@ -182,6 +183,7 @@ export default async function ShowcaseProjectPage({params}: {params: Promise<Par
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
             {entry.explorer === 'car-sales' && <DatasetExplorer data={carSalesData as CarSalesData} locale={loc} />}
             {entry.explorer === 'coffee' && <ProjectExplorer model={coffeeModel(loc)} />}
+            {entry.explorer === 'bike' && <ProjectExplorer model={bikeModel(loc)} />}
             {entry.explorer === 'pizza' && <ProjectExplorer model={pizzaModel(loc)} />}
           </div>
         </section>

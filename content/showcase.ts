@@ -4,7 +4,7 @@
  * noindex. Entries are added as each project's data section is finished.
  */
 
-export type ShowcaseExplorer = 'car-sales' | 'coffee' | 'pizza' | 'none';
+export type ShowcaseExplorer = 'car-sales' | 'coffee' | 'pizza' | 'bike' | 'none';
 
 export type ShowcaseEntry = {
   /** route slug: /showcase/<slug> */
@@ -17,6 +17,7 @@ export type ShowcaseEntry = {
 export const showcaseEntries: ShowcaseEntry[] = [
   {slug: 'car-sales-analysis', projectSlug: 'car-sales-analysis', explorer: 'car-sales'},
   {slug: 'coffee-shop-sales-analysis', projectSlug: 'coffee-shop-sales-analysis', explorer: 'coffee'},
+  {slug: 'bike-sales-analysis', projectSlug: 'bike-sales-analysis', explorer: 'bike'},
   {slug: 'pizza-sales-analysis', projectSlug: 'pizza-sales-analysis', explorer: 'pizza'},
 ];
 

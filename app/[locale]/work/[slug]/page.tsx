@@ -12,6 +12,7 @@ import carSalesData from '@/content/car-sales-aggregates.json';
 import {ProjectExplorer} from '@/components/project-explorer';
 import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
+import {bikeModel} from '@/content/explorers/bike';
 
 export function generateStaticParams() {
   return projects.flatMap((p) => [
@@ -212,6 +213,14 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
         <section className="hairline-b">
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
             <ProjectExplorer model={pizzaModel(loc)} />
+          </div>
+        </section>
+      )}
+
+      {slug === 'bike-sales-analysis' && (
+        <section className="hairline-b">
+          <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+            <ProjectExplorer model={bikeModel(loc)} />
           </div>
         </section>
       )}
