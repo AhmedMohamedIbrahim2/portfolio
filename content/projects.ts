@@ -16,6 +16,8 @@ export type Project = {
   shots?: string[];
   stats?: {value: LocalText; label: LocalText}[];
   chart: 'bars' | 'donut' | 'line' | 'kpi';
+  /** hide the decorative trend chart on the case page until real numbers exist */
+  hideChart?: boolean;
   chartData: {label: string; value: number}[];
 };
 
@@ -100,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bike-sales-analysis',
+    hideChart: true,
     repo: 'https://github.com/AhmedMohamedIbrahim2/bike-sales-analysis',
     kaggle: 'https://www.kaggle.com/datasets/ahmedmohamedibrahim1/bike-sales-dataset',
     index: '03',
