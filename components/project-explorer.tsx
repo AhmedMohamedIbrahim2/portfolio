@@ -1,16 +1,25 @@
 'use client';
 
 import {useState} from 'react';
+import {AnswerChart, type AnswerChartModel} from './answer-chart';
 
 export type ExplorerKpi = {value: string; label: string};
 export type ExplorerBar = {name: string; value: number; label: string};
 export type ExplorerChart = {title: string; items: ExplorerBar[]};
-export type ExplorerQuestion = {id: string; question: string; answer: string; sql: string};
+export type ExplorerQuestion = {
+  id: string;
+  question: string;
+  answer: string;
+  sql: string;
+  /** chart of this answer's own result: bars for a ranking, line for a series, kpi when a chart says nothing */
+  chart?: AnswerChartModel;
+};
 export type ExplorerModel = {
   kicker: string;
   title: string;
   intro: string;
   meta: string;
+  sqlLabel?: string;
   kpis: ExplorerKpi[];
   trend?: {title: string; caption: string; points: {label: string; value: number}[]};
   charts: ExplorerChart[];
@@ -152,12 +161,6 @@ export function ProjectExplorer({model}: {model: ExplorerModel}) {
         ))}
       </div>
 
-      <div className="mt-12 rounded-xl border border-[var(--color-accent)]/40 p-6 md:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="index-label text-[var(--color-accent)]">{model.questions.length > 0 ? model.credit : ''}</p>
-        </div>
-      </div>
-
       {model.questions.length > 0 && active && (
         <div className="mt-6 rounded-xl border border-[var(--color-accent)]/40 p-6 md:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -189,7 +192,8 @@ export function ProjectExplorer({model}: {model: ExplorerModel}) {
               <p data-explorer-answer className="font-[family-name:var(--font-display)] text-xl leading-snug md:text-2xl">
                 {active.answer}
               </p>
-              <p className="index-label mt-5 opacity-60">{model.meta ? '' : ''}</p>
+              <AnswerChart chart={active.chart} />
+              <p className="index-label mt-5 opacity-60">{model.sqlLabel}</p>
               <pre
                 dir="ltr"
                 className="mt-2 overflow-x-auto rounded-lg bg-[var(--color-sand)]/40 p-4 text-start text-xs leading-relaxed text-[var(--color-ink)] dark:bg-[var(--color-hair-dark)]/40 dark:text-[var(--color-paper)]"

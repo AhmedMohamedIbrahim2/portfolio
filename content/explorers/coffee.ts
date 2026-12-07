@@ -1,4 +1,5 @@
 import type {ExplorerModel} from '@/components/project-explorer';
+import type {AnswerChartModel} from '@/components/answer-chart';
 import data from '@/content/coffee-aggregates.json';
 
 type Loc = 'en' | 'ar';
@@ -33,6 +34,72 @@ export function coffeeModel(loc: Loc): ExplorerModel {
   const d = data;
   const a = d.answers;
   const iso = (s: string) => `\u2068${s}\u2069`;
+  const pct = pick({en: '%', ar: '٪'}, loc);
+  const DAYS_AR = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+
+  // One chart per preset answer, built from the same aggregates the answer quotes.
+  const charts: Record<string, AnswerChartModel> = {
+    topStore: {
+      kind: 'bars',
+      points: d.stores.map((s) => ({label: s.name, value: s.revenue, display: money(s.revenue, loc)})),
+    },
+    rankCheck: {
+      kind: 'bars',
+      points: d.stores.map((s) => ({label: s.name, value: s.tx, display: num(s.tx, loc)})),
+    },
+    month: {
+      kind: 'line',
+      points: d.monthly.map((m) => ({label: monthShort(m.m, loc), value: Math.round(m.revenue), display: money(m.revenue, loc)})),
+    },
+    growth: {
+      kind: 'bars',
+      points: [
+        {label: monthShort(a.growth.first, loc), value: a.growth.firstRevenue, display: money(a.growth.firstRevenue, loc)},
+        {label: monthShort(a.growth.last, loc), value: a.growth.lastRevenue, display: money(a.growth.lastRevenue, loc)},
+      ],
+    },
+    hour: {
+      kind: 'bars',
+      points: [...d.byHour]
+        .sort((x, y) => y.tx - x.tx)
+        .slice(0, 6)
+        .map((h) => ({label: `${h.name}:00`, value: h.tx, display: num(h.tx, loc)})),
+    },
+    day: {
+      kind: 'bars',
+      points: d.byDay.map((x, i) => ({label: DAYS_AR[i], value: x.tx, display: num(x.tx, loc)})),
+    },
+    category: {
+      kind: 'bars',
+      points: d.categories.slice(0, 6).map((c) => ({label: c.name, value: c.revenue, display: money(c.revenue, loc)})),
+    },
+    coffeeTea: {
+      kind: 'kpi',
+      value: `${num(a.coffeeTea.share, loc, 1)}${pct}`,
+      label: pick({en: 'Coffee and tea share of revenue', ar: 'حصة القهوة والشاي من الإيراد'}, loc),
+    },
+    type: {
+      kind: 'bars',
+      points: d.types.slice(0, 6).map((x) => ({label: x.name, value: x.revenue, display: money(x.revenue, loc)})),
+    },
+    product: {
+      kind: 'kpi',
+      value: money(a.product.revenue, loc),
+      label: pick({en: 'Top product revenue', ar: 'إيراد أعلى منتج'}, loc),
+      caption: a.product.name,
+    },
+    ticket: {
+      kind: 'kpi',
+      value: money(a.ticket.avg, loc),
+      label: pick({en: 'Average ticket', ar: 'متوسط الفاتورة'}, loc),
+    },
+    bestTicket: {
+      kind: 'bars',
+      points: [...d.stores]
+        .sort((x, y) => y.revPerTx - x.revPerTx)
+        .map((s) => ({label: s.name, value: s.revPerTx, display: money(s.revPerTx, loc)})),
+    },
+  };
 
   const kpis = [
     {value: num(d.totals.transactions, loc), label: pick({en: 'Transactions', ar: 'معاملة'}, loc)},
@@ -195,11 +262,13 @@ export function coffeeModel(loc: Loc): ExplorerModel {
         items: d.types.map((t) => ({name: t.name, value: t.revenue, label: money(t.revenue, loc)})),
       },
     ],
+    sqlLabel: pick({en: 'Query', ar: 'الاستعلام'}, loc),
     questions: questions.map((q) => ({
       id: q.id,
       question: pick(q.q, loc),
       answer: pick(q.a, loc),
       sql: q.sql,
+      chart: charts[q.id],
     })),
     credit: pick(
       {

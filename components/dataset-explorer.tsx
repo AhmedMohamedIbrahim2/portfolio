@@ -2,6 +2,7 @@
 
 import {useMemo, useState} from 'react';
 import {useTranslations} from 'next-intl';
+import {AnswerChart, type AnswerChartModel} from './answer-chart';
 
 type Bucket = {name: string; cars: number; sales: number; avgPrice?: number; share?: number};
 type Month = {m: string; sales: number; cars: number};
@@ -229,6 +230,104 @@ const SQL: Record<Qid, string> = {
   growth: `SELECT EXTRACT(YEAR FROM Date) AS yr,\n       SUM("Price ($)") AS sales, COUNT(*) AS cars\nFROM car_data\nGROUP BY 1\nORDER BY 1;`,
 };
 
+/** Chart of the same result the written answer describes. */
+function carChartFor(q: Qid, data: CarSalesData, locale: 'en' | 'ar'): AnswerChartModel {
+  const a = data.answers;
+  const money = (v: number) => fmtUsd(v, locale);
+  const count = (v: number) => fmtNum(v, locale);
+
+  switch (q) {
+    case 'bodyStyle':
+      return {
+        kind: 'bars',
+        points: data.bodyStyle.map((b) => ({label: b.name, value: b.cars, display: count(b.cars)})),
+      };
+    case 'brand2023':
+      return {
+        kind: 'bars',
+        points: data.companies.slice(0, 6).map((c) => ({label: c.name, value: c.sales, display: money(c.sales)})),
+      };
+    case 'dealerCars':
+      return {
+        kind: 'bars',
+        points: [...data.dealers]
+          .sort((x, y) => y.cars - x.cars)
+          .slice(0, 5)
+          .map((d) => ({label: d.name, value: d.cars, display: count(d.cars)})),
+      };
+    case 'dealerRevenue':
+      return {
+        kind: 'bars',
+        points: data.dealers.slice(0, 5).map((d) => ({label: d.name, value: d.sales, display: money(d.sales)})),
+      };
+    case 'avgPriceByBody':
+      return {
+        kind: 'bars',
+        points: [...data.bodyStyle]
+          .sort((x, y) => (y.avgPrice ?? 0) - (x.avgPrice ?? 0))
+          .map((b) => ({label: b.name, value: b.avgPrice ?? 0, display: money(b.avgPrice ?? 0)})),
+      };
+    case 'region':
+      return {
+        kind: 'bars',
+        points: data.regions.map((r) => ({label: r.name, value: r.sales, display: money(r.sales)})),
+      };
+    case 'month':
+      return {
+        kind: 'line',
+        points: data.monthly.map((m) => ({label: monthLabel(m.m, locale), value: m.sales, display: money(m.sales)})),
+      };
+    case 'model':
+      return {
+        kind: 'bars',
+        points: [
+          {label: a.model.name, value: a.model.cars, display: count(a.model.cars)},
+          {label: a.model.secondName, value: a.model.secondCars, display: count(a.model.secondCars)},
+          {label: a.model.thirdName, value: a.model.thirdCars, display: count(a.model.thirdCars)},
+        ],
+      };
+    case 'transmission':
+      return {
+        kind: 'bars',
+        points: [
+          {
+            label: data.transmission[0]?.name ?? 'Auto',
+            value: a.transmission.autoCars,
+            display: count(a.transmission.autoCars),
+          },
+          {
+            label: data.transmission[1]?.name ?? 'Manual',
+            value: a.transmission.manualCars,
+            display: count(a.transmission.manualCars),
+          },
+        ],
+      };
+    case 'colours':
+      return {
+        kind: 'bars',
+        points: data.color.map((c) => ({label: c.name, value: c.cars, display: count(c.cars)})),
+      };
+    case 'price':
+      return {
+        kind: 'kpi',
+        value: money(a.price.avg),
+        label: locale === 'ar' ? 'متوسط السعر' : 'Average price',
+        caption:
+          locale === 'ar'
+            ? `الوسيط ${money(a.price.median)} · من ${money(a.price.min)} إلى ${money(a.price.max)}`
+            : `Median ${money(a.price.median)} · ${money(a.price.min)} to ${money(a.price.max)}`,
+      };
+    case 'growth':
+      return {
+        kind: 'bars',
+        points: [
+          {label: fmtYear(2022, locale), value: a.growth.s2022, display: money(a.growth.s2022)},
+          {label: fmtYear(2023, locale), value: a.growth.s2023, display: money(a.growth.s2023)},
+        ],
+      };
+  }
+}
+
 export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en' | 'ar'}) {
   const t = useTranslations('explorer');
   const [q, setQ] = useState<Qid>('bodyStyle');
@@ -320,6 +419,8 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
     const template = t(`ask.a.${q}`);
     return Object.entries(tokens).reduce((acc, [k, v]) => acc.split(k).join(v), template);
   }, [q, tokens, t]);
+
+  const chart = useMemo(() => carChartFor(q, data, locale), [q, data, locale]);
 
   const kpis = [
     {v: fmtNum(data.totals.cars, locale), l: t('kpi.cars')},
@@ -437,6 +538,7 @@ export function DatasetExplorer({data, locale}: {data: CarSalesData; locale: 'en
             <p data-explorer-answer className="font-[family-name:var(--font-display)] text-xl leading-snug md:text-2xl">
               {answer}
             </p>
+            <AnswerChart chart={chart} />
             <p className="index-label mt-5 opacity-60">{t('ask.sql')}</p>
             <pre
               dir="ltr"

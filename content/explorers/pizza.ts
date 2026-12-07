@@ -1,4 +1,5 @@
 import type {ExplorerModel} from '@/components/project-explorer';
+import type {AnswerChartModel} from '@/components/answer-chart';
 import data from '@/content/pizza-aggregates.json';
 
 type Loc = 'en' | 'ar';
@@ -29,6 +30,84 @@ const DAYS_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturd
 export function pizzaModel(loc: Loc): ExplorerModel {
   const d = data;
   const a = d.answers;
+  const pct = pick({en: '%', ar: '٪'}, loc);
+
+  // One chart per preset answer, built from the same aggregates the answer quotes.
+  const charts: Record<string, AnswerChartModel> = {
+    revenue: {
+      kind: 'kpi',
+      value: money(a.revenue.revenue, loc),
+      label: pick({en: 'Total revenue', ar: 'إجمالي الإيراد'}, loc),
+      caption: `${num(a.revenue.orders, loc)} ${pick({en: 'orders', ar: 'طلب'}, loc)}`,
+    },
+    aov: {
+      kind: 'kpi',
+      value: money(a.aov.aov, loc),
+      label: pick({en: 'Average order value', ar: 'متوسط قيمة الطلب'}, loc),
+      caption: `${num(a.aov.perOrder, loc, 2)} ${pick({en: 'pizzas per order', ar: 'بيتزا في الطلب'}, loc)}`,
+    },
+    day: {
+      kind: 'bars',
+      points: d.byDay.map((x, i) => ({
+        label: pick({en: DAYS_EN[i], ar: DAYS_AR[i]}, loc),
+        value: x.orders,
+        display: num(x.orders, loc),
+      })),
+    },
+    hours: {
+      kind: 'bars',
+      points: [...d.byHour]
+        .sort((x, y) => y.orders - x.orders)
+        .slice(0, 6)
+        .map((h) => ({label: `${h.name}:00`, value: h.orders, display: num(h.orders, loc)})),
+    },
+    topPizza: {
+      kind: 'bars',
+      points: d.pizzas.slice(0, 6).map((p) => ({label: p.name, value: p.qty, display: num(p.qty, loc)})),
+    },
+    lowPizza: {
+      kind: 'bars',
+      points: [...d.pizzas]
+        .sort((x, y) => x.qty - y.qty)
+        .slice(0, 5)
+        .map((p) => ({label: p.name, value: p.qty, display: num(p.qty, loc)})),
+    },
+    category: {
+      kind: 'bars',
+      points: d.categories.map((c) => ({
+        label: c.name,
+        value: c.qty,
+        display: `${num(c.qty, loc)} · ${num(c.share, loc, 1)}${pct}`,
+      })),
+    },
+    size: {
+      kind: 'bars',
+      points: d.sizes.map((s) => ({label: s.name, value: s.qty, display: `${num(s.qtyShare, loc, 1)}${pct}`})),
+    },
+    month: {
+      kind: 'line',
+      points: d.monthly.map((m) => ({
+        label: monthShort(m.m, loc),
+        value: Math.round(m.revenue),
+        display: money(m.revenue, loc),
+      })),
+    },
+    topThree: {
+      kind: 'bars',
+      points: a.topThree.map((p) => ({label: p.name, value: p.qty, display: num(p.qty, loc)})),
+    },
+    perPizza: {
+      kind: 'kpi',
+      value: money(a.revenuePerPizza, loc),
+      label: pick({en: 'Revenue per pizza', ar: 'الإيراد لكل بيتزا'}, loc),
+    },
+    evening: {
+      kind: 'bars',
+      points: d.byHour
+        .filter((h) => ['17', '18', '19', '20'].includes(h.name))
+        .map((h) => ({label: `${h.name}:00`, value: h.orders, display: num(h.orders, loc)})),
+    },
+  };
 
   const questions = [
     {
@@ -189,7 +268,14 @@ export function pizzaModel(loc: Loc): ExplorerModel {
         items: d.pizzas.slice(0, 8).map((p) => ({name: p.name, value: p.qty, label: num(p.qty, loc)})),
       },
     ],
-    questions: questions.map((q) => ({id: q.id, question: pick(q.q, loc), answer: pick(q.a, loc), sql: q.sql})),
+    sqlLabel: pick({en: 'Query', ar: 'الاستعلام'}, loc),
+    questions: questions.map((q) => ({
+      id: q.id,
+      question: pick(q.q, loc),
+      answer: pick(q.a, loc),
+      sql: q.sql,
+      chart: charts[q.id],
+    })),
     credit: pick(
       {
         en: 'Data: Pizza Sales dataset by Ahmed Mohamed Ibrahim (Kaggle). Aggregates computed at build time.',
