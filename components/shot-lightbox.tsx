@@ -2,6 +2,8 @@
 
 import {useRef} from 'react';
 
+import {ShotPicture} from './shot-picture';
+
 type Props = {
   src: string;
   alt: string;
@@ -21,13 +23,7 @@ export function ShotLightbox({src, alt, caption, enlargeLabel, closeLabel}: Prop
         onClick={() => dialogRef.current?.showModal()}
         className="group/shot block w-full cursor-zoom-in overflow-hidden rounded-lg border border-[var(--color-hair-light)] bg-[var(--color-canvas-dark)] transition-colors hover:border-[var(--color-accent)] dark:border-[var(--color-hair-dark)]"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="block h-auto w-full"
-        />
+        <ShotPicture src={src} alt={alt} className="block h-auto w-full" />
       </button>
       {caption ? (
         <figcaption
@@ -47,8 +43,12 @@ export function ShotLightbox({src, alt, caption, enlargeLabel, closeLabel}: Prop
       >
         <div className="flex h-full w-full items-center justify-center">
           <div className="relative">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} className="max-h-[88vh] max-w-[92vw] rounded-lg shadow-2xl" />
+            <ShotPicture
+              src={src}
+              alt={alt}
+              eager
+              className="max-h-[88vh] max-w-[92vw] rounded-lg shadow-2xl"
+            />
             <button
               type="button"
               aria-label={closeLabel}

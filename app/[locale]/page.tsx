@@ -4,6 +4,7 @@ import {Link} from '@/i18n/navigation';
 import {ArrowUpRight, Phone, Globe} from 'lucide-react';
 import {StatBand} from '@/components/stat-band';
 import {Sparkline} from '@/components/charts';
+import {ShotPicture} from '@/components/shot-picture';
 import {CopyEmail} from '@/components/copy-email';
 import {ParallaxPhoto} from '@/components/parallax-photo';
 import {Reveal} from '@/components/reveal';
@@ -256,11 +257,9 @@ function Home({locale}: {locale: string}) {
                     </span>
                     {p.shots?.length ? (
                       <span className="pointer-events-none absolute end-8 top-1/2 z-10 hidden w-52 -translate-y-1/2 scale-95 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 md:block">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <ShotPicture
                           src={p.shots[0]}
                           alt={`${p.title[loc]} dashboard`}
-                          loading="lazy"
                           width={416}
                           height={260}
                           className="aspect-[16/10] w-full rounded-md border border-[var(--color-hair-light)] object-cover object-top shadow-lg dark:border-[var(--color-hair-dark)]"

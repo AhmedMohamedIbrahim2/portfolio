@@ -2,6 +2,8 @@
 
 import {useRef, useState, useCallback} from 'react';
 
+import {ShotPicture} from './shot-picture';
+
 /**
  * Profile photo with a subtle 3D tilt that follows the pointer,
  * and swaps between dark / light background variants with the theme.
@@ -37,11 +39,11 @@ export function ParallaxPhoto({darkSrc, lightSrc, src, alt}: {darkSrc?: string; 
       >
         {/* single photo or theme-swapped variants */}
         {src ? (
-          <img src={src} alt={alt} className="block w-full" />
+          <ShotPicture src={src} alt={alt} eager className="block w-full" />
         ) : (
           <>
-            <img src={lightSrc} alt={alt} className="block w-full dark:hidden" />
-            <img src={darkSrc} alt={alt} className="hidden w-full dark:block" />
+            <ShotPicture src={lightSrc} alt={alt} eager className="block w-full dark:hidden" />
+            <ShotPicture src={darkSrc} alt={alt} eager className="hidden w-full dark:block" />
           </>
         )}
       </div>
