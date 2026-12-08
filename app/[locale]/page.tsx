@@ -258,7 +258,7 @@ function Home({locale}: {locale: string}) {
                     {p.shots?.length ? (
                       <span className="pointer-events-none absolute end-8 top-1/2 z-10 hidden w-52 -translate-y-1/2 scale-95 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 md:block">
                         <ShotPicture
-                          src={p.shots[0]}
+                          src={p.shots[0].replace('/media/projects/','/media/projects/previews/').replace(/\.(png|jpe?g)$/i,'.webp')}
                           alt={`${p.title[loc]} dashboard`}
                           width={416}
                           height={260}
