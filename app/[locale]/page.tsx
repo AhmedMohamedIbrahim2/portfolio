@@ -234,18 +234,18 @@ function Home({locale}: {locale: string}) {
               <Reveal key={p.slug} delay={i * 0.05}>
                 <Link
                   href={`/work/${p.slug}`}
-                  className="hairline-t group flex items-center justify-between gap-4 py-6 transition-colors last:border-b last:border-[var(--color-hair-light)] hover:bg-[var(--color-sand)]/30 dark:last:border-[var(--color-hair-dark)] dark:hover:bg-[var(--color-hair-dark)]/30"
+                  className="hairline-t group flex items-start justify-between gap-4 py-6 md:items-center transition-colors last:border-b last:border-[var(--color-hair-light)] hover:bg-[var(--color-sand)]/30 dark:last:border-[var(--color-hair-dark)] dark:hover:bg-[var(--color-hair-dark)]/30"
                 >
-                  <div className="flex items-baseline gap-5 px-2">
+                  <div className="flex items-baseline gap-3 px-2 md:gap-5">
                     <span className="index-label">{p.index}</span>
                     <div>
-                      <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight transition-colors group-hover:text-[var(--color-accent)]">
+                      <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight transition-colors group-hover:text-[var(--color-accent)] md:text-2xl">
                         {p.title[loc]}
                       </h3>
                       <p className="text-muted-c mt-1 text-sm">{p.tagline[loc]}</p>
                     </div>
                   </div>
-                  <div className="relative flex items-center gap-3 px-2">
+                  <div className="relative flex items-center gap-3 px-2 pt-1 md:pt-0">
                     <span className={`hidden items-center gap-3 md:flex${p.shots?.length ? ' transition-opacity duration-300 group-hover:opacity-0' : ''}`}>
                       <Sparkline data={p.chartData} />
                       <span className="index-label rounded-full border border-[var(--color-hair-light)] px-3 py-1 dark:border-[var(--color-hair-dark)]">
@@ -256,17 +256,17 @@ function Home({locale}: {locale: string}) {
                       </span>
                     </span>
                     {p.shots?.length ? (
-                      <span className="pointer-events-none absolute end-8 top-1/2 z-10 hidden w-52 -translate-y-1/2 scale-95 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 md:block">
+                      <span className="pointer-events-none block w-24 shrink-0 md:absolute md:end-8 md:top-1/2 md:z-10 md:w-52 md:-translate-y-1/2 md:scale-95 md:opacity-0 md:transition-all md:duration-300 md:group-hover:scale-100 md:group-hover:opacity-100">
                         <ShotPicture
                           src={p.shots[0].replace('/media/projects/','/media/projects/previews/').replace(/\.(png|jpe?g)$/i,'.webp')}
                           alt={`${p.title[loc]} dashboard`}
                           width={416}
                           height={260}
-                          className="aspect-[16/10] w-full rounded-md border border-[var(--color-hair-light)] object-cover object-top shadow-lg dark:border-[var(--color-hair-dark)]"
+                          className="aspect-[16/10] w-full rounded border border-[var(--color-hair-light)] object-cover object-top dark:border-[var(--color-hair-dark)] md:rounded-md md:shadow-lg"
                         />
                       </span>
                     ) : null}
-                    <ArrowUpRight className="text-[var(--color-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" size={20} />
+                    <ArrowUpRight className="hidden text-[var(--color-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 md:block rtl:-scale-x-100" size={20} />
                   </div>
                 </Link>
               </Reveal>
