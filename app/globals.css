@@ -62,6 +62,13 @@ html[dir='rtl'] body {
   text-transform: uppercase;
   color: var(--color-accent);
 }
+
+/* Arabic has no monospaced label face: keep the mono for Latin tokens, fall
+   back to the Arabic text face, and loosen the tracking so the script joins. */
+html[dir='rtl'] .index-label {
+  font-family: var(--font-mono), var(--font-arabic), monospace;
+  letter-spacing: 0.04em;
+}
 .dark .index-label { color: var(--color-accent); }
 
 .text-muted-c { color: var(--color-muted-light); }
