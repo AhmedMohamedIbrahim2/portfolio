@@ -237,5 +237,13 @@
       "b40": "40-50",
       "b50": "50+"
     }
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "This page isn't in the notebook.",
+    "body": "The link may be old, or the case study may have moved. Everything published is on the work list.",
+    "work": "Back to the work list",
+    "home": "Home",
+    "list": "Or open a case study"
   }
 }
