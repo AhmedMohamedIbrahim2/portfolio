@@ -59,8 +59,8 @@ export default async function LocaleLayout({
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
-      <body className={`${fraunces.variable} ${plex.variable} ${plexArabic.variable} ${jbMono.variable} grain`}>
+    <html lang={locale} dir={dir} suppressHydrationWarning className={`${fraunces.variable} ${plex.variable} ${plexArabic.variable} ${jbMono.variable}`}>
+      <body className="grain">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
