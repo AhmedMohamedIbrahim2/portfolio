@@ -132,7 +132,7 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
             {!project.hideChart && (
               <Reveal delay={0.1}>
                 <div className="rounded-xl border border-[var(--color-hair-light)] p-6 dark:border-[var(--color-hair-dark)]">
-                  <ProjectChart project={project} />
+                  <ProjectChart project={project} loc={loc} />
                 </div>
               </Reveal>
             )}

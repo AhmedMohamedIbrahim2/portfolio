@@ -71,7 +71,7 @@ export const projects: Project[] = [
     stats: [
       {value: {en: '50,000', ar: '٥٠٬٠٠٠'}, label: {en: 'rows cleaned & modeled', ar: 'صف تم تنظيفه ونمذجته'}},
       {value: {en: '4', ar: '٤'}, label: {en: 'model pages (M3, i8, X3, X6)', ar: 'صفحات للموديلات (M3 وi8 وX3 وX6)'}},
-      {value: {en: '72.97M', ar: '٧٢٫٩٧ مليون'}, label: {en: 'top model total value (X6)', ar: 'أعلى قيمة لموديل (X6)'}},
+      {value: {en: '72.97M', ar: '٧٢٫٩٧ مليون'}, label: {en: 'highest Sum of Price_USD (X6)', ar: 'أعلى مجموع Price_USD (X6)'}},
     ],
     index: '02',
     year: '2024',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       ar: 'صفحة رئيسية وصفحة لكل موديل، وبيانات نظيفة في الأساس.',
     },
     tools: ['Power BI', 'Excel'],
-    fact: {en: '50,000 rows · 4 models', ar: '٥٠ ألف صف · ٤ موديلات'},
+    fact: {en: '50,000 rows · 4 model pages', ar: '٥٠ ألف صف · ٤ صفحات موديلات'},
     context: {
       en: 'BMW sales records (2022-2024) came with mixed-type fields and inconsistent formats that made quick analysis unreliable.',
       ar: 'جاءت سجلات مبيعات BMW (2022-2024) بحقول مختلطة الأنواع وصيغ غير متسقة جعلت التحليل السريع غير موثوق.',
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     ],
     outcome: [
       {en: 'Model-level comparison became a one-page read instead of a spreadsheet exercise.', ar: 'أصبحت المقارنة بين الموديلات قراءة صفحة واحدة بدلًا من تمرين في الجداول.'},
-      {en: 'The X6 led total price value at 72.97M, ahead of the X3, i8 and M3; blue topped sales for the X6, X3 and i8, grey for the M3.', ar: 'تصدّر X6 إجمالي قيمة المبيعات بـ72.97 مليون، يليه X3 وi8 وM3؛ وكان الأزرق الأعلى مبيعًا لـX6 وX3 وi8، والرمادي لـM3.'},
+      {en: 'On the 2022-2024 pages the X6 carried the highest Sum of Price_USD at 72.97M, ahead of the X3, i8 and M3; blue carried the highest colour total on the X6, X3 and i8 pages, grey on the M3.', ar: 'في صفحات ٢٠٢٢-٢٠٢٤ حمل X6 أعلى مجموع Price_USD بـ72.97 مليون، يليه X3 وi8 وM3؛ وكان الأزرق أعلى مجموع لون في صفحات X6 وX3 وi8، والرمادي في صفحة M3.'},
     ],
     chart: 'donut',
     chartData: [

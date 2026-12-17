@@ -51,7 +51,6 @@ const FUEL_AR: Record<string, string> = {
   Hybrid: 'هجين',
   Petrol: 'بنزين',
 };
-const TRANS_AR: Record<string, string> = {Manual: 'يدوي', Automatic: 'أوتوماتيك'};
 const CLASS_AR: Record<string, string> = {Low: 'منخفض', High: 'مرتفع'};
 const BAND_AR: Record<string, string> = {
   'Under 25K': 'أقل من ٢٥ ألف',
@@ -61,8 +60,8 @@ const BAND_AR: Record<string, string> = {
   '150K+': 'أكثر من ١٥٠ ألف',
 };
 
-type Row = {name: string; rows: number; price: number; avgPrice: number};
-const label = (rows: Row[], map: Record<string, string>, loc: Loc) =>
+type Named = {name: string};
+const label = <T extends Named>(rows: T[], map: Record<string, string>, loc: Loc): (T & {label: string})[] =>
   rows.map((r) => ({...r, label: pick({en: r.name, ar: map[r.name] ?? r.name}, loc)}));
 
 export function bmwModel(loc: Loc): ExplorerModel {
@@ -77,10 +76,10 @@ export function bmwModel(loc: Loc): ExplorerModel {
   const byColor = label(d.byColor, COLOR_AR, loc);
   const byRegion = label(d.byRegion, REGION_AR, loc);
   const byFuel = label(d.byFuel, FUEL_AR, loc);
-  const byTrans = label(d.byTransmission, TRANS_AR, loc);
   const byClass = label(d.byClass, CLASS_AR, loc);
   const byMileage = label(d.byMileage, BAND_AR, loc);
   const dash = d.dashboard.models;
+  const dashByPrice = [...dash].sort((a, b) => b.price - a.price);
 
   const modelBars = (rows: {name: string; price: number}[]): AnswerChartModel => ({
     kind: 'bars',
@@ -90,20 +89,25 @@ export function bmwModel(loc: Loc): ExplorerModel {
   const topModel = byModel[0];
   const lastModel = byModel[byModel.length - 1];
   const topColor = byColor[0];
+  const lastColor = byColor[byColor.length - 1];
   const topRegion = byRegion[0];
   const lastRegion = byRegion[byRegion.length - 1];
   const topFuel = byFuel[0];
   const lastFuel = byFuel[byFuel.length - 1];
-  const lowestMileageBand = byMileage[0];
-  const highestMileageBand = byMileage[byMileage.length - 1];
+  const cheapestBand = [...byMileage].sort((a, b) => a.avgPrice - b.avgPrice)[0];
+  const dearestBand = [...byMileage].sort((a, b) => b.avgPrice - a.avgPrice)[0];
   const yearLow = [...byYear].sort((a, b) => a.avgPrice - b.avgPrice)[0];
   const yearHigh = [...byYear].sort((a, b) => b.avgPrice - a.avgPrice)[0];
+  const yearSumLow = [...byYear].sort((a, b) => a.price - b.price)[0];
+  const yearSumHigh = [...byYear].sort((a, b) => b.price - a.price)[0];
   const fourTotal = dash.reduce((s, m) => s + m.price, 0);
+  const dashAvgLow = Math.min(...dash.map((m) => m.price / m.rows));
+  const dashAvgHigh = Math.max(...dash.map((m) => m.price / m.rows));
 
   const charts: Record<string, AnswerChartModel> = {
-    dash: modelBars([...dash].sort((a, b) => b.price - a.price)),
+    dash: modelBars(dashByPrice),
     model: modelBars(byModel),
-    recent: modelBars([...dash].sort((a, b) => b.price - a.price)),
+    recent: modelBars(dashByPrice),
     class: {
       kind: 'bars',
       points: byClass.map((c) => ({
@@ -119,7 +123,7 @@ export function bmwModel(loc: Loc): ExplorerModel {
     transmission: {
       kind: 'kpi',
       value: pc(t.manualShare),
-      label: pick({en: 'manual gearbox', ar: 'ناقل حركة يدوي'}, loc),
+      label: pick({en: 'of rows are manual', ar: 'من الصفوف يدوية'}, loc),
       caption: `${num(t.manual, loc)} ${pick({en: 'manual,', ar: 'يدوي،'}, loc)} ${num(t.automatic, loc)} ${pick(
         {en: 'automatic', ar: 'أوتوماتيك'},
         loc
@@ -151,206 +155,240 @@ export function bmwModel(loc: Loc): ExplorerModel {
         ar: 'هل تُستخرج صفحات اللوحة الأربع من هذا الملف؟',
       },
       a: {
-        en: `Exactly, to the cent. Filtered to the four model pages and ${iso('2022-2024')}, the sheet returns ${iso(
-          money(dash[3].price, 'en')
-        )} for the X6, ${iso(money(dash[2].price, 'en'))} for the X3, ${iso(money(dash[1].price, 'en'))} for the i8 and ${iso(
-          money(dash[0].price, 'en')
-        )} for the M3 - the same four totals on the report, on ${iso(String(dash[3].rows))}, ${iso(
-          String(dash[2].rows)
-        )}, ${iso(String(dash[1].rows))} and ${iso(String(dash[0].rows))} rows.`,
-        ar: `بالضبط، إلى القرش. عند تصفية الملف على صفحات الموديلات الأربع وسنوات ${iso('٢٠٢٢-٢٠٢٤')} يخرج ${iso(
-          money(dash[3].price, 'ar')
-        )} لـX6 و${iso(money(dash[2].price, 'ar'))} لـX3 و${iso(money(dash[1].price, 'ar'))} لـi8 و${iso(
-          money(dash[0].price, 'ar')
-        )} لـM3 - نفس الإجماليات الأربعة في التقرير، على ${iso(num(dash[3].rows, 'ar'))} و${iso(
-          num(dash[2].rows, 'ar')
-        )} و${iso(num(dash[1].rows, 'ar'))} و${iso(num(dash[0].rows, 'ar'))} صفًا.`,
+        en: `At the precision the report displays, yes. Filtered to the four model pages and ${iso(
+          '2022-2024'
+        )}, the sheet returns ${iso(money(dash[3].price, 'en'))} for the X6, ${iso(money(dash[2].price, 'en'))} for the X3, ${iso(
+          money(dash[1].price, 'en')
+        )} for the i8 and ${iso(money(dash[0].price, 'en'))} for the M3 - the same four Sum of Price_USD values the dashboard shows, on the same row counts (${iso(
+          num(dash[3].rows, loc)
+        )}, ${iso(num(dash[2].rows, loc))}, ${iso(num(dash[1].rows, loc))}, ${iso(
+          num(dash[0].rows, loc)
+        )}) and the same transmission splits (${iso('507/461')}, ${iso('473/464')}, ${iso('486/436')}, ${iso(
+          '445/447'
+        )}).`,
+        ar: `بالدقة التي يعرضها التقرير، نعم. عند تصفية الملف على صفحات الموديلات الأربع وسنوات ${iso(
+          '٢٠٢٢-٢٠٢٤'
+        )} يخرج ${iso(money(dash[3].price, 'ar'))} لـX6 و${iso(money(dash[2].price, 'ar'))} لـX3 و${iso(
+          money(dash[1].price, 'ar')
+        )} لـi8 و${iso(money(dash[0].price, 'ar'))} لـM3 - نفس قيم مجموع Price_USD الأربع في اللوحة، على نفس عدد الصفوف (${iso(
+          num(dash[3].rows, 'ar')
+        )} و${iso(num(dash[2].rows, 'ar'))} و${iso(num(dash[1].rows, 'ar'))} و${iso(
+          num(dash[0].rows, 'ar')
+        )}) ونفس تقسيم ناقل الحركة (${iso('٥٠٧/٤٦١')} و${iso('٤٧٣/٤٦٤')} و${iso('٤٨٦/٤٣٦')} و${iso('٤٤٥/٤٤٧')}).`,
       },
-      sql: `SELECT Model, SUM(Price_USD) AS total_price, COUNT(*) AS rows\nFROM bmw_sales\nWHERE Year BETWEEN 2022 AND 2024\n  AND Model IN ('M3', 'i8', 'X3', 'X6')\nGROUP BY Model\nORDER BY total_price DESC;`,
+      sql: `SELECT Model,\n       COUNT(*) AS rows,\n       SUM(Price_USD) AS sum_price,\n       SUM(CASE WHEN Transmission = 'Manual' THEN 1 ELSE 0 END) AS manual,\n       SUM(CASE WHEN Transmission = 'Automatic' THEN 1 ELSE 0 END) AS automatic\nFROM bmw_sales\nWHERE Year BETWEEN 2022 AND 2024\n  AND Model IN ('M3', 'i8', 'X3', 'X6')\nGROUP BY Model\nORDER BY sum_price DESC;`,
     },
     {
       id: 'model',
       q: {
-        en: 'Which model carries the most value across all 50,000 rows?',
-        ar: 'أي موديل يحمل أعلى قيمة عبر الصفوف الخمسين ألفًا؟',
+        en: 'Which model carries the highest Sum of Price_USD across all 50,000 rows?',
+        ar: 'أي موديل يحمل أعلى مجموع Price_USD عبر الصفوف الخمسين ألفًا؟',
       },
       a: {
-        en: `The 7 Series at ${iso(money(topModel.price, 'en'))}, with the M3 last at ${iso(
+        en: `The 7 Series at ${iso(money(topModel.price, 'en'))}, with the M3 lowest at ${iso(
           money(lastModel.price, 'en')
-        )}. The whole spread over eleven models is ${iso('6.8%')}, so no model dominates the file: the 7 Series leads on ${iso(
-          String(topModel.rows)
-        )} rows against ${iso(String(lastModel.rows))} for the M3.`,
-        ar: `الفئة السابعة بـ${iso(money(topModel.price, 'ar'))}، وM3 في الأخير بـ${iso(
+        )} - a ${iso('6.8%')} spread across eleven models. The 7 Series also carries the highest Sum of Sales_Volume (${iso(
+          compact(topModel.volume, 'en')
+        )} against ${iso(compact(lastModel.volume, 'en'))}) and the most rows (${iso(
+          num(topModel.rows, loc)
+        )} against ${iso(num(lastModel.rows, loc))}).`,
+        ar: `الفئة السابعة بـ${iso(money(topModel.price, 'ar'))}، وM3 الأدنى بـ${iso(
           money(lastModel.price, 'ar')
-        )}. الفارق الكامل بين أحد عشر موديلًا ${iso('٦٫٨٪')} فقط، فلا موديل يهيمن على الملف: الفئة السابعة تتصدر بـ${iso(
+        )} - فارق ${iso('٦٫٨٪')} بين أحد عشر موديلًا. وتحمل الفئة السابعة أيضًا أعلى مجموع Sales_Volume (${iso(
+          compact(topModel.volume, 'ar')
+        )} مقابل ${iso(compact(lastModel.volume, 'ar'))}) وأكبر عدد صفوف (${iso(
           num(topModel.rows, 'ar')
-        )} صفًا مقابل ${iso(num(lastModel.rows, 'ar'))} لـM3.`,
+        )} مقابل ${iso(num(lastModel.rows, 'ar'))}).`,
       },
-      sql: `SELECT Model, SUM(Price_USD) AS total_price, COUNT(*) AS rows\nFROM bmw_sales\nGROUP BY Model\nORDER BY total_price DESC;`,
+      sql: `SELECT Model,\n       COUNT(*) AS rows,\n       SUM(Price_USD) AS sum_price,\n       SUM(Sales_Volume) AS sum_volume\nFROM bmw_sales\nGROUP BY Model\nORDER BY sum_price DESC;`,
     },
     {
       id: 'recent',
       q: {
-        en: 'So why does the X6 lead the dashboard?',
-        ar: 'إذن لماذا يتصدر X6 اللوحة؟',
+        en: 'Which model has the highest Sum of Price_USD on the 2022-2024 pages?',
+        ar: 'أي موديل له أعلى مجموع Price_USD في صفحات ٢٠٢٢-٢٠٢٤؟',
       },
       a: {
-        en: `Because the dashboard pages are the ${iso('2022-2024')} slice, and there the X6 holds the most rows: ${iso(
-          String(dash[3].rows)
-        )} against ${iso(String(dash[0].rows))} for the M3. Those four pages carry ${iso(
-          money(fourTotal, 'en')
-        )} of the file's ${iso(money(t.price, 'en'))}, and the X6 takes ${iso(
-          `${Math.round((100 * dash[3].price) / fourTotal)}%`
-        )} of it. Price per car barely moves between models, so the leader is decided by how many rows each page has.`,
-        ar: `لأن صفحات اللوحة هي شريحة ${iso('٢٠٢٢-٢٠٢٤')}، وفيها يملك X6 أكبر عدد صفوف: ${iso(
-          num(dash[3].rows, 'ar')
-        )} مقابل ${iso(num(dash[0].rows, 'ar'))} لـM3. هذه الصفحات الأربع تحمل ${iso(
-          money(fourTotal, 'ar')
-        )} من أصل ${iso(money(t.price, 'ar'))} في الملف، ويأخذ X6 منها ${iso(
-          `${Math.round((100 * dash[3].price) / fourTotal)}%`
-        )}. متوسط سعر السيارة لا يكاد يتغير بين الموديلات، فالمتصدر يُحسم بعدد الصفوف لا بالسعر.`,
+        en: `The X6 at ${iso(money(dash[3].price, 'en'))}, on ${iso(num(dash[3].rows, loc))} rows - the largest row count of the four pages, against ${iso(
+          num(dash[0].rows, loc)
+        )} for the M3. Those four pages carry ${iso(money(fourTotal, 'en'))} of the file's ${iso(
+          money(t.price, 'en')
+        )}, and average listed price per row is close across them: ${iso(usd(dashAvgLow, 'en'))} to ${iso(
+          usd(dashAvgHigh, 'en')
+        )}. Row counts vary more (${iso('8.5%')} between the largest and smallest) than that average (${iso(
+          '1.1%'
+        )}), so the page order is mostly a row-count order.`,
+        ar: `X6 بـ${iso(money(dash[3].price, 'ar'))} على ${iso(num(dash[3].rows, 'ar'))} صفًا - أكبر عدد صفوف بين الصفحات الأربع، مقابل ${iso(
+          num(dash[0].rows, 'ar')
+        )} لـM3. هذه الصفحات الأربع تحمل ${iso(money(fourTotal, 'ar'))} من أصل ${iso(
+          money(t.price, 'ar')
+        )} في الملف، ومتوسط سعر الصف متقارب بينها: من ${iso(usd(dashAvgLow, 'ar'))} إلى ${iso(
+          usd(dashAvgHigh, 'ar')
+        )}. وعدد الصفوف يتفاوت أكثر (${iso('٨٫٥٪')} بين الأكبر والأصغر) من ذلك المتوسط (${iso(
+          '١٫١٪'
+        )})، فترتيب الصفحات هو في معظمه ترتيب عدد صفوف.`,
       },
-      sql: `SELECT Model, COUNT(*) AS rows, ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nWHERE Year BETWEEN 2022 AND 2024\nGROUP BY Model\nORDER BY rows DESC;`,
+      sql: `SELECT Model,\n       COUNT(*) AS rows,\n       SUM(Price_USD) AS sum_price,\n       ROUND(AVG(Price_USD), 0) AS avg_price,\n       ROUND(100.0 * SUM(Price_USD) / SUM(SUM(Price_USD)) OVER (), 1) AS share_of_four\nFROM bmw_sales\nWHERE Year BETWEEN 2022 AND 2024\n  AND Model IN ('M3', 'i8', 'X3', 'X6')\nGROUP BY Model\nORDER BY sum_price DESC;`,
     },
     {
       id: 'class',
       q: {
-        en: 'What actually decides the High and Low label?',
-        ar: 'ما الذي يحدد تصنيف مرتفع ومنخفض فعليًا؟',
+        en: 'What separates High rows from Low rows?',
+        ar: 'ما الذي يفصل الصفوف المرتفعة عن المنخفضة؟',
       },
       a: {
-        en: `Volume, not price. Every row at ${iso('7,000')} units or more is High and every row below it is Low, with no exceptions: ${iso(
+        en: `In this file the split is a clean cut on Sales_Volume: every one of the ${iso(
           num(t.high, 'en')
-        )} High against ${iso(num(t.low, 'en'))} Low. Average price is ${iso(
+        )} High rows carries ${iso('7,000')} units or more, and every one of the ${iso(
+          num(t.low, 'en')
+        )} Low rows carries less, with no row breaking the rule. Listed price does not follow the label: average Price_USD is ${iso(
           usd(byClass[0].avgPrice, 'en')
-        )} for Low and ${iso(usd(byClass[1].avgPrice, 'en'))} for High, so the label says nothing about what a car costs.`,
-        ar: `الحجم لا السعر. كل صف عند ${iso('٧٬٠٠٠')} وحدة أو أكثر مرتفع، وكل صف أقل من ذلك منخفض، بلا استثناء: ${iso(
+        )} on Low rows and ${iso(usd(byClass[1].avgPrice, 'en'))} on High rows.`,
+        ar: `في هذا الملف الفصل قطع نظيف على Sales_Volume: كل الصفوف المرتفعة وعددها ${iso(
           num(t.high, 'ar')
-        )} مرتفع مقابل ${iso(num(t.low, 'ar'))} منخفض. متوسط السعر ${iso(
+        )} تحمل ${iso('٧٬٠٠٠')} وحدة أو أكثر، وكل الصفوف المنخفضة وعددها ${iso(
+          num(t.low, 'ar')
+        )} تحمل أقل من ذلك، ولا صف يخرج عن القاعدة. أما السعر المدرج فلا يتبع التصنيف: متوسط Price_USD ${iso(
           usd(byClass[0].avgPrice, 'ar')
-        )} للمنخفض و${iso(usd(byClass[1].avgPrice, 'ar'))} للمرتفع، فالتصنيف لا يقول شيئًا عن سعر السيارة.`,
+        )} للمنخفض و${iso(usd(byClass[1].avgPrice, 'ar'))} للمرتفع.`,
       },
-      sql: `SELECT Sales_Classification, COUNT(*) AS rows,\n       MIN(Sales_Volume) AS min_volume,\n       MAX(Sales_Volume) AS max_volume,\n       ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1;`,
+      sql: `SELECT Sales_Classification,\n       COUNT(*) AS rows,\n       MIN(Sales_Volume) AS min_volume,\n       MAX(Sales_Volume) AS max_volume,\n       ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1;`,
     },
     {
       id: 'color',
       q: {
-        en: 'Which colour sells most?',
-        ar: 'أي لون يبيع أكثر؟',
+        en: 'Which colour carries the highest Sum of Price_USD and the highest Sales_Volume?',
+        ar: 'أي لون يحمل أعلى مجموع Price_USD وأعلى Sales_Volume؟',
       },
       a: {
-        en: `Red carries the most value overall at ${iso(money(topColor.price, 'en'))}, but only ${iso(
-          '2.2%'
-        )} ahead of black at ${iso(money(byColor[byColor.length - 1].price, 'en'))}. On the dashboard's own slice it is blue that tops the X6, X3 and i8 pages, with grey on the M3 - which is why the report's colour chart reads the way it does.`,
-        ar: `الأحمر يحمل أعلى قيمة إجمالًا بـ${iso(money(topColor.price, 'ar'))}، لكن بفارق ${iso(
-          '٢٫٢٪'
-        )} فقط عن الأسود ${iso(money(byColor[byColor.length - 1].price, 'ar'))}. وفي شريحة اللوحة نفسها يتصدر الأزرق صفحات X6 وX3 وi8، والرمادي صفحة M3 - ولهذا يظهر مخطط الألوان في التقرير كما يظهر.`,
+        en: `Red leads on both measures: ${iso(money(topColor.price, 'en'))} of listed price over ${iso(
+          num(topColor.rows, loc)
+        )} rows and ${iso(compact(topColor.volume, 'en'))} units, ahead of black at ${iso(
+          money(lastColor.price, 'en')
+        )} - a ${iso('2.2%')} spread on price. On the dashboard's own ${iso('2022-2024')} pages the same file puts blue on top for the X6, X3 and i8 and grey for the M3.`,
+        ar: `الأحمر يتصدر المقياسين: ${iso(money(topColor.price, 'ar'))} سعرًا مدرجًا على ${iso(
+          num(topColor.rows, 'ar')
+        )} صفًا و${iso(compact(topColor.volume, 'ar'))} وحدة، يليه الأسود ${iso(
+          money(lastColor.price, 'ar')
+        )} - فارق ${iso('٢٫٢٪')} في السعر. وفي صفحات ${iso('٢٠٢٢-٢٠٢٤')} نفسها يضع الملف الأزرق في المقدمة لصفحات X6 وX3 وi8 والرمادي لـM3.`,
       },
-      sql: `SELECT Color, SUM(Price_USD) AS total_price, COUNT(*) AS rows\nFROM bmw_sales\nGROUP BY Color\nORDER BY total_price DESC;`,
+      sql: `SELECT Color,\n       SUM(Price_USD) AS sum_price,\n       SUM(Sales_Volume) AS sum_volume,\n       COUNT(*) AS rows\nFROM bmw_sales\nGROUP BY Color\nORDER BY sum_price DESC;`,
     },
     {
       id: 'transmission',
       q: {
-        en: 'Manual or automatic?',
-        ar: 'يدوي أم أوتوماتيك؟',
+        en: 'How do manual and automatic rows split?',
+        ar: 'كيف تنقسم الصفوف بين اليدوي والأوتوماتيك؟',
       },
       a: {
-        en: `A dead heat: ${iso(num(t.manual, 'en'))} manual against ${iso(num(t.automatic, 'en'))} automatic, ${iso(
-          pc(t.manualShare)
-        )} to ${iso(pc(100 - t.manualShare))}. It flips page by page too - the M3 page has ${iso(
-          '445'
-        )} manual and ${iso('447')} automatic, the X6 page ${iso('507')} and ${iso('461')}.`,
-        ar: `تعادل تام: ${iso(num(t.manual, 'ar'))} يدوي مقابل ${iso(num(t.automatic, 'ar'))} أوتوماتيك، ${iso(
-          pc(t.manualShare)
-        )} إلى ${iso(pc(100 - t.manualShare))}. وينقلب من صفحة لأخرى - صفحة M3 فيها ${iso('٤٤٥')} يدوي و${iso(
+        en: `Almost evenly: ${iso(num(t.manual, 'en'))} manual rows (${iso(pc(t.manualShare))}) against ${iso(
+          num(t.automatic, 'en')
+        )} automatic. The balance moves page to page - the M3 page has ${iso('445')} manual and ${iso(
+          '447'
+        )} automatic, the X6 page ${iso('507')} and ${iso('461')}.`,
+        ar: `شبه متساوٍ: ${iso(num(t.manual, 'ar'))} صفًا يدويًا (${iso(pc(t.manualShare))}) مقابل ${iso(
+          num(t.automatic, 'ar')
+        )} أوتوماتيك. والتوازن يتغير من صفحة لأخرى - صفحة M3 فيها ${iso('٤٤٥')} يدوي و${iso(
           '٤٤٧'
         )} أوتوماتيك، وصفحة X6 فيها ${iso('٥٠٧')} و${iso('٤٦١')}.`,
       },
-      sql: `SELECT Transmission, COUNT(*) AS rows, SUM(Price_USD) AS total_price\nFROM bmw_sales\nGROUP BY 1;`,
+      sql: `SELECT Transmission,\n       COUNT(*) AS rows,\n       SUM(Price_USD) AS sum_price,\n       SUM(Sales_Volume) AS sum_volume\nFROM bmw_sales\nGROUP BY 1;`,
     },
     {
       id: 'fuel',
       q: {
-        en: 'Does the fuel mix separate anything?',
-        ar: 'هل يفرق مزيج الوقود بين شيء؟',
+        en: 'How does Sum of Price_USD split across fuel types?',
+        ar: 'كيف يتوزع مجموع Price_USD على أنواع الوقود؟',
       },
       a: {
-        en: `Barely. Hybrid leads at ${iso(money(topFuel.price, 'en'))} and diesel is last at ${iso(
-          money(lastFuel.price, 'en')
-        )}, a ${iso('3.3%')} spread across four fuel types that sit within ${iso('700')} rows of each other (${iso(
+        en: `Hybrid is highest on both measures - ${iso(money(topFuel.price, 'en'))} and ${iso(
+          compact(topFuel.volume, 'en')
+        )} units - and diesel lowest at ${iso(money(lastFuel.price, 'en'))} and ${iso(
+          compact(lastFuel.volume, 'en')
+        )}, a ${iso('3.3%')} spread on price over ${iso(num(lastFuel.rows, 'en'))} to ${iso(
           num(topFuel.rows, 'en')
-        )} against ${iso(num(lastFuel.rows, 'en'))}).`,
-        ar: `بالكاد. الهجين في المقدمة بـ${iso(money(topFuel.price, 'ar'))} والديزل في الأخير بـ${iso(
-          money(lastFuel.price, 'ar')
-        )}، بفارق ${iso('٣٫٣٪')} بين أربعة أنواع وقود لا يتباعد عدد صفوفها أكثر من ${iso('٧٠٠')} صف (${iso(
+        )} rows. Average listed price per row sits inside ${iso('$480')} across the four fuel types (${iso(
+          usd(Math.min(...byFuel.map((f) => f.avgPrice)), 'en')
+        )} to ${iso(usd(Math.max(...byFuel.map((f) => f.avgPrice)), 'en'))}).`,
+        ar: `الهجين الأعلى في المقياسين - ${iso(money(topFuel.price, 'ar'))} و${iso(
+          compact(topFuel.volume, 'ar')
+        )} وحدة - والديزل الأدنى بـ${iso(money(lastFuel.price, 'ar'))} و${iso(
+          compact(lastFuel.volume, 'ar')
+        )}، بفارق ${iso('٣٫٣٪')} في السعر عبر ${iso(num(lastFuel.rows, 'ar'))} إلى ${iso(
           num(topFuel.rows, 'ar')
-        )} مقابل ${iso(num(lastFuel.rows, 'ar'))}).`,
+        )} صفًا. ومتوسط سعر الصف يبقى داخل ${iso('٤٨٠ دولارًا')} بين الأنواع الأربعة (${iso(
+          usd(Math.min(...byFuel.map((f) => f.avgPrice)), 'ar')
+        )} إلى ${iso(usd(Math.max(...byFuel.map((f) => f.avgPrice)), 'ar'))}).`,
       },
-      sql: `SELECT Fuel_Type, SUM(Price_USD) AS total_price, COUNT(*) AS rows\nFROM bmw_sales\nGROUP BY 1\nORDER BY total_price DESC;`,
+      sql: `SELECT Fuel_Type,\n       SUM(Price_USD) AS sum_price,\n       SUM(Sales_Volume) AS sum_volume,\n       COUNT(*) AS rows,\n       ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1\nORDER BY sum_price DESC;`,
     },
     {
       id: 'region',
       q: {
-        en: 'Which region carries the most value?',
-        ar: 'أي منطقة تحمل أعلى قيمة؟',
+        en: 'Which region carries the highest Sum of Price_USD?',
+        ar: 'أي منطقة تحمل أعلى مجموع Price_USD؟',
       },
       a: {
-        en: `Asia at ${iso(money(topRegion.price, 'en'))}, ${iso('3.4%')} ahead of Africa at ${iso(
-          money(lastRegion.price, 'en')
-        )}. Average price is within ${iso('$830')} across all six regions (${iso(
-          usd(topRegion.avgPrice, 'en')
-        )} to ${iso(usd(lastRegion.avgPrice, 'en'))}), so the gap is row counts, not pricing.`,
-        ar: `آسيا بـ${iso(money(topRegion.price, 'ar'))}، بفارق ${iso('٣٫٤٪')} عن أفريقيا ${iso(
-          money(lastRegion.price, 'ar')
-        )}. متوسط السعر يتقارب داخل ${iso('٨٣٠ دولارًا')} بين المناطق الست (${iso(
-          usd(topRegion.avgPrice, 'ar')
-        )} إلى ${iso(usd(lastRegion.avgPrice, 'ar'))})، فالفارق في عدد الصفوف لا في التسعير.`,
+        en: `Asia, on both measures: ${iso(money(topRegion.price, 'en'))} and ${iso(
+          compact(topRegion.volume, 'en')
+        )} units, ${iso('3.4%')} ahead of Africa at ${iso(money(lastRegion.price, 'en'))}. Average listed price per row stays inside ${iso(
+          '$830'
+        )} across all six regions (${iso(usd(lastRegion.avgPrice, 'en'))} to ${iso(usd(topRegion.avgPrice, 'en'))}).`,
+        ar: `آسيا، في المقياسين: ${iso(money(topRegion.price, 'ar'))} و${iso(
+          compact(topRegion.volume, 'ar')
+        )} وحدة، بفارق ${iso('٣٫٤٪')} عن أفريقيا ${iso(money(lastRegion.price, 'ar'))}. ومتوسط سعر الصف يبقى داخل ${iso(
+          '٨٣٠ دولارًا'
+        )} بين المناطق الست (${iso(usd(lastRegion.avgPrice, 'ar'))} إلى ${iso(usd(topRegion.avgPrice, 'ar'))}).`,
       },
-      sql: `SELECT Region, SUM(Price_USD) AS total_price, ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1\nORDER BY total_price DESC;`,
+      sql: `SELECT Region,\n       SUM(Price_USD) AS sum_price,\n       SUM(Sales_Volume) AS sum_volume,\n       COUNT(*) AS rows,\n       ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1\nORDER BY sum_price DESC;`,
     },
     {
       id: 'mileage',
       q: {
-        en: 'Does mileage move the price?',
-        ar: 'هل يؤثر عداد المسافة على السعر؟',
+        en: 'Do higher-mileage rows list for less?',
+        ar: 'هل تُدرج الصفوف الأعلى مسافة بسعر أقل؟',
       },
       a: {
-        en: `No. Average price runs from ${iso(usd(highestMileageBand.avgPrice, 'en'))} in the ${iso(
-          highestMileageBand.label
-        )} band to ${iso(usd(lowestMileageBand.avgPrice, 'en'))} under ${iso('25,000')} km, a spread under ${iso(
+        en: `Not in this file. Average Price_USD runs from ${iso(usd(cheapestBand.avgPrice, 'en'))} in the ${iso(
+          cheapestBand.label
+        )} km band to ${iso(usd(dearestBand.avgPrice, 'en'))} in ${iso(dearestBand.label)}, a spread under ${iso(
           '1%'
-        )} with a correlation of ${iso('-0.004')} between the two columns. In this file, kilometres say nothing about price.`,
-        ar: `لا. متوسط السعر من ${iso(usd(highestMileageBand.avgPrice, 'ar'))} في فئة ${iso(
-          highestMileageBand.label
-        )} إلى ${iso(usd(lowestMileageBand.avgPrice, 'ar'))} تحت ${iso('٢٥٬٠٠٠')} كم، بفارق أقل من ${iso(
-          '١٪'
-        )} ومعامل ارتباط ${iso('-٠٫٠٠٤')} بين العمودين. في هذا الملف، الكيلومترات لا تقول شيئًا عن السعر.`,
+        )} - and the band order is not monotonic: the cheapest average is the highest-mileage band, the dearest is ${iso(
+          dearestBand.label
+        )}. The file shows no steady relationship between Mileage_KM and Price_USD.`,
+        ar: `ليس في هذا الملف. متوسط Price_USD من ${iso(usd(cheapestBand.avgPrice, 'ar'))} في فئة ${iso(
+          cheapestBand.label
+        )} كم إلى ${iso(usd(dearestBand.avgPrice, 'ar'))} في فئة ${iso(
+          dearestBand.label
+        )}، بفارق أقل من ${iso('١٪')} - وترتيب الفئات غير مطرد: أرخص متوسط هو فئة أعلى مسافة، وأغلاها ${iso(
+          dearestBand.label
+        )}. ولا يُظهر الملف علاقة مطردة بين Mileage_KM وPrice_USD.`,
       },
       sql: `SELECT CASE\n         WHEN Mileage_KM < 25000 THEN 'Under 25K'\n         WHEN Mileage_KM < 50000 THEN '25-50K'\n         WHEN Mileage_KM < 100000 THEN '50-100K'\n         WHEN Mileage_KM < 150000 THEN '100-150K'\n         ELSE '150K+' END AS band,\n       COUNT(*) AS rows,\n       ROUND(AVG(Price_USD), 0) AS avg_price\nFROM bmw_sales\nGROUP BY 1\nORDER BY MIN(Mileage_KM);`,
     },
     {
       id: 'priceTrend',
       q: {
-        en: 'Is the price climbing over the years?',
-        ar: 'هل يرتفع السعر مع السنوات؟',
+        en: 'Does the average listed price move across the years?',
+        ar: 'هل يتحرك متوسط السعر المدرج عبر السنوات؟',
       },
       a: {
-        en: `No trend. Every one of the fifteen years lands between ${iso(usd(yearLow.avgPrice, 'en'))} (${iso(
+        en: `It stays flat. Each of the fifteen years averages between ${iso(usd(yearLow.avgPrice, 'en'))} (${iso(
           yearNum(yearLow.year, 'en')
         )}) and ${iso(usd(yearHigh.avgPrice, 'en'))} (${iso(
           yearNum(yearHigh.year, 'en')
-        )}), a band of ${iso('$1,500')} around a ${iso('$75,000')} average. The file reads as one flat population spread evenly across ${iso(
-          '2010-2024'
-        )}, which is why the dashboard needed model and year filters to show anything at all.`,
-        ar: `لا اتجاه. كل سنة من السنوات الخمس عشرة تقع بين ${iso(usd(yearLow.avgPrice, 'ar'))} (${iso(
+        )}) - a band of ${iso('$1,494')} around ${iso('$75,000')} - and the yearly sums of Price_USD stay between ${iso(
+          money(yearSumLow.price, 'en')
+        )} and ${iso(money(yearSumHigh.price, 'en'))}. With a level this steady, a year filter changes how many rows are counted more than the price level.`,
+        ar: `يبقى مسطحًا. كل سنة من الخمس عشرة يتراوح متوسطها بين ${iso(usd(yearLow.avgPrice, 'ar'))} (${iso(
           yearNum(yearLow.year, 'ar')
         )}) و${iso(usd(yearHigh.avgPrice, 'ar'))} (${iso(
           yearNum(yearHigh.year, 'ar')
-        )})، أي نطاق ${iso('١٥٠٠ دولار')} حول متوسط ${iso('٧٥ ألف دولار')}. يبدو الملف كمجتمع واحد مسطح موزع بالتساوي على ${iso(
-          '٢٠١٠-٢٠٢٤'
-        )}، ولهذا احتاجت اللوحة إلى مرشحات الموديل والسنة لتُظهر شيئًا.`,
+        )}) - نطاق ${iso('١٤٩٤ دولارًا')} حول ${iso('٧٥٬٠٠٠')} - ومجاميع Price_USD السنوية تبقى بين ${iso(
+          money(yearSumLow.price, 'ar')
+        )} و${iso(money(yearSumHigh.price, 'ar'))}. ومع ثبات بهذا المستوى، يغيّر مرشح السنة عدد الصفوف المحسوبة أكثر من مستوى السعر.`,
       },
-      sql: `SELECT Year, ROUND(AVG(Price_USD), 0) AS avg_price, SUM(Price_USD) AS total_price\nFROM bmw_sales\nGROUP BY 1\nORDER BY 1;`,
+      sql: `SELECT Year,\n       ROUND(AVG(Price_USD), 0) AS avg_price,\n       SUM(Price_USD) AS sum_price,\n       COUNT(*) AS rows\nFROM bmw_sales\nGROUP BY 1\nORDER BY 1;`,
     },
   ];
 
@@ -359,8 +397,8 @@ export function bmwModel(loc: Loc): ExplorerModel {
     title: pick({en: 'Ask the BMW data', ar: 'اسأل بيانات BMW'}, loc),
     intro: pick(
       {
-        en: 'The same sheet the dashboard was built from, recomputed at build time: 50,000 sales records across eleven models and fifteen years. Every figure below is a group total, average or share - no individual record is published.',
-        ar: 'نفس الملف الذي بُنيت عليه اللوحة، معاد حسابه وقت البناء: ٥٠٬٠٠٠ سجل بيع عبر أحد عشر موديلًا وخمس عشرة سنة. كل رقم هنا إجمالي أو متوسط أو نسبة - ولا يُنشر أي سجل مفرد.',
+        en: 'The same sheet the dashboard was built from, recomputed at build time: 50,000 rows across eleven models and fifteen years. Two measures drive everything here - Price_USD, the listed price on a row, and Sales_Volume, the units on it - and every figure names the one it uses. Only group totals, averages and shares are published.',
+        ar: 'نفس الملف الذي بُنيت عليه اللوحة، معاد حسابه وقت البناء: ٥٠٬٠٠٠ صف عبر أحد عشر موديلًا وخمس عشرة سنة. مقياسان يقودان كل ما هنا - Price_USD سعر الصف المدرج، وSales_Volume وحداته - وكل رقم يذكر أيهما يستخدم. ولا تُنشر إلا الإجماليات والمتوسطات والنسب.',
       },
       loc
     ),
@@ -380,26 +418,26 @@ export function bmwModel(loc: Loc): ExplorerModel {
     ),
     sqlLabel: pick({en: 'Query', ar: 'الاستعلام'}, loc),
     kpis: [
-      {value: num(t.rows, loc), label: pick({en: 'Sales records', ar: 'سجل بيع'}, loc)},
+      {value: num(t.rows, loc), label: pick({en: 'Rows', ar: 'صف'}, loc)},
       {value: num(t.models, loc), label: pick({en: 'Models', ar: 'موديل'}, loc)},
-      {value: money(t.price, loc), label: pick({en: 'Total price value', ar: 'إجمالي قيمة السعر'}, loc)},
-      {value: compact(t.volume, loc), label: pick({en: 'Units sold', ar: 'وحدة مباعة'}, loc)},
+      {value: money(t.price, loc), label: pick({en: 'Sum of Price_USD', ar: 'مجموع Price_USD'}, loc)},
+      {value: compact(t.volume, loc), label: pick({en: 'Sum of Sales_Volume', ar: 'مجموع Sales_Volume'}, loc)},
     ],
     charts: [
       {
-        title: pick({en: 'Total price value by model', ar: 'إجمالي قيمة السعر حسب الموديل'}, loc),
+        title: pick({en: 'Sum of Price_USD by model', ar: 'مجموع Price_USD حسب الموديل'}, loc),
         items: byModel.map((m) => ({name: m.name, value: millions(m.price), label: money(m.price, loc)})),
       },
       {
-        title: pick({en: 'Total price value by colour', ar: 'إجمالي قيمة السعر حسب اللون'}, loc),
+        title: pick({en: 'Sum of Price_USD by colour', ar: 'مجموع Price_USD حسب اللون'}, loc),
         items: byColor.map((c) => ({name: c.label, value: millions(c.price), label: money(c.price, loc)})),
       },
       {
-        title: pick({en: 'Total price value by region', ar: 'إجمالي قيمة السعر حسب المنطقة'}, loc),
+        title: pick({en: 'Sum of Price_USD by region', ar: 'مجموع Price_USD حسب المنطقة'}, loc),
         items: byRegion.map((r) => ({name: r.label, value: millions(r.price), label: money(r.price, loc)})),
       },
       {
-        title: pick({en: 'Total price value by fuel type', ar: 'إجمالي قيمة السعر حسب نوع الوقود'}, loc),
+        title: pick({en: 'Sum of Price_USD by fuel type', ar: 'مجموع Price_USD حسب نوع الوقود'}, loc),
         items: byFuel.map((f) => ({name: f.label, value: millions(f.price), label: money(f.price, loc)})),
       },
     ],
@@ -412,8 +450,8 @@ export function bmwModel(loc: Loc): ExplorerModel {
     })),
     credit: pick(
       {
-        en: 'Data: BMW car sales records by Ahmed Mohamed Ibrahim, supplied as a single Excel sheet. Totals, averages and shares computed at build time from the same 50,000 rows behind the Power BI report.',
-        ar: 'البيانات: سجلات مبيعات BMW لأحمد محمد إبراهيم، موردة كملف Excel واحد. الإجماليات والمتوسطات والنسب محسوبة وقت البناء من نفس الصفوف الخمسين ألفًا وراء تقرير Power BI.',
+        en: 'Data: BMW car sales records by Ahmed Mohamed Ibrahim, supplied as a single Excel sheet. Sums, averages and shares computed at build time from the same 50,000 rows behind the Power BI report. Price_USD is the listed price on a row; Sales_Volume is the units on it - neither is revenue.',
+        ar: 'البيانات: سجلات مبيعات BMW لأحمد محمد إبراهيم، موردة كملف Excel واحد. المجاميع والمتوسطات والنسب محسوبة وقت البناء من نفس الصفوف الخمسين ألفًا وراء تقرير Power BI. Price_USD سعر الصف المدرج، وSales_Volume وحداته - ولا يمثل أي منهما إيرادًا.',
       },
       loc
     ),

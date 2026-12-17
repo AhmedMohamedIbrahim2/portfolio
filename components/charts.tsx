@@ -4,7 +4,7 @@ const ACCENT = '#e8632b';
 const TEAL = '#2f6f6a';
 const SAND = '#a89f91';
 
-export function ProjectChart({project}: {project: Project}) {
+export function ProjectChart({project, loc = 'en'}: {project: Project; loc?: 'en' | 'ar'}) {
   const data = project.chartData;
   const max = Math.max(...data.map((d) => d.value));
 
@@ -46,8 +46,17 @@ export function ProjectChart({project}: {project: Project}) {
           return (
             <g key={d.label}>
               <path d={`M110 90 L${x1} ${y1} A${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`} fill={colors[i % colors.length]} />
-              <text x="200" y={52 + i * 30} fontSize="13" fill={colors[i % colors.length]} fontFamily="var(--font-jbmono), monospace">
-                {d.label} - {d.value}%
+              <text
+                x="200"
+                y={52 + i * 30}
+                fontSize="13"
+                fill={colors[i % colors.length]}
+                fontFamily="var(--font-jbmono), monospace"
+                direction="ltr"
+                textAnchor="start"
+              >
+                {d.label} - {d.value}
+                {loc === 'ar' ? '٪' : '%'}
               </text>
             </g>
           );
