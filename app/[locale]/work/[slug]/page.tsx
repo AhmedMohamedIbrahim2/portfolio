@@ -14,6 +14,7 @@ import {coffeeModel} from '@/content/explorers/coffee';
 import {pizzaModel} from '@/content/explorers/pizza';
 import {bikeModel} from '@/content/explorers/bike';
 import {superstoreModel} from '@/content/explorers/superstore';
+import {bmwModel} from '@/content/explorers/bmw';
 import {DaxSection} from '@/components/dax-section';
 
 export function generateStaticParams() {
@@ -234,6 +235,14 @@ function CaseStudy({locale, slug, nextSlug}: {locale: string; slug: string; next
         <section className="hairline-b">
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
             <ProjectExplorer model={bikeModel(loc)} />
+          </div>
+        </section>
+      )}
+
+      {slug === 'bmw-car-sales-dashboard' && (
+        <section className="hairline-b">
+          <div className="mx-auto max-w-5xl px-6 py-14 md:py-16">
+            <ProjectExplorer model={bmwModel(loc)} />
           </div>
         </section>
       )}

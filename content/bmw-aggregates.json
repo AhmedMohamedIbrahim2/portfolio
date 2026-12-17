@@ -1,0 +1,642 @@
+{
+  "meta": {
+    "rows": 50000,
+    "models": 11,
+    "firstYear": 2010,
+    "lastYear": 2024,
+    "source": "BMW car sales records, 2010-2024, supplied as a single Excel sheet",
+    "note": "Group totals, averages and shares only. Engine_Size_L is excluded: in the supplied export that column holds dates, not litres, so no engine-size figure is published.",
+    "engineColumn": {
+      "published": false,
+      "reason": "holds dates in the supplied export",
+      "numericValues": 4978
+    }
+  },
+  "totals": {
+    "rows": 50000,
+    "models": 11,
+    "years": 15,
+    "price": 3751730045,
+    "volume": 253375734,
+    "avgPrice": 75035,
+    "avgMileage": 100307,
+    "high": 15246,
+    "low": 34754,
+    "highShare": 30.5,
+    "manual": 25154,
+    "automatic": 24846,
+    "manualShare": 50.3,
+    "regions": 6,
+    "colors": 6,
+    "fuels": 4,
+    "pricePerRow": 75035
+  },
+  "byModel": [
+    {
+      "name": "7 Series",
+      "rows": 4666,
+      "price": 352610538,
+      "volume": 23786466,
+      "avgPrice": 75570,
+      "avgMileage": 100792,
+      "topColor": "Red",
+      "topColorPrice": 60891399,
+      "autoShare": 50.1,
+      "highShare": 30.8
+    },
+    {
+      "name": "3 Series",
+      "rows": 4595,
+      "price": 347226845,
+      "volume": 23281303,
+      "avgPrice": 75566,
+      "avgMileage": 100160,
+      "topColor": "Silver",
+      "topColorPrice": 62356609,
+      "autoShare": 49.9,
+      "highShare": 30.6
+    },
+    {
+      "name": "i8",
+      "rows": 4606,
+      "price": 347137044,
+      "volume": 23423891,
+      "avgPrice": 75366,
+      "avgMileage": 99447,
+      "topColor": "Silver",
+      "topColorPrice": 59595608,
+      "autoShare": 50.0,
+      "highShare": 30.9
+    },
+    {
+      "name": "5 Series",
+      "rows": 4592,
+      "price": 345721780,
+      "volume": 23097519,
+      "avgPrice": 75288,
+      "avgMileage": 101357,
+      "topColor": "White",
+      "topColorPrice": 59891028,
+      "autoShare": 50.2,
+      "highShare": 30.4
+    },
+    {
+      "name": "i3",
+      "rows": 4618,
+      "price": 345427638,
+      "volume": 23133849,
+      "avgPrice": 74800,
+      "avgMileage": 98735,
+      "topColor": "Blue",
+      "topColorPrice": 59575620,
+      "autoShare": 49.1,
+      "highShare": 29.5
+    },
+    {
+      "name": "X1",
+      "rows": 4570,
+      "price": 343948341,
+      "volume": 23406060,
+      "avgPrice": 75262,
+      "avgMileage": 100376,
+      "topColor": "Silver",
+      "topColorPrice": 61428270,
+      "autoShare": 50.2,
+      "highShare": 30.4
+    },
+    {
+      "name": "X3",
+      "rows": 4497,
+      "price": 337349726,
+      "volume": 22745529,
+      "avgPrice": 75017,
+      "avgMileage": 100717,
+      "topColor": "Red",
+      "topColorPrice": 56871361,
+      "autoShare": 49.3,
+      "highShare": 30.6
+    },
+    {
+      "name": "X5",
+      "rows": 4487,
+      "price": 335215320,
+      "volume": 22709749,
+      "avgPrice": 74708,
+      "avgMileage": 100260,
+      "topColor": "Black",
+      "topColorPrice": 60743862,
+      "autoShare": 50.3,
+      "highShare": 30.7
+    },
+    {
+      "name": "M5",
+      "rows": 4478,
+      "price": 333498741,
+      "volume": 22779688,
+      "avgPrice": 74475,
+      "avgMileage": 102343,
+      "topColor": "White",
+      "topColorPrice": 60247209,
+      "autoShare": 48.9,
+      "highShare": 30.3
+    },
+    {
+      "name": "X6",
+      "rows": 4478,
+      "price": 333318141,
+      "volume": 22661986,
+      "avgPrice": 74435,
+      "avgMileage": 99482,
+      "topColor": "Grey",
+      "topColorPrice": 58560355,
+      "autoShare": 48.7,
+      "highShare": 30.3
+    },
+    {
+      "name": "M3",
+      "rows": 4413,
+      "price": 330275931,
+      "volume": 22349694,
+      "avgPrice": 74842,
+      "avgMileage": 99730,
+      "topColor": "Red",
+      "topColorPrice": 57591473,
+      "autoShare": 50.0,
+      "highShare": 30.9
+    }
+  ],
+  "byYear": [
+    {
+      "year": 2010,
+      "rows": 3330,
+      "price": 249990479,
+      "volume": 16933445,
+      "avgPrice": 75072,
+      "avgMileage": 99103
+    },
+    {
+      "year": 2011,
+      "rows": 3278,
+      "price": 246811360,
+      "volume": 16758941,
+      "avgPrice": 75293,
+      "avgMileage": 98849
+    },
+    {
+      "year": 2012,
+      "rows": 3332,
+      "price": 249965198,
+      "volume": 16751895,
+      "avgPrice": 75020,
+      "avgMileage": 100403
+    },
+    {
+      "year": 2013,
+      "rows": 3326,
+      "price": 247906431,
+      "volume": 16866733,
+      "avgPrice": 74536,
+      "avgMileage": 99859
+    },
+    {
+      "year": 2014,
+      "rows": 3350,
+      "price": 249764393,
+      "volume": 16958960,
+      "avgPrice": 74557,
+      "avgMileage": 100706
+    },
+    {
+      "year": 2015,
+      "rows": 3358,
+      "price": 248658398,
+      "volume": 17010207,
+      "avgPrice": 74050,
+      "avgMileage": 100429
+    },
+    {
+      "year": 2016,
+      "rows": 3365,
+      "price": 254204015,
+      "volume": 16957550,
+      "avgPrice": 75544,
+      "avgMileage": 99746
+    },
+    {
+      "year": 2017,
+      "rows": 3290,
+      "price": 247319655,
+      "volume": 16620811,
+      "avgPrice": 75173,
+      "avgMileage": 100583
+    },
+    {
+      "year": 2018,
+      "rows": 3278,
+      "price": 247343066,
+      "volume": 16412273,
+      "avgPrice": 75455,
+      "avgMileage": 99806
+    },
+    {
+      "year": 2019,
+      "rows": 3392,
+      "price": 255059493,
+      "volume": 17191956,
+      "avgPrice": 75194,
+      "avgMileage": 101112
+    },
+    {
+      "year": 2020,
+      "rows": 3205,
+      "price": 240559823,
+      "volume": 16310843,
+      "avgPrice": 75058,
+      "avgMileage": 100405
+    },
+    {
+      "year": 2021,
+      "rows": 3372,
+      "price": 254246364,
+      "volume": 16884666,
+      "avgPrice": 75399,
+      "avgMileage": 100662
+    },
+    {
+      "year": 2022,
+      "rows": 3478,
+      "price": 260738271,
+      "volume": 17920946,
+      "avgPrice": 74968,
+      "avgMileage": 100438
+    },
+    {
+      "year": 2023,
+      "rows": 3219,
+      "price": 242049501,
+      "volume": 16268654,
+      "avgPrice": 75194,
+      "avgMileage": 101392
+    },
+    {
+      "year": 2024,
+      "rows": 3427,
+      "price": 257113598,
+      "volume": 17527854,
+      "avgPrice": 75026,
+      "avgMileage": 101081
+    }
+  ],
+  "byColor": [
+    {
+      "name": "Red",
+      "rows": 8463,
+      "price": 633848615,
+      "volume": 42750183,
+      "avgPrice": 74896,
+      "avgMileage": 100596
+    },
+    {
+      "name": "White",
+      "rows": 8304,
+      "price": 626209384,
+      "volume": 42272954,
+      "avgPrice": 75411,
+      "avgMileage": 99367
+    },
+    {
+      "name": "Silver",
+      "rows": 8350,
+      "price": 625365517,
+      "volume": 42674022,
+      "avgPrice": 74894,
+      "avgMileage": 100391
+    },
+    {
+      "name": "Blue",
+      "rows": 8262,
+      "price": 623180156,
+      "volume": 41972741,
+      "avgPrice": 75427,
+      "avgMileage": 100367
+    },
+    {
+      "name": "Grey",
+      "rows": 8348,
+      "price": 622776289,
+      "volume": 41995141,
+      "avgPrice": 74602,
+      "avgMileage": 100011
+    },
+    {
+      "name": "Black",
+      "rows": 8273,
+      "price": 620350084,
+      "volume": 41710693,
+      "avgPrice": 74985,
+      "avgMileage": 101112
+    }
+  ],
+  "byRegion": [
+    {
+      "name": "Asia",
+      "rows": 8454,
+      "price": 638741336,
+      "volume": 42974277,
+      "avgPrice": 75555,
+      "avgMileage": 99972
+    },
+    {
+      "name": "North America",
+      "rows": 8335,
+      "price": 625708906,
+      "volume": 42402629,
+      "avgPrice": 75070,
+      "avgMileage": 100879
+    },
+    {
+      "name": "Middle East",
+      "rows": 8373,
+      "price": 625687400,
+      "volume": 42326620,
+      "avgPrice": 74727,
+      "avgMileage": 99916
+    },
+    {
+      "name": "Europe",
+      "rows": 8334,
+      "price": 624952966,
+      "volume": 42555138,
+      "avgPrice": 74988,
+      "avgMileage": 100649
+    },
+    {
+      "name": "South America",
+      "rows": 8251,
+      "price": 618607164,
+      "volume": 41551818,
+      "avgPrice": 74974,
+      "avgMileage": 100005
+    },
+    {
+      "name": "Africa",
+      "rows": 8253,
+      "price": 618032273,
+      "volume": 41565252,
+      "avgPrice": 74886,
+      "avgMileage": 100427
+    }
+  ],
+  "byFuel": [
+    {
+      "name": "Hybrid",
+      "rows": 12716,
+      "price": 951125668,
+      "volume": 64532097,
+      "avgPrice": 74798,
+      "avgMileage": 100064
+    },
+    {
+      "name": "Petrol",
+      "rows": 12550,
+      "price": 941129769,
+      "volume": 63324154,
+      "avgPrice": 74990,
+      "avgMileage": 99754
+    },
+    {
+      "name": "Electric",
+      "rows": 12471,
+      "price": 938770902,
+      "volume": 63157665,
+      "avgPrice": 75276,
+      "avgMileage": 100524
+    },
+    {
+      "name": "Diesel",
+      "rows": 12263,
+      "price": 920703706,
+      "volume": 62361818,
+      "avgPrice": 75080,
+      "avgMileage": 100906
+    }
+  ],
+  "byTransmission": [
+    {
+      "name": "Manual",
+      "rows": 25154,
+      "price": 1884021251,
+      "volume": 127362077,
+      "avgPrice": 74899,
+      "avgMileage": 99531
+    },
+    {
+      "name": "Automatic",
+      "rows": 24846,
+      "price": 1867708794,
+      "volume": 126013657,
+      "avgPrice": 75171,
+      "avgMileage": 101093
+    }
+  ],
+  "byClass": [
+    {
+      "name": "Low",
+      "rows": 34754,
+      "price": 2608785911,
+      "volume": 123822905,
+      "avgPrice": 75064,
+      "avgMileage": 100055
+    },
+    {
+      "name": "High",
+      "rows": 15246,
+      "price": 1142944134,
+      "volume": 129552829,
+      "avgPrice": 74967,
+      "avgMileage": 100883
+    }
+  ],
+  "byMileage": [
+    {
+      "name": "Under 25K",
+      "rows": 6294,
+      "price": 470374401,
+      "avgPrice": 74734,
+      "avgMileage": 12526
+    },
+    {
+      "name": "25-50K",
+      "rows": 6164,
+      "price": 464702142,
+      "avgPrice": 75390,
+      "avgMileage": 37369
+    },
+    {
+      "name": "50-100K",
+      "rows": 12457,
+      "price": 937421130,
+      "avgPrice": 75253,
+      "avgMileage": 75031
+    },
+    {
+      "name": "100-150K",
+      "rows": 12409,
+      "price": 933060953,
+      "avgPrice": 75192,
+      "avgMileage": 125066
+    },
+    {
+      "name": "150K+",
+      "rows": 12676,
+      "price": 946171419,
+      "avgPrice": 74643,
+      "avgMileage": 175100
+    }
+  ],
+  "dashboard": {
+    "years": [
+      2022,
+      2023,
+      2024
+    ],
+    "models": [
+      {
+        "name": "M3",
+        "rows": 892,
+        "price": 66892838,
+        "volume": 4569922,
+        "manual": 445,
+        "automatic": 447,
+        "colors": [
+          {
+            "name": "Grey",
+            "price": 12035844
+          },
+          {
+            "name": "Blue",
+            "price": 11202950
+          },
+          {
+            "name": "Black",
+            "price": 11042081
+          },
+          {
+            "name": "Red",
+            "price": 11000684
+          },
+          {
+            "name": "Silver",
+            "price": 10913290
+          },
+          {
+            "name": "White",
+            "price": 10697989
+          }
+        ]
+      },
+      {
+        "name": "i8",
+        "rows": 922,
+        "price": 69431387,
+        "volume": 4718328,
+        "manual": 486,
+        "automatic": 436,
+        "colors": [
+          {
+            "name": "Blue",
+            "price": 13288534
+          },
+          {
+            "name": "Silver",
+            "price": 12190741
+          },
+          {
+            "name": "Red",
+            "price": 11721567
+          },
+          {
+            "name": "White",
+            "price": 11229579
+          },
+          {
+            "name": "Black",
+            "price": 11080449
+          },
+          {
+            "name": "Grey",
+            "price": 9920517
+          }
+        ]
+      },
+      {
+        "name": "X3",
+        "rows": 937,
+        "price": 69875289,
+        "volume": 4806922,
+        "manual": 473,
+        "automatic": 464,
+        "colors": [
+          {
+            "name": "Blue",
+            "price": 13178165
+          },
+          {
+            "name": "Red",
+            "price": 12636833
+          },
+          {
+            "name": "Grey",
+            "price": 11870800
+          },
+          {
+            "name": "Silver",
+            "price": 11030244
+          },
+          {
+            "name": "White",
+            "price": 11017738
+          },
+          {
+            "name": "Black",
+            "price": 10141509
+          }
+        ]
+      },
+      {
+        "name": "X6",
+        "rows": 968,
+        "price": 72969413,
+        "volume": 5094533,
+        "manual": 507,
+        "automatic": 461,
+        "colors": [
+          {
+            "name": "Blue",
+            "price": 13224297
+          },
+          {
+            "name": "White",
+            "price": 12921150
+          },
+          {
+            "name": "Grey",
+            "price": 12254306
+          },
+          {
+            "name": "Red",
+            "price": 11932622
+          },
+          {
+            "name": "Black",
+            "price": 11563354
+          },
+          {
+            "name": "Silver",
+            "price": 11073684
+          }
+        ]
+      }
+    ]
+  }
+}

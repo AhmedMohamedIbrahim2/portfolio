@@ -24,6 +24,8 @@ export type ExplorerModel = {
   trend?: {title: string; caption: string; points: {label: string; value: number}[]};
   charts: ExplorerChart[];
   questions: ExplorerQuestion[];
+  /** data-quality line shown under the explorer, for a column that had to be left out */
+  note?: string;
   credit: string;
 };
 
@@ -188,7 +190,7 @@ export function ProjectExplorer({model}: {model: ExplorerModel}) {
                 );
               })}
             </ul>
-            <div>
+            <div className="min-w-0">
               <p data-explorer-answer className="font-[family-name:var(--font-display)] text-xl leading-snug md:text-2xl">
                 {active.answer}
               </p>
@@ -196,13 +198,19 @@ export function ProjectExplorer({model}: {model: ExplorerModel}) {
               <p className="index-label mt-5 opacity-60">{model.sqlLabel}</p>
               <pre
                 dir="ltr"
-                className="mt-2 overflow-x-auto rounded-lg bg-[var(--color-sand)]/40 p-4 text-start text-xs leading-relaxed text-[var(--color-ink)] dark:bg-[var(--color-hair-dark)]/40 dark:text-[var(--color-paper)]"
+                className="mt-2 max-w-full overflow-x-auto rounded-lg bg-[var(--color-sand)]/40 p-4 text-start text-xs leading-relaxed text-[var(--color-ink)] dark:bg-[var(--color-hair-dark)]/40 dark:text-[var(--color-paper)]"
               >
                 <code>{active.sql}</code>
               </pre>
             </div>
           </div>
         </div>
+      )}
+
+      {model.note && (
+        <p className="mt-8 rounded-lg border border-[var(--color-hair-light)] px-4 py-3 text-sm leading-relaxed text-[var(--color-teal)] dark:border-[var(--color-hair-dark)]">
+          {model.note}
+        </p>
       )}
 
       <p className="index-label mt-6 opacity-50">{model.credit}</p>

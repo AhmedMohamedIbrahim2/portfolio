@@ -96,10 +96,10 @@ export const projects: Project[] = [
     ],
     chart: 'donut',
     chartData: [
-      {label: 'M3', value: 31},
-      {label: 'i8', value: 22},
-      {label: 'X3', value: 27},
-      {label: 'X6', value: 20},
+      {label: 'M3', value: 24},
+      {label: 'i8', value: 25},
+      {label: 'X3', value: 25},
+      {label: 'X6', value: 26},
     ],
   },
   {
